@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>शिकायत प्रबंधन · स्टाफ पैनल · ई-पंचायत अचरोल</title>
+<meta name="theme-color" content="#0b3d2c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .cm { display: grid; gap: 20px; }
+  @media (min-width: 768px) { .cm { grid-template-columns: minmax(0, 1fr) 380px; align-items: start; } }
+  .table tr.sel td { background: var(--green-50); }
+  .table tr.sel td:first-child { box-shadow: inset 3px 0 0 var(--green-600); }
+  .sel-input { display: flex; align-items: center; justify-content: space-between; min-height: 46px; padding: 0 14px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; }
+</style>
+</head>
+<body data-layout="admin" data-page="complaints" data-title="शिकायत प्रबंधन">
+<main>
+  <div class="row wrap" style="gap:10px;margin-bottom:14px">
+    <div class="search only-m" style="width:100%;min-height:46px"><i data-lucide="search"></i><span class="small">नंबर, नाम या मोबाइल खोजें…</span></div>
+    <div class="chips" style="flex:1">
+      <span class="chip on">सभी 53</span>
+      <span class="chip"><i data-lucide="clock"></i>लंबित 12</span>
+      <span class="chip"><i data-lucide="loader"></i>प्रगति पर 8</span>
+      <span class="chip"><i data-lucide="circle-check"></i>हल 31</span>
+      <span class="chip"><i data-lucide="circle-x"></i>अन्य विभाग 2</span>
+    </div>
+    <div class="row hide-m" style="gap:8px">
+      <span class="chip"><i data-lucide="map-pin"></i>सभी वार्ड <i data-lucide="chevron-down"></i></span>
+      <span class="chip"><i data-lucide="tag"></i>सभी प्रकार <i data-lucide="chevron-down"></i></span>
+      <span class="chip"><i data-lucide="download"></i>Excel</span>
+    </div>
+  </div>
+
+  <div class="cm">
+    <!-- desktop table -->
+    <div class="table-wrap hide-m">
+      <table class="table">
+        <thead><tr><th>नंबर</th><th>समस्या</th><th>वार्ड</th><th>शिकायतकर्ता</th><th>दिनांक</th><th>स्थिति</th></tr></thead>
+        <tbody>
+          <tr><td class="semi">0050</td><td><div class="row" style="gap:8px"><i data-lucide="trash-2" style="color:var(--green-700)"></i>नाली जाम, पानी सड़क पर <i data-lucide="image" style="color:var(--ink-3);width:16px"></i></div></td><td>4</td><td>गोपाल</td><td>आज</td><td><span class="badge st-pending"><i data-lucide="clock"></i>लंबित</span></td></tr>
+          <tr><td class="semi">0049</td><td><div class="row" style="gap:8px"><i data-lucide="lamp" style="color:#9a5f00"></i>स्कूल के सामने लाइट बंद</div></td><td>9</td><td>प्रिया</td><td>आज</td><td><span class="badge st-pending"><i data-lucide="clock"></i>लंबित</span></td></tr>
+          <tr><td class="semi">0048</td><td><div class="row" style="gap:8px"><i data-lucide="construction" style="color:var(--terracotta-600)"></i>सड़क में गड्ढा <i data-lucide="image" style="color:var(--ink-3);width:16px"></i></div></td><td>2</td><td>राजेश</td><td>कल</td><td><span class="badge st-pending"><i data-lucide="clock"></i>लंबित</span></td></tr>
+          <tr class="sel"><td class="semi">0042</td><td><div class="row" style="gap:8px"><i data-lucide="droplets" style="color:var(--green-700)"></i>हैंडपंप खराब <i data-lucide="image" style="color:var(--ink-3);width:16px"></i></div></td><td>5</td><td>सुरेश कुमार</td><td>8 दिसं</td><td><span class="badge st-progress"><i data-lucide="loader"></i>प्रगति पर</span></td></tr>
+          <tr><td class="semi">0040</td><td><div class="row" style="gap:8px"><i data-lucide="droplets" style="color:var(--green-700)"></i>पाइपलाइन लीकेज</div></td><td>3</td><td>अनीता</td><td>7 दिसं</td><td><span class="badge st-progress"><i data-lucide="loader"></i>प्रगति पर</span></td></tr>
+          <tr><td class="semi">0038</td><td><div class="row" style="gap:8px"><i data-lucide="zap" style="color:#9a5f00"></i>ट्रांसफार्मर से चिंगारी</div></td><td>8</td><td>दिनेश</td><td>6 दिसं</td><td><span class="badge st-rejected"><i data-lucide="circle-x"></i>अन्य विभाग</span></td></tr>
+          <tr><td class="semi">0031</td><td><div class="row" style="gap:8px"><i data-lucide="lamp" style="color:#9a5f00"></i>स्ट्रीट लाइट बंद</div></td><td>5</td><td>सुरेश कुमार</td><td>2 दिसं</td><td><span class="badge st-done"><i data-lucide="circle-check"></i>हल</span></td></tr>
+          <tr><td class="semi">0029</td><td><div class="row" style="gap:8px"><i data-lucide="trash-2" style="color:var(--green-700)"></i>कचरा नहीं उठाया गया</div></td><td>6</td><td>मीना</td><td>1 दिसं</td><td><span class="badge st-done"><i data-lucide="circle-check"></i>हल</span></td></tr>
+        </tbody>
+      </table>
+      <div class="row-between subtle small" style="padding:12px 16px;border-top:1px solid var(--line-2)"><span>53 में से 1–8</span><span class="row" style="gap:6px"><span class="icon-btn" style="width:34px;height:34px"><i data-lucide="chevron-left"></i></span><span class="icon-btn" style="width:34px;height:34px"><i data-lucide="chevron-right"></i></span></span></div>
+    </div>
+
+    <!-- mobile cards -->
+    <div class="grid only-m" style="gap:10px">
+      <div class="card"><div class="row-between"><span class="semi small">ACH-2026-0050</span><span class="badge st-pending"><i data-lucide="clock"></i>लंबित</span></div>
+        <div class="row" style="margin-top:8px;align-items:flex-start"><span class="ico sm"><i data-lucide="trash-2"></i></span><div><div class="semi">नाली जाम, पानी सड़क पर</div><div class="subtle">वार्ड 4 · गोपाल · आज 9:10</div></div></div>
+        <div class="grid g-2" style="gap:8px;margin-top:12px"><a class="btn btn-outline btn-sm" href="#"><i data-lucide="phone"></i>कॉल</a><a class="btn btn-primary btn-sm" href="#"><i data-lucide="user-plus"></i>सौंपें</a></div></div>
+      <div class="card"><div class="row-between"><span class="semi small">ACH-2026-0049</span><span class="badge st-pending"><i data-lucide="clock"></i>लंबित</span></div>
+        <div class="row" style="margin-top:8px;align-items:flex-start"><span class="ico sm gold"><i data-lucide="lamp"></i></span><div><div class="semi">स्कूल के सामने लाइट बंद</div><div class="subtle">वार्ड 9 · प्रिया · आज 8:02</div></div></div>
+        <div class="grid g-2" style="gap:8px;margin-top:12px"><a class="btn btn-outline btn-sm" href="#"><i data-lucide="phone"></i>कॉल</a><a class="btn btn-primary btn-sm" href="#"><i data-lucide="user-plus"></i>सौंपें</a></div></div>
+      <div class="card" style="border-color:var(--green-200);box-shadow:0 0 0 3px var(--green-100)"><div class="row-between"><span class="semi small">ACH-2026-0042</span><span class="badge st-progress"><i data-lucide="loader"></i>प्रगति पर</span></div>
+        <div class="row" style="margin-top:8px;align-items:flex-start"><span class="ico sm"><i data-lucide="droplets"></i></span><div><div class="semi">हैंडपंप खराब</div><div class="subtle">वार्ड 5 · सुरेश कुमार · 8 दिसं</div><div class="subtle">सौंपा: रामेश्वर प्रसाद (वार्ड पंच)</div></div></div>
+        <div class="grid g-2" style="gap:8px;margin-top:12px"><a class="btn btn-outline btn-sm" href="#"><i data-lucide="message-square-text"></i>नोट जोड़ें</a><a class="btn btn-primary btn-sm" href="#"><i data-lucide="circle-check"></i>हल हुआ</a></div></div>
+      <div class="card"><div class="row-between"><span class="semi small">ACH-2026-0038</span><span class="badge st-rejected"><i data-lucide="circle-x"></i>अन्य विभाग</span></div>
+        <div class="row" style="margin-top:8px;align-items:flex-start"><span class="ico sm gold"><i data-lucide="zap"></i></span><div><div class="semi">ट्रांसफार्मर से चिंगारी</div><div class="subtle">वार्ड 8 · दिनेश · 6 दिसं · बिजली विभाग को भेजी</div></div></div></div>
+    </div>
+
+    <!-- detail panel (desktop) -->
+    <aside class="card hide-m" style="position:sticky;top:96px">
+      <div class="row-between"><div><div class="subtle">शिकायत</div><div class="bold" style="font-size:19px">ACH-2026-0042</div></div><span class="icon-btn"><i data-lucide="x"></i></span></div>
+      <div class="row" style="margin-top:12px;align-items:flex-start"><span class="ico sm"><i data-lucide="droplets"></i></span>
+        <div><div class="semi">हैंडपंप खराब — पानी नहीं आ रहा</div><div class="subtle">वार्ड 5 · हनुमान मंदिर के पास · 8 दिसं</div></div></div>
+      <p class="small muted" style="margin-top:10px;background:var(--bg);padding:10px 12px;border-radius:10px">मंदिर के पास वाला हैंडपंप पिछले 5 दिन से खराब है। पानी नहीं आ रहा, आसपास के 20 परिवार परेशान हैं।</p>
+      <div class="thumbs"><div class="thumb ph ph2" style="width:70px;height:70px"><i data-lucide="image"></i></div><div class="thumb ph ph6" style="width:70px;height:70px"><i data-lucide="image"></i></div></div>
+      <div class="row" style="margin-top:12px"><div class="avatar av6" style="width:36px;height:36px;font-size:13px">सु</div><div style="flex:1"><div class="semi small">सुरेश कुमार</div><div class="xs muted">+91 90000 00012</div></div><span class="call-btn" style="width:36px;height:36px"><i data-lucide="phone"></i></span><span class="call-btn wa" style="width:36px;height:36px"><i data-lucide="message-circle"></i></span></div>
+      <div class="divider"></div>
+      <label class="field"><span class="lbl small">स्थिति बदलें</span><div class="sel-input"><span class="badge st-progress"><i data-lucide="loader"></i>प्रगति पर</span><i data-lucide="chevron-down"></i></div></label>
+      <label class="field" style="margin-top:12px"><span class="lbl small">किसे सौंपें</span><div class="sel-input"><span class="small">रामेश्वर प्रसाद · वार्ड पंच 5</span><i data-lucide="chevron-down"></i></div></label>
+      <label class="field" style="margin-top:12px"><span class="lbl small">नोट (शिकायतकर्ता को दिखेगा)</span><div class="input small" style="min-height:70px">मिस्त्री को काम सौंपा गया। पुर्ज़े मंगवाए गए हैं।</div></label>
+      <div class="row-between small" style="margin-top:12px"><span class="semi">शिकायतकर्ता को नोटिफिकेशन भेजें</span><span class="toggle on"></span></div>
+      <a class="btn btn-primary btn-block" style="margin-top:16px" href="#"><i data-lucide="save"></i>अपडेट करें</a>
+    </aside>
+  </div>
+</main>
+<script src="vendor/lucide.min.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>

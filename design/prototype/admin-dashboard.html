@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>डैशबोर्ड · स्टाफ पैनल · ई-पंचायत अचरोल</title>
+<meta name="theme-color" content="#0b3d2c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .dash2 { display: grid; gap: 16px; }
+  @media (min-width: 768px) { .dash2 { grid-template-columns: 1.35fr 1fr; gap: 20px; } }
+  .cols { gap: 6px; height: 170px; }
+  .cols-x { gap: 6px; }
+  .ylab { position: absolute; left: 0; font-size: 11px; color: var(--ink-3); transform: translateY(-100%); }
+  .bars .bar-row { grid-template-columns: 96px 1fr 30px; }
+</style>
+</head>
+<body data-layout="admin" data-page="dash" data-title="डैशबोर्ड">
+<main>
+  <div class="row-between wrap" style="margin-bottom:20px;gap:12px">
+    <div><div class="bold" style="font-size:20px">नमस्ते, रमेश जी 🙏</div><div class="subtle">शुक्रवार, 11 दिसंबर 2026 · आज 3 नई शिकायतें आईं</div></div>
+    <div class="row" style="gap:10px">
+      <a class="btn btn-outline btn-sm" href="#"><i data-lucide="file-down"></i>ग्राम सभा रिपोर्ट</a>
+      <a class="btn btn-primary btn-sm" href="admin-notice.html"><i data-lucide="plus"></i>नई सूचना</a>
+    </div>
+  </div>
+
+  <section class="grid g-2 d-g-4" style="margin-bottom:20px">
+    <div class="card stat"><div class="label"><i data-lucide="clock" style="color:var(--st-pending)"></i>लंबित शिकायतें</div><div class="num">12</div><div class="delta">3 आज आईं · 2 पांच दिन से पुरानी</div></div>
+    <div class="card stat"><div class="label"><i data-lucide="loader" style="color:var(--st-progress)"></i>प्रगति पर</div><div class="num">8</div><div class="delta">कर्मचारियों को सौंपी गईं</div></div>
+    <div class="card stat"><div class="label"><i data-lucide="circle-check" style="color:var(--st-done)"></i>इस माह हल</div><div class="num">31</div><div class="delta">औसत समय 3.2 दिन</div></div>
+    <div class="card stat"><div class="label"><i data-lucide="smartphone"></i>ऐप उपयोगकर्ता</div><div class="num">1,240</div><div class="delta">इस सप्ताह +86 नए</div></div>
+  </section>
+
+  <section class="dash2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="row-between" style="margin-bottom:4px"><div class="bold">शिकायतें — वार्ड अनुसार</div><div class="chips"><span class="chip on" style="padding:3px 12px;font-size:13px">इस माह</span><span class="chip" style="padding:3px 12px;font-size:13px">3 माह</span></div></div>
+      <div class="subtle" style="margin-bottom:8px">कुल 53 · सबसे ज़्यादा वार्ड 4 में</div>
+      <div class="cols">
+        <span class="gridline" style="bottom:70px"></span><span class="ylab" style="bottom:70px">5</span>
+        <span class="gridline" style="bottom:140px"></span><span class="ylab" style="bottom:140px">10</span>
+        <div class="c" title="वार्ड 1: 3"><span class="val"></span><i style="height:42px"></i></div>
+        <div class="c" title="वार्ड 2: 6"><span class="val"></span><i style="height:84px"></i></div>
+        <div class="c" title="वार्ड 3: 4"><span class="val"></span><i style="height:56px"></i></div>
+        <div class="c hi" title="वार्ड 4: 9"><span class="val">9</span><i style="height:126px"></i></div>
+        <div class="c" title="वार्ड 5: 7"><span class="val"></span><i style="height:98px"></i></div>
+        <div class="c" title="वार्ड 6: 5"><span class="val"></span><i style="height:70px"></i></div>
+        <div class="c" title="वार्ड 7: 2"><span class="val"></span><i style="height:28px"></i></div>
+        <div class="c" title="वार्ड 8: 4"><span class="val"></span><i style="height:56px"></i></div>
+        <div class="c" title="वार्ड 9: 8"><span class="val"></span><i style="height:112px"></i></div>
+        <div class="c" title="वार्ड 10: 3"><span class="val"></span><i style="height:42px"></i></div>
+        <div class="c" title="वार्ड 11: 2"><span class="val"></span><i style="height:28px"></i></div>
+      </div>
+      <div class="cols-x"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span></div>
+      <div class="xs muted" style="text-align:center;margin-top:2px">वार्ड नंबर</div>
+    </div>
+    <div class="card">
+      <div class="bold" style="margin-bottom:4px">शिकायतें — प्रकार अनुसार</div>
+      <div class="subtle" style="margin-bottom:14px">इस माह</div>
+      <div class="bars">
+        <div class="bar-row" title="पानी / हैंडपंप: 18"><span class="lbl">पानी / हैंडपंप</span><span class="track"><span class="fill hi" style="width:100%"></span></span><span class="v">18</span></div>
+        <div class="bar-row" title="स्ट्रीट लाइट: 12"><span class="lbl">स्ट्रीट लाइट</span><span class="track"><span class="fill" style="width:66.7%"></span></span><span class="v">12</span></div>
+        <div class="bar-row" title="नाली / सफाई: 10"><span class="lbl">नाली / सफाई</span><span class="track"><span class="fill" style="width:55.6%"></span></span><span class="v">10</span></div>
+        <div class="bar-row" title="सड़क: 7"><span class="lbl">सड़क</span><span class="track"><span class="fill" style="width:38.9%"></span></span><span class="v">7</span></div>
+        <div class="bar-row" title="बिजली: 4"><span class="lbl">बिजली</span><span class="track"><span class="fill" style="width:22.2%"></span></span><span class="v">4</span></div>
+        <div class="bar-row" title="अन्य: 2"><span class="lbl">अन्य</span><span class="track"><span class="fill" style="width:11.1%"></span></span><span class="v">2</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="dash2">
+    <div>
+      <div class="section-title"><h2 style="font-size:18px">नई शिकायतें</h2><a href="admin-complaints.html">सभी देखें <i data-lucide="chevron-right"></i></a></div>
+      <div class="list">
+        <a class="li" href="admin-complaints.html"><span class="ico sm"><i data-lucide="trash-2"></i></span><div style="flex:1;min-width:0"><div class="title small">नाली जाम, पानी सड़क पर</div><div class="meta"><span>ACH-2026-0050</span><span>वार्ड 4</span><span>आज, 9:10</span></div></div><span class="badge st-pending"><i data-lucide="clock"></i>लंबित</span></a>
+        <a class="li" href="admin-complaints.html"><span class="ico sm gold"><i data-lucide="lamp"></i></span><div style="flex:1;min-width:0"><div class="title small">स्कूल के सामने लाइट बंद</div><div class="meta"><span>ACH-2026-0049</span><span>वार्ड 9</span><span>आज, 8:02</span></div></div><span class="badge st-pending"><i data-lucide="clock"></i>लंबित</span></a>
+        <a class="li" href="admin-complaints.html"><span class="ico sm red"><i data-lucide="construction"></i></span><div style="flex:1;min-width:0"><div class="title small">सड़क में गड्ढा</div><div class="meta"><span>ACH-2026-0048</span><span>वार्ड 2</span><span>कल</span></div></div><span class="badge st-pending"><i data-lucide="clock"></i>लंबित</span></a>
+        <a class="li" href="admin-complaints.html"><span class="ico sm"><i data-lucide="droplets"></i></span><div style="flex:1;min-width:0"><div class="title small">हैंडपंप खराब</div><div class="meta"><span>ACH-2026-0042</span><span>वार्ड 5</span><span>8 दिसं</span></div></div><span class="badge st-progress"><i data-lucide="loader"></i>प्रगति पर</span></a>
+      </div>
+    </div>
+    <div class="stack">
+      <div class="section-title" style="margin-bottom:0"><h2 style="font-size:18px">पिछली सूचनाएं</h2></div>
+      <div class="card">
+        <div class="row-between"><span class="tag red">जरूरी</span><span class="subtle">आज, 9:30</span></div>
+        <div class="semi" style="margin-top:6px">वार्ड 3–6 में कल पानी बंद</div>
+        <div class="row wrap subtle" style="gap:4px 14px;margin-top:8px"><span class="row" style="gap:4px"><i data-lucide="bell"></i>1,180 फ़ोन पर पहुंची</span><span class="row" style="gap:4px"><i data-lucide="eye"></i>412 ने खोली</span></div>
+      </div>
+      <div class="card">
+        <div class="row-between"><span class="tag gold">ग्राम सभा</span><span class="subtle">10 दिसं</span></div>
+        <div class="semi" style="margin-top:6px">विशेष ग्राम सभा 15 दिसंबर को</div>
+        <div class="row wrap subtle" style="gap:4px 14px;margin-top:8px"><span class="row" style="gap:4px"><i data-lucide="bell"></i>1,172 फ़ोन पर पहुंची</span><span class="row" style="gap:4px"><i data-lucide="eye"></i>986 ने खोली</span></div>
+      </div>
+      <div class="card row" style="background:var(--marigold-100);border-color:#f2d9ab">
+        <span class="ico gold" style="background:#fff"><i data-lucide="calendar-clock"></i></span>
+        <div style="flex:1"><div class="semi">ग्राम सभा 4 दिन बाद</div><div class="subtle">रिमाइंडर नोटिफिकेशन 14 दिसं शाम को अपने आप जाएगा</div></div>
+      </div>
+    </div>
+  </section>
+  <p class="xs muted" style="margin-top:16px">सभी आंकड़े डमी हैं।</p>
+</main>
+<script src="vendor/lucide.min.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>

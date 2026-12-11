@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>फोटो गैलरी · ई-पंचायत अचरोल</title>
+<meta name="theme-color" content="#12613f">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .gal { display: grid; grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; gap: 10px; }
+  .gal .big { grid-column: span 2; grid-row: span 2; }
+  .gal .wide { grid-column: span 2; }
+  @media (min-width: 768px) { .gal { grid-template-columns: repeat(4, 1fr); grid-auto-rows: 200px; gap: 16px; } }
+  .play-ov { position: absolute; width: 54px; height: 54px; border-radius: 50%; background: rgba(255,255,255,.92); color: var(--green-800); display: grid; place-items: center; }
+  .play-ov svg.lucide { width: 24px; height: 24px; stroke-width: 2; }
+</style>
+</head>
+<body data-page="gallery" data-title="फोटो गैलरी" data-back="more.html">
+<main><div class="container">
+  <div class="page-head">
+    <div class="crumbs"><a href="index.html">होम</a> / फोटो गैलरी</div>
+    <h1>फोटो गैलरी</h1>
+    <p>पंचायत के कार्यक्रम, विकास कार्य और गांव के पल</p>
+  </div>
+
+  <div class="chips" style="margin-bottom:18px">
+    <span class="chip on">सभी</span><span class="chip">विकास कार्य</span><span class="chip">ग्राम सभा</span><span class="chip">त्योहार</span><span class="chip">शिविर</span><span class="chip">स्वच्छता अभियान</span>
+  </div>
+
+  <div class="gal">
+    <div class="ph ph1 big"><span class="ph-note">फोटो</span><i data-lucide="image"></i><div class="cap">स्वच्छता अभियान · 6 दिसं 2026 · 24 फोटो</div></div>
+    <div class="ph ph2"><i data-lucide="image"></i><div class="cap">ग्राम सभा · नवंबर</div></div>
+    <div class="ph ph3"><i data-lucide="image"></i><div class="cap">स्वास्थ्य शिविर</div></div>
+    <div class="ph ph4"><span class="play-ov"><i data-lucide="play"></i></span><div class="cap">वीडियो: सड़क निर्माण</div></div>
+    <div class="ph ph6"><i data-lucide="image"></i><div class="cap">वृक्षारोपण</div></div>
+    <div class="ph ph5 wide"><i data-lucide="image"></i><div class="cap">दीपावली उत्सव · 18 फोटो</div></div>
+    <div class="ph ph2"><i data-lucide="image"></i><div class="cap">हैंडपंप लोकार्पण</div></div>
+    <div class="ph ph1"><i data-lucide="image"></i><div class="cap">आंगनवाड़ी</div></div>
+    <div class="ph ph3"><i data-lucide="image"></i><div class="cap">तालाब गहरीकरण</div></div>
+    <div class="ph ph4"><i data-lucide="image"></i><div class="cap">खेल प्रतियोगिता</div></div>
+  </div>
+  <div style="text-align:center;margin-top:20px"><a class="btn btn-outline btn-sm" href="#">और फोटो देखें</a></div>
+  <p class="subtle xs" style="margin-top:12px;text-align:center">रंगीन बॉक्स केवल जगह दिखाते हैं — असली फोटो पंचायत द्वारा अपलोड की जाएंगी।</p>
+</div></main>
+<script src="vendor/lucide.min.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>

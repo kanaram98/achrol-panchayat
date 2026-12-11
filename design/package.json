@@ -1,0 +1,13 @@
+{
+  "name": "achrol-design",
+  "version": "1.0.0",
+  "scripts": {
+    "render": "node tools/render.mjs"
+  },
+  "devDependencies": {
+    "lucide": "^1.90.0",
+    "puppeteer-core": "^26.1.0"
+  },
+  "type": "module",
+  "private": true
+}

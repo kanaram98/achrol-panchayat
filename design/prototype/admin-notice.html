@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>नई सूचना · स्टाफ पैनल · ई-पंचायत अचरोल</title>
+<meta name="theme-color" content="#0b3d2c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .nf { display: grid; gap: 20px; }
+  @media (min-width: 768px) { .nf { grid-template-columns: minmax(0, 1fr) 360px; align-items: start; } }
+  .rec { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 14px; background: var(--terracotta-100); border: 1px solid #f3cbbd; }
+  .rec .stop { width: 44px; height: 44px; border-radius: 50%; background: var(--terracotta-600); color: #fff; display: grid; place-items: center; flex: none; }
+  .rec .wave i { background: #e9a993; }
+  .rec .wave i.p { background: var(--terracotta-600); }
+  .opt-row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line-2); }
+  .opt-row:last-child { border-bottom: 0; }
+  .phone { background: #1c2420; border-radius: 28px; padding: 14px 12px 18px; color: #fff; }
+  .notif { background: rgba(255,255,255,.95); color: var(--ink); border-radius: 16px; padding: 10px 12px; display: flex; gap: 10px; }
+</style>
+</head>
+<body data-layout="admin" data-page="notice-new" data-title="नई सूचना भेजें">
+<main>
+  <div class="nf">
+    <form class="card card-l" onsubmit="return false">
+      <label class="field"><span class="lbl">शीर्षक <span class="req">*</span></span><div class="input">वार्ड 3 से 6 में कल पानी की आपूर्ति बंद रहेगी</div></label>
+
+      <div class="field" style="margin-top:16px"><span class="lbl">श्रेणी</span>
+        <div class="chips wrap" style="flex-wrap:wrap">
+          <span class="chip on"><i data-lucide="triangle-alert"></i>जरूरी</span><span class="chip"><i data-lucide="landmark"></i>ग्राम सभा</span><span class="chip"><i data-lucide="scroll-text"></i>योजना</span><span class="chip"><i data-lucide="tent"></i>शिविर</span><span class="chip"><i data-lucide="droplets"></i>पानी-बिजली</span><span class="chip">सामान्य</span>
+        </div></div>
+
+      <label class="field" style="margin-top:16px"><span class="lbl">विवरण <span class="req">*</span></span>
+        <div class="input" style="min-height:120px;line-height:1.7">पाइपलाइन मरम्मत के कारण 12 दिसंबर को वार्ड 3, 4, 5 और 6 में सुबह 10 बजे से दोपहर 2 बजे तक पानी की आपूर्ति बंद रहेगी। कृपया पहले से पानी भरकर रखें।</div>
+        <div class="row-between hint"><span class="row" style="gap:6px"><i data-lucide="languages" style="width:16px"></i>अंग्रेज़ी अनुवाद अपने आप बनेगा (जांच सकते हैं)</span><span>164 / 1000</span></div></label>
+
+      <div class="field" style="margin-top:16px"><span class="lbl">ऑडियो सूचना <span class="subtle">(जो पढ़ नहीं सकते उनके लिए)</span></span>
+        <div class="rec">
+          <span class="stop"><i data-lucide="square"></i></span>
+          <div style="flex:1;min-width:0">
+            <div class="row small semi" style="gap:6px;color:var(--terracotta-600)"><span style="width:8px;height:8px;border-radius:50%;background:var(--terracotta-600)"></span>रिकॉर्डिंग चल रही है…</div>
+            <div class="wave"><i class="p" style="height:10px"></i><i class="p" style="height:18px"></i><i class="p" style="height:26px"></i><i class="p" style="height:14px"></i><i class="p" style="height:22px"></i><i class="p" style="height:30px"></i><i class="p" style="height:16px"></i><i class="p" style="height:24px"></i><i class="p" style="height:12px"></i><i class="p" style="height:20px"></i><i class="p" style="height:28px"></i><i class="p" style="height:18px"></i><i style="height:4px"></i><i style="height:4px"></i><i style="height:4px"></i><i style="height:4px"></i><i style="height:4px"></i><i style="height:4px"></i><i style="height:4px"></i><i style="height:4px"></i></div>
+          </div>
+          <span class="semi" style="color:var(--terracotta-600)">0:42</span>
+        </div></div>
+
+      <div class="field" style="margin-top:16px"><span class="lbl">फोटो / PDF जोड़ें</span>
+        <div class="upload" style="padding:14px"><span class="ico sm" style="background:#fff"><i data-lucide="paperclip"></i></span><div class="small semi">फाइल चुनें या यहां खींचें</div></div></div>
+
+      <div class="field" style="margin-top:16px"><span class="lbl">किसे भेजें</span>
+        <div class="chips" style="flex-wrap:wrap"><span class="chip">सभी वार्ड</span><span class="chip on">वार्ड 3</span><span class="chip on">वार्ड 4</span><span class="chip on">वार्ड 5</span><span class="chip on">वार्ड 6</span><span class="chip"><i data-lucide="plus"></i>और</span></div></div>
+
+      <div class="divider" style="margin:20px 0 6px"></div>
+      <div class="opt-row"><span class="ico sm"><i data-lucide="bell-ring"></i></span><div style="flex:1"><div class="semi">पुश नोटिफिकेशन भेजें</div><div class="subtle">चुने वार्ड के लगभग 430 फ़ोन</div></div><span class="toggle on"></span></div>
+      <div class="opt-row"><span class="ico sm red"><i data-lucide="megaphone"></i></span><div style="flex:1"><div class="semi">होम पेज पर “जरूरी” बैनर</div><div class="subtle">12 दिसंबर शाम तक दिखेगा</div></div><span class="toggle on"></span></div>
+      <div class="opt-row"><span class="ico sm" style="background:#dcf5e5;color:var(--wa)"><i data-lucide="message-circle"></i></span><div style="flex:1"><div class="semi">WhatsApp संदेश तैयार करें</div><div class="subtle">गांव के ग्रुप में भेजने के लिए लिंक सहित</div></div><span class="toggle on"></span></div>
+      <div class="opt-row"><span class="ico sm blue"><i data-lucide="calendar-clock"></i></span><div style="flex:1"><div class="semi">समय तय करें</div><div class="subtle">अभी भेजें</div></div><span class="toggle"></span></div>
+
+      <div class="grid d-g-2" style="gap:12px;margin-top:18px">
+        <a class="btn btn-outline" href="#"><i data-lucide="save"></i>ड्राफ्ट सेव करें</a>
+        <a class="btn btn-primary" href="#"><i data-lucide="send"></i>प्रकाशित करें</a>
+      </div>
+    </form>
+
+    <aside class="stack" style="position:sticky;top:96px">
+      <div class="bold">पूर्वावलोकन</div>
+      <div class="phone">
+        <div class="row-between xs" style="opacity:.7;padding:0 6px 10px"><span>9:41</span><span class="row" style="gap:4px"><i data-lucide="signal" style="width:14px"></i><i data-lucide="battery-medium" style="width:16px"></i></span></div>
+        <div class="notif">
+          <div class="logo" style="width:34px;height:34px;font-size:18px;border-radius:9px">अ</div>
+          <div style="min-width:0"><div class="row-between xs"><span class="semi">ई-पंचायत अचरोल</span><span class="muted">अभी</span></div>
+            <div class="semi small" style="line-height:1.4">⚠️ वार्ड 3 से 6 में कल पानी की आपूर्ति बंद रहेगी</div>
+            <div class="xs muted" style="line-height:1.4">पाइपलाइन मरम्मत के कारण 12 दिसंबर को सुबह 10 बजे से…</div></div>
+        </div>
+      </div>
+      <div class="alert" style="margin-top:4px">
+        <div class="ico"><i data-lucide="megaphone"></i></div>
+        <div class="small"><b>जरूरी सूचना:</b> वार्ड 3 से 6 में कल पानी की आपूर्ति बंद रहेगी।<div class="xs" style="opacity:.8">होम पेज बैनर</div></div>
+      </div>
+      <div class="card flat" style="background:#e7f6ec;border-color:#bfe6cb">
+        <div class="row xs semi" style="gap:6px;color:var(--wa);margin-bottom:6px"><i data-lucide="message-circle" style="width:16px"></i>WhatsApp संदेश</div>
+        <div class="small" style="line-height:1.6">*ग्राम पंचायत अचरोल — जरूरी सूचना*<br>वार्ड 3 से 6 में कल 12 दिसंबर को सुबह 10 से 2 बजे तक पानी बंद रहेगी।<br><span style="color:var(--st-progress)">achrol.example/n/118</span></div>
+      </div>
+    </aside>
+  </div>
+</main>
+<script src="vendor/lucide.min.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>सरकारी योजनाएं · ई-पंचायत अचरोल</title>
+<meta name="theme-color" content="#12613f">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .scheme { display: flex; flex-direction: column; }
+  .scheme .foot { margin-top: auto; padding-top: 14px; display: flex; align-items: center; justify-content: space-between; }
+</style>
+</head>
+<body data-page="schemes" data-title="सरकारी योजनाएं" data-back="index.html">
+<main><div class="container">
+  <div class="page-head">
+    <div class="crumbs"><a href="index.html">होम</a> / सरकारी योजनाएं</div>
+    <h1>सरकारी योजनाएं</h1>
+    <p>कौन पात्र है, कौन-से दस्तावेज़ चाहिए और आवेदन कहां करें — आसान भाषा में</p>
+  </div>
+
+  <div class="alert offline" style="margin-bottom:16px">
+    <div class="ico"><i data-lucide="wifi-off"></i></div>
+    <div class="small"><b style="color:var(--ink)">आप ऑफलाइन हैं।</b> सहेजी गई जानकारी दिखाई जा रही है — इंटरनेट आने पर अपने आप अपडेट होगी।</div>
+  </div>
+
+  <div class="grid d-g-2" style="margin-bottom:16px;grid-template-columns:1fr">
+    <div class="search"><i data-lucide="search"></i>योजना का नाम खोजें…</div>
+  </div>
+  <div class="chips" style="margin-bottom:20px">
+    <span class="chip on">सभी (9)</span><span class="chip"><i data-lucide="house"></i>आवास</span><span class="chip"><i data-lucide="shovel"></i>रोज़गार</span>
+    <span class="chip"><i data-lucide="wheat"></i>किसान</span><span class="chip"><i data-lucide="hand-heart"></i>पेंशन</span><span class="chip"><i data-lucide="heart-pulse"></i>स्वास्थ्य</span>
+    <span class="chip"><i data-lucide="graduation-cap"></i>शिक्षा</span><span class="chip"><i data-lucide="baby"></i>महिला व बाल</span>
+  </div>
+
+  <a class="card row" href="#" style="background:linear-gradient(120deg,var(--marigold-100),#fff7e8);border-color:#f2d9ab;margin-bottom:20px;gap:14px">
+    <span class="ico lg gold" style="background:#fff"><i data-lucide="sparkles"></i></span>
+    <div style="flex:1"><div class="bold">मेरे लिए कौन-सी योजना?</div><div class="subtle">3 आसान सवालों के जवाब दें, हम आपके लिए योजनाएं बताएंगे</div></div>
+    <i data-lucide="chevron-right"></i></a>
+
+  <div class="grid d-g-3">
+    <a class="card scheme" href="scheme-detail.html"><div class="row-between"><span class="ico gold"><i data-lucide="house"></i></span><span class="tag grey">केंद्र</span></div>
+      <div class="bold" style="margin-top:12px">प्रधानमंत्री आवास योजना (ग्रामीण)</div><p class="subtle">पक्का घर बनाने के लिए ₹1.20 लाख तक की सहायता</p>
+      <div class="foot"><span class="small semi" style="color:var(--green-700)">पात्रता व दस्तावेज़</span><i data-lucide="arrow-right"></i></div></a>
+    <a class="card scheme" href="scheme-detail.html"><div class="row-between"><span class="ico"><i data-lucide="shovel"></i></span><span class="tag grey">केंद्र</span></div>
+      <div class="bold" style="margin-top:12px">महात्मा गांधी नरेगा</div><p class="subtle">हर ग्रामीण परिवार को साल में 100 दिन तक का रोज़गार</p>
+      <div class="foot"><span class="small semi" style="color:var(--green-700)">पात्रता व दस्तावेज़</span><i data-lucide="arrow-right"></i></div></a>
+    <a class="card scheme" href="scheme-detail.html"><div class="row-between"><span class="ico"><i data-lucide="wheat"></i></span><span class="tag grey">केंद्र</span></div>
+      <div class="bold" style="margin-top:12px">पीएम किसान सम्मान निधि</div><p class="subtle">किसान परिवारों को ₹6,000 प्रति वर्ष, तीन किस्तों में</p>
+      <div class="foot"><span class="small semi" style="color:var(--green-700)">पात्रता व दस्तावेज़</span><i data-lucide="arrow-right"></i></div></a>
+    <a class="card scheme" href="scheme-detail.html"><div class="row-between"><span class="ico blue"><i data-lucide="hand-heart"></i></span><span class="tag grey">राज्य</span></div>
+      <div class="bold" style="margin-top:12px">सामाजिक सुरक्षा पेंशन</div><p class="subtle">वृद्धावस्था, विधवा/एकल नारी एवं विशेष योग्यजन मासिक पेंशन</p>
+      <div class="foot"><span class="small semi" style="color:var(--green-700)">पात्रता व दस्तावेज़</span><i data-lucide="arrow-right"></i></div></a>
+    <a class="card scheme" href="scheme-detail.html"><div class="row-between"><span class="ico red"><i data-lucide="heart-pulse"></i></span><span class="tag grey">केंद्र + राज्य</span></div>
+      <div class="bold" style="margin-top:12px">आयुष्मान भारत स्वास्थ्य बीमा</div><p class="subtle">पात्र परिवारों को ₹5 लाख तक का मुफ्त इलाज</p>
+      <div class="foot"><span class="small semi" style="color:var(--green-700)">पात्रता व दस्तावेज़</span><i data-lucide="arrow-right"></i></div></a>
+    <a class="card scheme" href="scheme-detail.html"><div class="row-between"><span class="ico gold"><i data-lucide="flame"></i></span><span class="tag grey">केंद्र</span></div>
+      <div class="bold" style="margin-top:12px">प्रधानमंत्री उज्ज्वला योजना</div><p class="subtle">गरीब परिवारों की महिलाओं को मुफ्त गैस कनेक्शन</p>
+      <div class="foot"><span class="small semi" style="color:var(--green-700)">पात्रता व दस्तावेज़</span><i data-lucide="arrow-right"></i></div></a>
+    <a class="card scheme" href="scheme-detail.html"><div class="row-between"><span class="ico"><i data-lucide="package"></i></span><span class="tag grey">केंद्र + राज्य</span></div>
+      <div class="bold" style="margin-top:12px">राष्ट्रीय खाद्य सुरक्षा (राशन)</div><p class="subtle">पात्र परिवारों के हर सदस्य को हर माह 5 किलो मुफ्त अनाज</p>
+      <div class="foot"><span class="small semi" style="color:var(--green-700)">पात्रता व दस्तावेज़</span><i data-lucide="arrow-right"></i></div></a>
+    <a class="card scheme" href="scheme-detail.html"><div class="row-between"><span class="ico blue"><i data-lucide="bath"></i></span><span class="tag grey">केंद्र</span></div>
+      <div class="bold" style="margin-top:12px">स्वच्छ भारत मिशन (ग्रामीण)</div><p class="subtle">घर में शौचालय बनाने के लिए ₹12,000 प्रोत्साहन राशि</p>
+      <div class="foot"><span class="small semi" style="color:var(--green-700)">पात्रता व दस्तावेज़</span><i data-lucide="arrow-right"></i></div></a>
+    <a class="card scheme" href="scheme-detail.html"><div class="row-between"><span class="ico gold"><i data-lucide="graduation-cap"></i></span><span class="tag grey">राज्य</span></div>
+      <div class="bold" style="margin-top:12px">छात्रवृत्ति योजनाएं</div><p class="subtle">स्कूल व कॉलेज के पात्र विद्यार्थियों को छात्रवृत्ति</p>
+      <div class="foot"><span class="small semi" style="color:var(--green-700)">पात्रता व दस्तावेज़</span><i data-lucide="arrow-right"></i></div></a>
+  </div>
+
+  <p class="subtle" style="margin-top:20px;display:flex;gap:8px;align-items:flex-start"><i data-lucide="info"></i>राशि व नियम समय-समय पर बदल सकते हैं। आवेदन से पहले आधिकारिक पोर्टल या पंचायत कार्यालय से पुष्टि करें।</p>
+</div></main>
+<script src="vendor/lucide.min.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>

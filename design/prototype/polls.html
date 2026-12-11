@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>मतदान व सुझाव · ई-पंचायत अचरोल</title>
+<meta name="theme-color" content="#12613f">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .radio { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #cfc7b8; flex: none; background: #fff; }
+</style>
+</head>
+<body data-page="polls" data-title="मतदान व सुझाव" data-back="more.html">
+<main><div class="container">
+  <div class="page-head">
+    <div class="crumbs"><a href="index.html">होम</a> / मतदान व सुझाव</div>
+    <h1>मतदान व सुझाव</h1>
+    <p>गांव के फैसलों में आपकी राय — परिणाम ग्राम सभा में रखे जाएंगे</p>
+  </div>
+
+  <div class="split">
+    <div class="stack-l">
+      <section class="card card-l">
+        <div class="row-between wrap" style="gap:8px"><span class="tag"><i data-lucide="vote"></i>चालू मतदान</span><span class="subtle">20 दिसंबर तक</span></div>
+        <h2 style="font-size:20px;margin-top:10px">अगले साल सबसे पहले कौन-सा काम होना चाहिए?</h2>
+        <p class="subtle" style="margin-top:2px">612 लोगों ने वोट दिया</p>
+        <div style="margin-top:16px">
+          <div class="poll-opt mine"><span class="fillbg" style="width:42%"></span><div class="in"><span class="row" style="gap:8px"><i data-lucide="circle-check" style="color:var(--green-700)"></i>पक्की सड़क (वार्ड 8–11)</span><span>42%</span></div></div>
+          <div class="poll-opt"><span class="fillbg" style="width:31%"></span><div class="in"><span>नई पेयजल टंकी</span><span>31%</span></div></div>
+          <div class="poll-opt"><span class="fillbg" style="width:15%"></span><div class="in"><span>खेल मैदान</span><span>15%</span></div></div>
+          <div class="poll-opt"><span class="fillbg" style="width:12%"></span><div class="in"><span>सार्वजनिक पुस्तकालय</span><span>12%</span></div></div>
+        </div>
+        <div class="row small" style="margin-top:14px;color:var(--green-700)"><i data-lucide="check-check"></i><span class="semi">आपने वोट दिया · एक मोबाइल नंबर से एक वोट</span></div>
+      </section>
+
+      <section class="card card-l">
+        <div class="row-between wrap" style="gap:8px"><span class="tag"><i data-lucide="vote"></i>चालू मतदान</span><span class="subtle">25 दिसंबर तक</span></div>
+        <h2 style="font-size:20px;margin-top:10px">ग्राम सभा के लिए कौन-सा समय सबसे सुविधाजनक है?</h2>
+        <div style="margin-top:16px">
+          <div class="poll-opt"><div class="in" style="justify-content:flex-start"><span class="radio"></span>सुबह 9 से 11 बजे</div></div>
+          <div class="poll-opt"><div class="in" style="justify-content:flex-start"><span class="radio"></span>सुबह 11 से 1 बजे</div></div>
+          <div class="poll-opt"><div class="in" style="justify-content:flex-start"><span class="radio"></span>शाम 4 से 6 बजे</div></div>
+        </div>
+        <a class="btn btn-primary" style="margin-top:16px" href="#"><i data-lucide="send"></i>वोट दें</a>
+      </section>
+
+      <section>
+        <div class="section-title"><h2>पिछले परिणाम</h2></div>
+        <div class="list">
+          <div class="li"><span class="ico sm"><i data-lucide="chart-bar"></i></span><div style="flex:1"><div class="title">स्वच्छता अभियान किस दिन हो?</div><div class="meta"><span>परिणाम: शनिवार (58%)</span><span>480 वोट</span></div></div><span class="badge st-done"><i data-lucide="circle-check"></i>लागू</span></div>
+          <div class="li"><span class="ico sm"><i data-lucide="chart-bar"></i></span><div style="flex:1"><div class="title">नई स्ट्रीट लाइट पहले कहां लगें?</div><div class="meta"><span>परिणाम: मुख्य बाज़ार (47%)</span><span>530 वोट</span></div></div><span class="badge st-progress"><i data-lucide="loader"></i>कार्य स्वीकृत</span></div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="stack-l sticky" style="margin-top:24px">
+      <form class="card" onsubmit="return false">
+        <div class="row" style="margin-bottom:12px"><span class="ico gold"><i data-lucide="lightbulb"></i></span><div><div class="bold">सुझाव दें</div><div class="subtle">गांव को बेहतर बनाने का आपका विचार</div></div></div>
+        <label class="field"><span class="lbl">विषय</span><div class="input row-between"><span>शिक्षा</span><i data-lucide="chevron-down"></i></div></label>
+        <label class="field"><span class="lbl">आपका सुझाव</span><div class="input" style="min-height:110px;color:var(--ink-3)">जैसे: विद्यालय में शाम को निःशुल्क कंप्यूटर कक्षा…</div></label>
+        <div class="row-between" style="margin-top:14px"><span class="small semi">नाम छुपाकर भेजें</span><span class="toggle on"></span></div>
+        <div class="grid" style="gap:10px;margin-top:16px">
+          <a class="btn btn-primary btn-block" href="#"><i data-lucide="send"></i>सुझाव भेजें</a>
+          <a class="btn btn-outline btn-block" href="#"><i data-lucide="mic"></i>बोलकर सुझाव दें</a>
+        </div>
+      </form>
+    </aside>
+  </div>
+</div></main>
+<script src="vendor/lucide.min.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>
