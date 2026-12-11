@@ -31,7 +31,7 @@
   const group = {
     home: 'home', notices: 'notices', 'notice-detail': 'notices',
     schemes: 'schemes', 'scheme-detail': 'schemes',
-    complaint: 'complaint', track: 'complaint',
+    complaint: 'complaint', 'complaint-done': 'complaint', 'complaint-limit': 'complaint', 'complaint-closed': 'complaint',
     works: 'works', contacts: 'contacts', team: 'more', about: 'more',
     services: 'more', gallery: 'more', polls: 'more', more: 'more'
   }[page] || 'more';
@@ -81,7 +81,7 @@ ${strip}
   <div class="fgrid">
     <div><div class="row"><div class="logo">अ</div><div><div class="bold" style="color:#fff">Gram Panchayat Achrol</div><div class="xs">Digital information &amp; service platform</div></div></div>
       <p style="margin-top:12px">Panchayat Bhawan, Achrol, Jaipur, Rajasthan</p></div>
-    <div><h4>Services</h4><a href="complaint.html">File a complaint</a><a href="track.html">Track complaint</a><a href="services.html">Certificates</a><a href="schemes.html">Schemes</a></div>
+    <div><h4>Services</h4><a href="complaint.html">File a complaint</a><a href="complaint-closed.html">Complaint box timings</a><a href="services.html">Certificates</a><a href="schemes.html">Schemes</a></div>
     <div><h4>Information</h4><a href="about.html">About Achrol</a><a href="team.html">Panchayat team</a><a href="works.html">Development works</a><a href="gallery.html">Gallery</a></div>
     <div><h4>Office</h4><p>Mon–Sat · 10:00 AM – 5:00 PM</p><p>+91 90000 00000</p><p>office@achrol.example</p></div>
   </div>
@@ -91,7 +91,7 @@ ${strip}
   <div class="fgrid">
     <div><div class="row"><div class="logo">अ</div><div><div class="bold" style="color:#fff">ग्राम पंचायत अचरोल</div><div class="xs">डिजिटल सूचना एवं सेवा मंच</div></div></div>
       <p style="margin-top:12px">पंचायत भवन, अचरोल, जिला जयपुर, राजस्थान</p></div>
-    <div><h4>सेवाएं</h4><a href="complaint.html">शिकायत दर्ज करें</a><a href="track.html">शिकायत की स्थिति</a><a href="services.html">प्रमाण पत्र सेवाएं</a><a href="schemes.html">सरकारी योजनाएं</a></div>
+    <div><h4>सेवाएं</h4><a href="complaint.html">शिकायत दर्ज करें</a><a href="complaint-closed.html">शिकायत पेटी कब खुलेगी</a><a href="services.html">प्रमाण पत्र सेवाएं</a><a href="schemes.html">सरकारी योजनाएं</a></div>
     <div><h4>जानकारी</h4><a href="about.html">अचरोल के बारे में</a><a href="team.html">पंचायत टीम</a><a href="works.html">विकास कार्य</a><a href="gallery.html">फोटो गैलरी</a></div>
     <div><h4>कार्यालय</h4><p>सोम–शनि · सुबह 10 से शाम 5 बजे</p><p>+91 90000 00000</p><p>office@achrol.example</p></div>
   </div>
@@ -102,39 +102,78 @@ ${strip}
     main.insertAdjacentHTML('afterend', footer + bottom);
   }
 
-  /* ---------------- admin (staff) layout ---------------- */
+  /* ---------------- admin (staff) layout ----------------
+     data-role picks who is logged in, which decides the menu:
+       pradhan – full access (only role that can delete, manage members, grant permissions)
+       staff   – only what the Pradhan has allowed (here: post notices, complaint box, content)
+       ward    – ward member: sees all complaints, updates the ones assigned to them      */
   else {
     b.classList.add('admin-body');
+    const role = b.dataset.role || 'pradhan';
     const aon = (p) => (p === page ? ' on' : '');
+    const link = (p, href, icon, label, extra = '') =>
+      `<a class="${aon(p)}" href="${href}"><i data-lucide="${icon}"></i>${label}${extra}</a>`;
+    const boxDot = '<span class="count" style="background:#2fa36b">खुली</span>';
+
+    const people = {
+      pradhan: { av: 'सु', cls: 'av1', name: 'सुनीता देवी', post: 'सरपंच (प्रधान)', badge: '<span class="tag gold"><i data-lucide="crown"></i>प्रधान · पूर्ण अधिकार</span>' },
+      staff: { av: 'रा', cls: 'av4', name: 'रमेश कुमार', post: 'ग्राम विकास अधिकारी', badge: '<span class="tag"><i data-lucide="key-round"></i>स्टाफ · सीमित अनुमति</span>' },
+      ward: { av: 'रा', cls: 'av6', name: 'रामेश्वर प्रसाद', post: 'वार्ड पंच · वार्ड 5', badge: '<span class="tag blue-tag"><i data-lucide="map-pin"></i>वार्ड पंच</span>' },
+    };
+    const me = people[role];
+
+    const menus = {
+      pradhan: `
+        ${link('dash', 'admin-dashboard.html', 'layout-dashboard', 'डैशबोर्ड')}
+        ${link('complaints', 'admin-complaints.html', 'inbox', 'शिकायतें', '<span class="count">12</span>')}
+        ${link('box', 'admin-box.html', 'archive', 'शिकायत पेटी', boxDot)}
+        ${link('notice-new', 'admin-notice.html', 'megaphone', 'सूचनाएं')}
+        <div class="navlabel">सामग्री</div>
+        ${link('x', '#', 'scroll-text', 'योजनाएं')}${link('x', '#', 'hammer', 'विकास कार्य')}${link('x', '#', 'images', 'गैलरी')}${link('x', '#', 'vote', 'मतदान')}
+        <div class="navlabel">केवल प्रधान</div>
+        ${link('users', 'admin-users.html', 'user-cog', 'सदस्य व अनुमतियां')}
+        ${link('x', '#', 'history', 'गतिविधि लॉग')}`,
+      staff: `
+        ${link('notice-new', 'admin-notice.html', 'megaphone', 'सूचनाएं')}
+        ${link('box', 'admin-box.html', 'archive', 'शिकायत पेटी', boxDot)}
+        <div class="navlabel">सामग्री</div>
+        ${link('x', '#', 'scroll-text', 'योजनाएं')}${link('x', '#', 'hammer', 'विकास कार्य')}${link('x', '#', 'images', 'गैलरी')}
+        <div class="navlabel">आपकी अनुमतियां</div>
+        <div class="xs" style="padding:2px 12px;color:#9fbfae;line-height:1.7">सूचना पोस्ट करना · शिकायत पेटी खोलना/बंद करना · सामग्री संपादन<br>(प्रधान द्वारा दी गई)</div>`,
+      ward: `
+        ${link('ward-mine', 'admin-ward.html', 'clipboard-list', 'मुझे सौंपी गईं', '<span class="count">3</span>')}
+        ${link('x', '#', 'inbox', 'सभी शिकायतें')}
+        <div class="navlabel">आपकी अनुमतियां</div>
+        <div class="xs" style="padding:2px 12px;color:#9fbfae;line-height:1.7">सभी शिकायतें देखना · सौंपी गई शिकायत अपडेट करना</div>`,
+    };
+
+    const bottoms = {
+      pradhan: [['dash', 'admin-dashboard.html', 'layout-dashboard', 'डैशबोर्ड'], ['complaints', 'admin-complaints.html', 'inbox', 'शिकायतें'],
+        ['box', 'admin-box.html', 'archive', 'पेटी', 'cta'], ['users', 'admin-users.html', 'user-cog', 'सदस्य'], ['x', '#', 'menu', 'और']],
+      staff: [['notice-new', 'admin-notice.html', 'megaphone', 'सूचनाएं'], ['x', 'admin-notice.html', 'plus', 'नई सूचना', 'cta'],
+        ['box', 'admin-box.html', 'archive', 'पेटी'], ['x', '#', 'menu', 'और']],
+      ward: [['ward-mine', 'admin-ward.html', 'clipboard-list', 'मेरी शिकायतें'], ['x', '#', 'inbox', 'सभी शिकायतें'], ['x', '#', 'menu', 'और']],
+    }[role];
+
     const shell = document.createElement('div');
     shell.className = 'admin-shell';
     shell.innerHTML = `
 <aside class="sidebar">
   <div class="brand"><div class="logo">अ</div><div><div class="brand-name">ई-पंचायत अचरोल</div><div class="brand-sub">स्टाफ पैनल</div></div></div>
-  <nav>
-    <a class="${aon('dash')}" href="admin-dashboard.html"><i data-lucide="layout-dashboard"></i>डैशबोर्ड</a>
-    <a class="${aon('complaints')}" href="admin-complaints.html"><i data-lucide="inbox"></i>शिकायतें<span class="count">12</span></a>
-    <a class="${aon('notice-new')}" href="admin-notice.html"><i data-lucide="megaphone"></i>सूचनाएं</a>
-    <a href="#"><i data-lucide="scroll-text"></i>योजनाएं</a>
-    <div class="navlabel">सामग्री</div>
-    <a href="#"><i data-lucide="users"></i>पंचायत टीम</a>
-    <a href="#"><i data-lucide="hammer"></i>विकास कार्य</a>
-    <a href="#"><i data-lucide="images"></i>गैलरी</a>
-    <a href="#"><i data-lucide="vote"></i>मतदान</a>
-    <a href="#"><i data-lucide="settings"></i>सेटिंग्स</a>
-  </nav>
-  <div class="me"><div class="avatar av2" style="width:38px;height:38px;font-size:14px">रा</div>
-    <div style="min-width:0"><div class="semi small" style="color:#fff">रमेश कुमार</div><div class="xs" style="color:#9fbfae">ग्राम विकास अधिकारी</div></div>
+  <nav>${menus[role]}</nav>
+  <div class="me"><div class="avatar ${me.cls}" style="width:38px;height:38px;font-size:14px">${me.av}</div>
+    <div style="min-width:0"><div class="semi small" style="color:#fff">${me.name}</div><div class="xs" style="color:#9fbfae">${me.post}</div></div>
     <i data-lucide="log-out" style="margin-left:auto"></i></div>
 </aside>
 <div class="admin-col">
   <header class="admin-top"><div class="in">
     <div class="brand only-m"><div class="logo" style="width:36px;height:36px;font-size:19px">अ</div></div>
     <div class="admin-title"><h1>${title}</h1></div>
+    <span class="hide-m">${me.badge}</span>
     <div class="spacer" style="flex:1"></div>
-    <div class="search hide-m" style="min-height:42px;width:280px"><i data-lucide="search"></i><span class="small">शिकायत नंबर या नाम खोजें…</span></div>
+    ${role === 'ward' ? '' : '<div class="search hide-m" style="min-height:42px;width:260px"><i data-lucide="search"></i><span class="small">शिकायत नंबर या नाम खोजें…</span></div>'}
     <a class="icon-btn" href="#"><i data-lucide="bell"></i><span class="dot"></span></a>
-    <div class="avatar av2 hide-m" style="width:40px;height:40px;font-size:14px">रा</div>
+    <div class="avatar ${me.cls} hide-m" style="width:40px;height:40px;font-size:14px">${me.av}</div>
   </div></header>
 </div>`;
     main.className = (main.className + ' admin-main').trim();
@@ -142,12 +181,8 @@ ${strip}
     shell.querySelector('.admin-col').appendChild(main);
     shell.insertAdjacentHTML('beforebegin', strip);
     shell.insertAdjacentHTML('afterend', `
-<nav class="bottomnav">
-  <a class="${aon('dash')}" href="admin-dashboard.html"><span class="ic"><i data-lucide="layout-dashboard"></i></span>डैशबोर्ड</a>
-  <a class="${aon('complaints')}" href="admin-complaints.html"><span class="ic"><i data-lucide="inbox"></i></span>शिकायतें</a>
-  <a class="cta${aon('notice-new')}" href="admin-notice.html"><span class="ic"><i data-lucide="plus"></i></span>नई सूचना</a>
-  <a href="#"><span class="ic"><i data-lucide="hammer"></i></span>कार्य</a>
-  <a href="#"><span class="ic"><i data-lucide="menu"></i></span>और</a>
+<nav class="bottomnav" style="grid-template-columns:repeat(${bottoms.length},1fr)">
+  ${bottoms.map(([p, href, icon, label, cta]) => `<a class="${cta || ''}${aon(p)}" href="${href}"><span class="ic"><i data-lucide="${icon}"></i></span>${label}</a>`).join('')}
 </nav>`);
   }
 

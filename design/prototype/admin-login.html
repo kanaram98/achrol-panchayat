@@ -34,7 +34,7 @@
     <div class="feat">
       <div class="row" style="align-items:flex-start"><span class="ico" style="background:rgba(255,255,255,.12);color:#fff"><i data-lucide="megaphone"></i></span><div><div class="bold">एक क्लिक में सूचना</div><div style="color:#b9d3c4" class="small">सभी ग्रामवासियों के फ़ोन पर तुरंत नोटिफिकेशन</div></div></div>
       <div class="row" style="align-items:flex-start"><span class="ico" style="background:rgba(255,255,255,.12);color:#fff"><i data-lucide="inbox"></i></span><div><div class="bold">शिकायत प्रबंधन</div><div style="color:#b9d3c4" class="small">वार्ड और प्रकार के अनुसार, फोटो सहित</div></div></div>
-      <div class="row" style="align-items:flex-start"><span class="ico" style="background:rgba(255,255,255,.12);color:#fff"><i data-lucide="chart-column"></i></span><div><div class="bold">रिपोर्ट</div><div style="color:#b9d3c4" class="small">ग्राम सभा के लिए तैयार आंकड़े</div></div></div>
+      <div class="row" style="align-items:flex-start"><span class="ico" style="background:rgba(255,255,255,.12);color:#fff"><i data-lucide="user-cog"></i></span><div><div class="bold">भूमिका अनुसार अनुमति</div><div style="color:#b9d3c4" class="small">प्रधान तय करते हैं कि कौन क्या देख और बदल सकता है</div></div></div>
     </div>
   </section>
 
@@ -42,14 +42,15 @@
     <form class="card card-l" onsubmit="return false" style="box-shadow:var(--shadow-l)">
       <span class="ico lg"><i data-lucide="shield-check"></i></span>
       <h2 style="font-size:24px;margin-top:14px">स्टाफ लॉगिन</h2>
-      <p class="subtle">केवल अधिकृत पंचायत कर्मचारियों के लिए</p>
-      <div style="margin-top:22px">
-        <label class="field"><span class="lbl">ईमेल</span><div class="input with-ic"><i data-lucide="mail"></i><span style="color:var(--ink)">vdo.achrol@example.com</span></div></label>
-        <label class="field"><span class="lbl">पासवर्ड</span><div class="input with-ic"><i data-lucide="lock"></i><span style="color:var(--ink);letter-spacing:3px">••••••••••</span><i data-lucide="eye" style="margin-left:auto"></i></div></label>
-      </div>
-      <div class="row-between small" style="margin-top:14px"><span class="row" style="gap:8px"><span class="cbox on"></span>मुझे याद रखें</span><a href="#" class="semi" style="color:var(--green-700)">पासवर्ड भूल गए?</a></div>
-      <a class="btn btn-primary btn-block" style="margin-top:20px" href="admin-dashboard.html"><i data-lucide="log-in"></i>लॉगिन करें</a>
-      <div class="alert info" style="margin-top:18px"><div class="ico" style="width:32px;height:32px"><i data-lucide="info"></i></div><div class="xs">नया स्टाफ खाता केवल सरपंच या ग्राम विकास अधिकारी बना सकते हैं।</div></div>
+      <p class="subtle">मोबाइल नंबर और OTP से लॉगिन करें</p>
+      <div class="steps-form" style="margin-top:18px"><span class="on"></span><span class="on"></span></div>
+      <label class="field"><span class="lbl">मोबाइल नंबर</span>
+        <div class="input with-ic"><i data-lucide="smartphone"></i><span style="color:var(--ink)">+91 90000 00001</span><a href="#" class="small semi" style="margin-left:auto;color:var(--green-700)">बदलें</a></div></label>
+      <div class="field"><span class="lbl">OTP डालें</span>
+        <div class="otp"><span>4</span><span>8</span><span>2</span><span>7</span><span class="f"></span><span></span></div>
+        <div class="row-between hint"><span>+91 90000 00001 पर SMS भेजा गया</span><span>0:24 में दोबारा भेजें</span></div></div>
+      <a class="btn btn-primary btn-block" style="margin-top:20px" href="admin-dashboard.html"><i data-lucide="log-in"></i>सत्यापित करें और लॉगिन करें</a>
+      <div class="alert info" style="margin-top:18px"><div class="ico" style="width:32px;height:32px"><i data-lucide="info"></i></div><div class="xs">केवल वही नंबर लॉगिन कर सकते हैं जिन्हें <b>प्रधान</b> ने सदस्य के रूप में जोड़ा है। आपको क्या दिखेगा, यह प्रधान द्वारा दी गई अनुमति पर निर्भर है।</div></div>
       <a href="index.html" class="row small semi" style="justify-content:center;margin-top:16px;color:var(--ink-2);gap:6px"><i data-lucide="arrow-left"></i>ऐप पर वापस जाएं</a>
     </form>
   </div>

@@ -509,3 +509,10 @@ textarea.input { min-height: 110px; resize: vertical; }
   .brand-name { font-size: 15.5px; overflow: hidden; text-overflow: ellipsis; }
   .brand-sub { overflow: hidden; text-overflow: ellipsis; }
 }
+
+/* role tag */
+.tag.blue-tag { background: var(--st-progress-bg); color: var(--st-progress); }
+.lock-row { opacity: .75; }
+.otp { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.otp span { height: 54px; border-radius: 12px; border: 1.5px solid var(--line); background: #fff; display: grid; place-items: center; font-size: 22px; font-weight: 800; }
+.otp span.f { border-color: var(--green-600); box-shadow: 0 0 0 3px var(--green-100); }

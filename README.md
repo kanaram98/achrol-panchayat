@@ -5,9 +5,9 @@ Villagers can use it to:
 - find government schemes
 - read panchayat notices
 - reach panchayat members and emergency numbers
-- file and track complaints
+- file a complaint while the panchayat's complaint box is open
 
-Panchayat staff get a simple panel to post notices and handle complaints from their phones.
+Panchayat staff get a role-based panel that the Pradhan controls.
 
 > **Status: design prototype.** Everything in the repo uses **dummy data**. Real details will be added in Firebase after the panchayat confirms them.
 
@@ -18,17 +18,18 @@ Panchayat staff get a simple panel to post notices and handle complaints from th
 **For villagers**
 - Notice board and Gram Sabha dates, with audio versions and WhatsApp sharing
 - Government schemes in plain Hindi: who is eligible, which documents to bring, how to apply
-- File a complaint with a photo and get a tracking number (e.g. `ACH-2026-0042`)
+- File a complaint (name, mobile, ward, photo) while the **complaint box** is open. One complaint per mobile number each time the box opens; the villager gets a complaint number (e.g. `ACH-2026-0061`), with no tracking in the app
 - Panchayat team directory and emergency/helpline numbers with tap-to-call
 - Development works and budget (transparency)
 - Polls and a suggestion box
 - Hindi/English toggle; works offline; install from the browser, no Play Store needed
 
-**For the Sarpanch and panchayat office**
-- Post notices that reach every phone as a push notification, with an optional voice recording
-- Dashboard: complaints by ward and type, resolution time, app users
-- Complaint management: assign to staff, update status, notify the villager
-- Reports ready for Gram Sabha meetings
+**For the Pradhan and panchayat team** (role-based, mobile + OTP login)
+- **Pradhan:** full control. The only role that can delete, add or remove members, and grant permissions to one or more people
+- **Complaint box:** the Pradhan or an authorised person opens and closes it, e.g. weekly or every two weeks
+- **Complaint management:** the Pradhan assigns complaints to ward members; ward members see all complaints and update the ones assigned to them
+- **Permitted staff:** post notices (push notification + voice recording), edit content, or open the box, depending on what the Pradhan allows
+- Dashboard (complaints by ward and type, resolution time) and an activity log of every change
 
 ## Planned tech stack
 

@@ -20,10 +20,11 @@
   .notif { background: rgba(255,255,255,.95); color: var(--ink); border-radius: 16px; padding: 10px 12px; display: flex; gap: 10px; }
 </style>
 </head>
-<body data-layout="admin" data-page="notice-new" data-title="नई सूचना भेजें">
+<body data-layout="admin" data-role="staff" data-page="notice-new" data-title="नई सूचना भेजें">
 <main>
   <div class="nf">
     <form class="card card-l" onsubmit="return false">
+      <div class="alert info" style="margin-bottom:18px;padding:10px 14px"><div class="ico" style="width:30px;height:30px"><i data-lucide="key-round"></i></div><div class="xs">आप सूचना पोस्ट कर सकते हैं — यह अनुमति <b>प्रधान</b> ने 2 दिसंबर को दी। पोस्ट की गई सूचना हटाने का अधिकार केवल प्रधान के पास है।</div></div>
       <label class="field"><span class="lbl">शीर्षक <span class="req">*</span></span><div class="input">वार्ड 3 से 6 में कल पानी की आपूर्ति बंद रहेगी</div></label>
 
       <div class="field" style="margin-top:16px"><span class="lbl">श्रेणी</span>

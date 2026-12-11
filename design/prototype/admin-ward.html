@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>मेरी शिकायतें · वार्ड पंच · ई-पंचायत अचरोल</title>
+<meta name="theme-color" content="#0b3d2c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .wv { display: grid; gap: 20px; }
+  @media (min-width: 768px) { .wv { grid-template-columns: minmax(0, 1fr) 400px; align-items: start; } }
+  .tabs { display: flex; gap: 4px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 4px; }
+  .tabs span { flex: 1; text-align: center; padding: 8px 10px; border-radius: 10px; font-weight: 700; font-size: 14.5px; color: var(--ink-2); white-space: nowrap; }
+  .tabs span.on { background: var(--green-700); color: #fff; }
+  .seg { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .seg span { border: 1.5px solid var(--line); border-radius: 12px; padding: 10px; display: flex; align-items: center; justify-content: center; gap: 6px; font-weight: 700; font-size: 14px; background: #fff; }
+  .seg span.on { border-color: var(--st-progress); background: var(--st-progress-bg); color: var(--st-progress); }
+  .assigned.sel { border-color: var(--green-200); box-shadow: 0 0 0 3px var(--green-100); }
+</style>
+</head>
+<body data-layout="admin" data-role="ward" data-page="ward-mine" data-title="मेरी शिकायतें">
+<main>
+  <div class="row-between wrap" style="gap:12px;margin-bottom:16px">
+    <div><div class="bold" style="font-size:20px">नमस्ते, रामेश्वर जी 🙏</div><div class="subtle">प्रधान ने आपको 3 शिकायतें सौंपी हैं · 1 नई</div></div>
+    <div class="tabs" style="min-width:320px"><span class="on">मुझे सौंपी गईं (3)</span><span>सभी शिकायतें (53)</span></div>
+  </div>
+
+  <div class="wv">
+    <div class="stack-l">
+      <div class="grid" style="gap:12px">
+        <div class="card assigned sel">
+          <div class="row-between"><span class="semi small">ACH-2026-0042</span><span class="badge st-progress"><i data-lucide="loader"></i>प्रगति पर</span></div>
+          <div class="row" style="margin-top:8px;align-items:flex-start"><span class="ico sm"><i data-lucide="droplets"></i></span>
+            <div style="flex:1"><div class="semi">हैंडपंप खराब — पानी नहीं आ रहा</div><div class="subtle">वार्ड 5 · हनुमान मंदिर के पास · सुरेश कुमार</div>
+              <div class="xs muted" style="margin-top:2px">सौंपा: सुनीता देवी (प्रधान) · 8 दिसं</div></div></div>
+        </div>
+        <div class="card assigned">
+          <div class="row-between"><span class="semi small">ACH-2026-0047</span><span class="badge st-pending"><i data-lucide="clock"></i>नई सौंपी गई</span></div>
+          <div class="row" style="margin-top:8px;align-items:flex-start"><span class="ico sm"><i data-lucide="trash-2"></i></span>
+            <div style="flex:1"><div class="semi">गली में कचरा जमा, बदबू</div><div class="subtle">वार्ड 5 · स्कूल वाली गली · कमला</div>
+              <div class="xs muted" style="margin-top:2px">सौंपा: सुनीता देवी (प्रधान) · 9 दिसं</div></div></div>
+        </div>
+        <div class="card assigned" style="opacity:.8">
+          <div class="row-between"><span class="semi small">ACH-2026-0031</span><span class="badge st-done"><i data-lucide="circle-check"></i>हल</span></div>
+          <div class="row" style="margin-top:8px;align-items:flex-start"><span class="ico sm gold"><i data-lucide="lamp"></i></span>
+            <div style="flex:1"><div class="semi">स्ट्रीट लाइट बंद</div><div class="subtle">वार्ड 5 · 2 दिसं को हल किया</div></div></div>
+        </div>
+      </div>
+
+      <section>
+        <div class="section-title"><h2 style="font-size:17px">सभी शिकायतें</h2><span class="tag grey"><i data-lucide="eye"></i>केवल देखें</span></div>
+        <div class="list">
+          <div class="li"><span class="ico sm"><i data-lucide="trash-2"></i></span><div style="flex:1;min-width:0"><div class="title small">नाली जाम, पानी सड़क पर</div><div class="meta"><span>0050</span><span>वार्ड 4</span><span>सौंपा: अभी नहीं</span></div></div><span class="badge st-pending"><i data-lucide="clock"></i>लंबित</span></div>
+          <div class="li"><span class="ico sm"><i data-lucide="droplets"></i></span><div style="flex:1;min-width:0"><div class="title small">पाइपलाइन लीकेज</div><div class="meta"><span>0040</span><span>वार्ड 3</span><span>सौंपा: भंवरलाल</span></div></div><span class="badge st-progress"><i data-lucide="loader"></i>प्रगति पर</span></div>
+          <div class="li"><span class="ico sm"><i data-lucide="trash-2"></i></span><div style="flex:1;min-width:0"><div class="title small">कचरा नहीं उठाया गया</div><div class="meta"><span>0029</span><span>वार्ड 6</span><span>सौंपा: मंजू देवी</span></div></div><span class="badge st-done"><i data-lucide="circle-check"></i>हल</span></div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="card" style="position:sticky;top:96px">
+      <div class="subtle">अपडेट करें</div>
+      <div class="bold" style="font-size:19px">ACH-2026-0042 · हैंडपंप खराब</div>
+      <p class="small muted" style="margin-top:8px;background:var(--bg);padding:10px 12px;border-radius:10px">मंदिर के पास वाला हैंडपंप पिछले 5 दिन से खराब है। पानी नहीं आ रहा, आसपास के 20 परिवार परेशान हैं।</p>
+      <div class="row" style="margin-top:10px"><div class="avatar av6" style="width:36px;height:36px;font-size:13px">सु</div><div style="flex:1"><div class="semi small">सुरेश कुमार · वार्ड 5</div><div class="xs muted">+91 90000 00012</div></div><span class="call-btn" style="width:38px;height:38px"><i data-lucide="phone"></i></span></div>
+
+      <div class="field" style="margin-top:16px"><span class="lbl small">स्थिति</span>
+        <div class="seg"><span class="on"><i data-lucide="loader"></i>प्रगति पर</span><span><i data-lucide="circle-check"></i>हल हुआ</span></div></div>
+      <label class="field" style="margin-top:12px"><span class="lbl small">काम का नोट</span>
+        <div class="input small" style="min-height:76px">पुर्ज़े आ गए हैं, कल सुबह मिस्त्री हैंडपंप ठीक करेगा।</div></label>
+      <div class="field" style="margin-top:12px"><span class="lbl small">काम की फोटो <span class="xs muted">(हल होने पर ज़रूरी)</span></span>
+        <div class="upload" style="padding:12px"><span class="ico sm" style="background:#fff"><i data-lucide="camera"></i></span><div class="small semi">फोटो जोड़ें</div></div></div>
+      <a class="btn btn-primary btn-block" style="margin-top:16px" href="#"><i data-lucide="send"></i>अपडेट भेजें</a>
+      <div class="alert info" style="margin-top:14px"><div class="ico" style="width:30px;height:30px"><i data-lucide="info"></i></div>
+        <div class="xs">यह अपडेट प्रधान और पंचायत कार्यालय को दिखेगा। शिकायत हटाने या किसी और को सौंपने का अधिकार केवल प्रधान के पास है।</div></div>
+    </aside>
+  </div>
+</main>
+<script src="vendor/lucide.min.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>

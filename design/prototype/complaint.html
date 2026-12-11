@@ -13,15 +13,37 @@
   <div class="page-head">
     <div class="crumbs"><a href="index.html">होम</a> / शिकायत दर्ज करें</div>
     <h1>शिकायत दर्ज करें</h1>
-    <p>फोटो के साथ अपनी समस्या बताएं — आपको एक शिकायत नंबर मिलेगा जिससे आप स्थिति देख सकेंगे</p>
+    <p>अपनी समस्या बताएं — शिकायत भेजने पर आपको एक शिकायत नंबर मिलेगा</p>
+  </div>
+
+  <div class="card row" style="background:var(--green-50);border-color:var(--green-200);margin-bottom:20px;align-items:flex-start">
+    <span class="ico" style="background:var(--green-600);color:#fff"><i data-lucide="lock-open"></i></span>
+    <div style="flex:1">
+      <div class="row wrap" style="gap:4px 10px"><span class="bold">शिकायत पेटी अभी खुली है</span><span class="badge st-done"><i data-lucide="clock"></i>आज शाम 5 बजे तक</span></div>
+      <ul class="small muted" style="margin:6px 0 0;padding-left:18px;line-height:1.8">
+        <li>इस बार <b>एक मोबाइल नंबर से एक ही शिकायत</b> ली जाएगी।</li>
+        <li>शिकायत भेजने के लिए <b>इंटरनेट ज़रूरी</b> है।</li>
+      </ul>
+    </div>
   </div>
 
   <div class="split">
     <form class="card card-l" onsubmit="return false">
-      <div class="steps-form"><span class="on"></span><span class="on"></span><span></span></div>
+      <div class="bold" style="font-size:18px;margin-bottom:14px">आपकी जानकारी</div>
+      <div class="grid d-g-3" style="gap:16px">
+        <label class="field" style="margin:0"><span class="lbl">पूरा नाम <span class="req">*</span></span><div class="input">सुरेश कुमार</div></label>
+        <label class="field" style="margin:0"><span class="lbl">मोबाइल नंबर <span class="req">*</span></span>
+          <div class="input row-between"><span>90000 00012</span><i data-lucide="circle-check" style="color:var(--green-600)"></i></div>
+          <div class="hint" style="color:var(--green-700)">इस बार कोई शिकायत दर्ज नहीं — आगे बढ़ें</div></label>
+        <label class="field" style="margin:0"><span class="lbl">वार्ड नंबर <span class="req">*</span></span>
+          <div class="input row-between"><span>वार्ड 5</span><i data-lucide="chevron-down"></i></div></label>
+      </div>
+
+      <div class="divider" style="margin:22px 0"></div>
+      <div class="bold" style="font-size:18px;margin-bottom:14px">शिकायत</div>
 
       <div class="field">
-        <span class="lbl">1. समस्या किस बारे में है? <span class="req">*</span></span>
+        <span class="lbl">समस्या किस बारे में है? <span class="req">*</span></span>
         <div class="cat-grid">
           <div class="cat on"><span class="ico sm"><i data-lucide="droplets"></i></span>पानी / हैंडपंप</div>
           <div class="cat"><span class="ico sm gold"><i data-lucide="lamp"></i></span>स्ट्रीट लाइट</div>
@@ -34,21 +56,17 @@
         </div>
       </div>
 
-      <div class="grid d-g-2" style="margin-top:18px;gap:16px">
-        <label class="field" style="margin:0"><span class="lbl">2. वार्ड <span class="req">*</span></span>
-          <div class="input row-between"><span>वार्ड 5</span><i data-lucide="chevron-down"></i></div></label>
-        <label class="field" style="margin:0"><span class="lbl">3. जगह / पहचान <span class="req">*</span></span>
-          <div class="input row-between"><span>हनुमान मंदिर के पास</span><i data-lucide="locate-fixed" style="color:var(--green-700)"></i></div>
-          <div class="hint">आइकन दबाकर अपनी लोकेशन जोड़ें</div></label>
-      </div>
+      <label class="field" style="margin-top:18px"><span class="lbl">जगह / पहचान <span class="req">*</span></span>
+        <div class="input row-between"><span>हनुमान मंदिर के पास</span><i data-lucide="locate-fixed" style="color:var(--green-700)"></i></div>
+        <div class="hint">आइकन दबाकर अपनी लोकेशन जोड़ें</div></label>
 
-      <label class="field" style="margin-top:18px"><span class="lbl">4. समस्या का विवरण <span class="req">*</span></span>
+      <label class="field" style="margin-top:18px"><span class="lbl">समस्या का विवरण <span class="req">*</span></span>
         <div style="position:relative">
-          <div class="input" style="min-height:110px;line-height:1.6">मंदिर के पास वाला हैंडपंप पिछले 5 दिन से खराब है। पानी नहीं आ रहा, आसपास के 20 परिवार परेशान हैं।</div>
+          <div class="input" style="min-height:120px;line-height:1.6;padding-bottom:52px">मंदिर के पास वाला हैंडपंप पिछले 5 दिन से खराब है। पानी नहीं आ रहा, आसपास के 20 परिवार परेशान हैं।</div>
           <span class="btn btn-sm" style="position:absolute;right:10px;bottom:10px;background:var(--green-100);color:var(--green-800)"><i data-lucide="mic"></i>बोलकर लिखें</span>
         </div></label>
 
-      <div class="field" style="margin-top:18px"><span class="lbl">5. फोटो जोड़ें <span class="subtle">(वैकल्पिक, अधिकतम 3)</span></span>
+      <div class="field" style="margin-top:18px"><span class="lbl">फोटो जोड़ें <span class="subtle">(वैकल्पिक, अधिकतम 3)</span></span>
         <div class="upload"><span class="ico" style="background:#fff"><i data-lucide="camera"></i></span>
           <div><div class="semi">फोटो खींचें या गैलरी से चुनें</div><div class="xs" style="opacity:.8">फोटो अपने आप छोटी हो जाएगी — कम डेटा खर्च</div></div></div>
         <div class="thumbs">
@@ -57,37 +75,30 @@
         </div>
       </div>
 
-      <div class="divider" style="margin:22px 0"></div>
-      <div class="grid d-g-2" style="gap:16px">
-        <label class="field" style="margin:0"><span class="lbl">आपका नाम <span class="req">*</span></span><div class="input">सुरेश कुमार</div></label>
-        <label class="field" style="margin:0"><span class="lbl">मोबाइल नंबर <span class="req">*</span></span><div class="input">+91 90000 00012</div></label>
-      </div>
-      <div class="row" style="margin-top:14px;align-items:flex-start"><span class="cbox on"></span><span class="small muted">मेरा नंबर केवल इस शिकायत के बारे में संपर्क के लिए उपयोग होगा।</span></div>
+      <div class="row" style="margin-top:20px;align-items:flex-start"><span class="cbox on"></span><span class="small muted">मैं पुष्टि करता/करती हूं कि दी गई जानकारी सही है। मेरा नंबर केवल इस शिकायत के लिए उपयोग होगा।</span></div>
 
-      <div class="grid d-g-2" style="margin-top:22px;gap:12px">
-        <a class="btn btn-primary btn-block" href="track.html"><i data-lucide="send"></i>शिकायत भेजें</a>
-        <a class="btn btn-wa btn-block" href="#"><i data-lucide="message-circle"></i>WhatsApp से भेजें</a>
-      </div>
+      <a class="btn btn-primary btn-block" style="margin-top:20px;min-height:54px;font-size:17px" href="complaint-done.html"><i data-lucide="send"></i>शिकायत भेजें</a>
+      <p class="xs muted" style="text-align:center;margin-top:8px"><i data-lucide="wifi" style="width:14px;height:14px;vertical-align:-2px"></i> भेजते समय इंटरनेट चालू रखें</p>
     </form>
 
     <aside class="stack-l sticky" style="margin-top:24px">
       <div class="card">
-        <div class="bold" style="margin-bottom:14px">शिकायत कैसे हल होती है?</div>
+        <div class="bold" style="margin-bottom:14px">शिकायत के बाद क्या होगा?</div>
         <ol class="numsteps">
-          <li><div><div class="semi">आप शिकायत भेजते हैं</div><div class="subtle">तुरंत शिकायत नंबर मिलता है</div></div></li>
-          <li><div><div class="semi">पंचायत जांच करती है</div><div class="subtle">संबंधित कर्मचारी को काम सौंपा जाता है</div></div></li>
-          <li><div><div class="semi">काम पूरा, आपको सूचना</div><div class="subtle">फ़ोन पर नोटिफिकेशन और SMS</div></div></li>
+          <li><div><div class="semi">आपको शिकायत नंबर मिलेगा</div><div class="subtle">जैसे ACH-2026-0061 — इसे संभाल कर रखें</div></div></li>
+          <li><div><div class="semi">प्रधान काम सौंपेंगे</div><div class="subtle">संबंधित वार्ड पंच या कर्मचारी को</div></div></li>
+          <li><div><div class="semi">पंचायत कार्यवाही करेगी</div><div class="subtle">परिणाम ग्राम सभा / सूचना पट्ट पर बताए जाएंगे</div></div></li>
         </ol>
+        <div class="alert info" style="margin-top:16px"><div class="ico" style="width:32px;height:32px"><i data-lucide="info"></i></div>
+          <div class="xs">शिकायत की स्थिति ऐप में नहीं दिखेगी। जानकारी के लिए शिकायत नंबर के साथ पंचायत कार्यालय से संपर्क करें।</div></div>
       </div>
       <div class="card">
-        <div class="bold" style="margin-bottom:12px">इस महीने</div>
-        <div class="grid g-2" style="gap:12px">
-          <div class="stat"><div class="label"><i data-lucide="circle-check"></i>हल हुईं</div><div class="num">31</div></div>
-          <div class="stat"><div class="label"><i data-lucide="timer"></i>औसत समय</div><div class="num">3 <span class="small muted">दिन</span></div></div>
+        <div class="row" style="margin-bottom:10px"><span class="ico sm red"><i data-lucide="siren"></i></span><div class="bold">आपात स्थिति?</div></div>
+        <p class="subtle">आपात स्थिति में शिकायत पेटी का इंतज़ार न करें — सीधे कॉल करें।</p>
+        <div class="grid" style="gap:10px;grid-template-columns:repeat(3,1fr);margin-top:12px">
+          <a class="btn btn-danger btn-sm" href="tel:112">112</a><a class="btn btn-outline btn-sm" href="tel:108">108</a><a class="btn btn-outline btn-sm" href="tel:101">101</a>
         </div>
-        <div class="xs muted" style="margin-top:8px">डमी आंकड़े</div>
       </div>
-      <a class="card card-link" href="track.html"><span class="ico blue"><i data-lucide="search-check"></i></span><div><div class="bold">पहले से शिकायत की है?</div><div class="subtle">नंबर से स्थिति देखें</div></div><i data-lucide="chevron-right" style="margin-left:auto"></i></a>
     </aside>
   </div>
 </div></main>

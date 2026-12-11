@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>सदस्य व अनुमतियां · स्टाफ पैनल · ई-पंचायत अचरोल</title>
+<meta name="theme-color" content="#0b3d2c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .um { display: grid; gap: 20px; }
+  @media (min-width: 768px) { .um { grid-template-columns: minmax(0, 1fr) 400px; align-items: start; } }
+  .mem { display: flex; align-items: center; gap: 12px; }
+  .mem .perms { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .mem .perms .tag { font-size: 11.5px; padding: 1px 8px; }
+  .li.sel { background: var(--green-50); box-shadow: inset 3px 0 0 var(--green-600); }
+  .perm { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line-2); }
+  .perm:last-child { border-bottom: 0; }
+  .perm .ico { width: 34px; height: 34px; border-radius: 10px; }
+  .perm .ico svg.lucide { width: 17px; height: 17px; }
+  .bulk { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 12px 16px; border-radius: 14px; background: var(--green-900); color: #fff; }
+</style>
+</head>
+<body data-layout="admin" data-role="pradhan" data-page="users" data-title="सदस्य व अनुमतियां">
+<main>
+  <div class="row-between wrap" style="gap:12px;margin-bottom:16px">
+    <div class="alert info" style="flex:1;min-width:280px;padding:10px 14px"><div class="ico" style="width:32px;height:32px"><i data-lucide="crown"></i></div>
+      <div class="small">केवल <b>प्रधान</b> सदस्य जोड़ / हटा सकते हैं और अनुमति दे सकते हैं। हर बदलाव गतिविधि लॉग में दर्ज होता है।</div></div>
+    <a class="btn btn-primary" href="#"><i data-lucide="user-plus"></i>सदस्य जोड़ें</a>
+  </div>
+
+  <div class="bulk" style="margin-bottom:16px">
+    <span class="cbox on" style="border-color:#fff"></span><span class="semi">2 सदस्य चुने गए</span>
+    <span class="spacer" style="flex:1"></span>
+    <span class="small" style="color:#b9d3c4">अनुमति दें:</span>
+    <span class="chip" style="background:#fff"><i data-lucide="megaphone"></i>सूचना पोस्ट करना <i data-lucide="chevron-down"></i></span>
+    <a class="btn btn-accent btn-sm" href="#"><i data-lucide="check"></i>लागू करें</a>
+  </div>
+
+  <div class="um">
+    <div class="stack-l">
+      <section>
+        <div class="section-title"><h2 style="font-size:17px">प्रधान</h2></div>
+        <div class="list">
+          <div class="li mem"><div class="avatar av1" style="width:44px;height:44px;font-size:15px">सु</div>
+            <div style="flex:1;min-width:0"><div class="title">सुनीता देवी <span class="xs muted">· +91 90000 00001</span></div>
+              <div class="perms"><span class="tag gold"><i data-lucide="crown"></i>सभी अधिकार</span><span class="tag gold">हटाना</span><span class="tag gold">सदस्य व अनुमति</span></div></div>
+            <i data-lucide="lock" style="color:var(--ink-3)"></i></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-title"><h2 style="font-size:17px">स्टाफ</h2><span class="subtle">2</span></div>
+        <div class="list">
+          <div class="li mem sel"><span class="cbox on"></span><div class="avatar av4" style="width:44px;height:44px;font-size:15px">रा</div>
+            <div style="flex:1;min-width:0"><div class="title">रमेश कुमार <span class="xs muted">· ग्राम विकास अधिकारी</span></div>
+              <div class="perms"><span class="tag">सूचना पोस्ट</span><span class="tag">शिकायत पेटी</span><span class="tag">सामग्री संपादन</span></div></div>
+            <i class="chev" data-lucide="chevron-right"></i></div>
+          <div class="li mem"><span class="cbox on"></span><div class="avatar av5" style="width:44px;height:44px;font-size:15px">वि</div>
+            <div style="flex:1;min-width:0"><div class="title">विकास यादव <span class="xs muted">· रोज़गार सहायक</span></div>
+              <div class="perms"><span class="tag grey">अभी कोई अनुमति नहीं</span></div></div>
+            <i class="chev" data-lucide="chevron-right"></i></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-title"><h2 style="font-size:17px">वार्ड पंच</h2><span class="subtle">11</span></div>
+        <div class="list">
+          <div class="li mem"><span class="cbox"></span><span class="tag" style="width:58px;justify-content:center">वार्ड 5</span>
+            <div style="flex:1;min-width:0"><div class="title">रामेश्वर प्रसाद</div><div class="perms"><span class="tag blue-tag">सभी शिकायतें देखना</span><span class="tag blue-tag">सौंपी गई अपडेट</span></div></div><i class="chev" data-lucide="chevron-right"></i></div>
+          <div class="li mem"><span class="cbox"></span><span class="tag" style="width:58px;justify-content:center">वार्ड 6</span>
+            <div style="flex:1;min-width:0"><div class="title">मंजू देवी</div><div class="perms"><span class="tag blue-tag">सभी शिकायतें देखना</span><span class="tag blue-tag">सौंपी गई अपडेट</span></div></div><i class="chev" data-lucide="chevron-right"></i></div>
+          <div class="li mem"><span class="cbox"></span><span class="tag" style="width:58px;justify-content:center">वार्ड 3</span>
+            <div style="flex:1;min-width:0"><div class="title">भंवरलाल</div><div class="perms"><span class="tag blue-tag">सभी शिकायतें देखना</span><span class="tag blue-tag">सौंपी गई अपडेट</span></div></div><i class="chev" data-lucide="chevron-right"></i></div>
+          <div class="li mem"><span class="cbox"></span><span class="tag" style="width:58px;justify-content:center">वार्ड 1</span>
+            <div style="flex:1;min-width:0"><div class="title">सुरेश चंद</div><div class="perms"><span class="tag blue-tag">सभी शिकायतें देखना</span></div></div><i class="chev" data-lucide="chevron-right"></i></div>
+          <div class="li" style="justify-content:center"><a class="small semi" style="color:var(--green-700)" href="#">बाकी 7 वार्ड पंच देखें</a></div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="card" style="position:sticky;top:96px">
+      <div class="row">
+        <div class="avatar av4" style="width:52px;height:52px;font-size:18px">रा</div>
+        <div style="flex:1"><div class="bold" style="font-size:18px">रमेश कुमार</div><div class="subtle">+91 90000 00002 · OTP लॉगिन</div></div>
+      </div>
+      <label class="field" style="margin-top:14px"><span class="lbl small">भूमिका</span>
+        <div class="input row-between" style="min-height:44px;padding:8px 14px"><span class="small">स्टाफ — ग्राम विकास अधिकारी</span><i data-lucide="chevron-down"></i></div></label>
+
+      <div class="bold small" style="margin:18px 0 2px">अनुमतियां</div>
+      <div class="perm"><span class="ico"><i data-lucide="layout-dashboard"></i></span><div style="flex:1" class="small semi">डैशबोर्ड देखना</div><span class="toggle"></span></div>
+      <div class="perm"><span class="ico blue"><i data-lucide="inbox"></i></span><div style="flex:1" class="small semi">सभी शिकायतें देखना</div><span class="toggle"></span></div>
+      <div class="perm"><span class="ico blue"><i data-lucide="pencil"></i></span><div style="flex:1" class="small semi">शिकायत अपडेट करना</div><span class="toggle"></span></div>
+      <div class="perm"><span class="ico blue"><i data-lucide="user-plus"></i></span><div style="flex:1" class="small semi">शिकायत सौंपना</div><span class="toggle"></span></div>
+      <div class="perm"><span class="ico gold"><i data-lucide="megaphone"></i></span><div style="flex:1" class="small semi">सूचना पोस्ट करना</div><span class="toggle on"></span></div>
+      <div class="perm"><span class="ico"><i data-lucide="archive"></i></span><div style="flex:1" class="small semi">शिकायत पेटी खोलना / बंद करना</div><span class="toggle on"></span></div>
+      <div class="perm"><span class="ico gold"><i data-lucide="file-pen"></i></span><div style="flex:1"><div class="small semi">सामग्री संपादन</div><div class="xs muted">योजनाएं, विकास कार्य, गैलरी</div></div><span class="toggle on"></span></div>
+
+      <div class="bold small" style="margin:16px 0 2px;color:var(--ink-3)">केवल प्रधान — किसी को नहीं दी जा सकती</div>
+      <div class="perm lock-row"><span class="ico red"><i data-lucide="trash-2"></i></span><div style="flex:1" class="small semi">कुछ भी हटाना</div><i data-lucide="lock"></i></div>
+      <div class="perm lock-row"><span class="ico red"><i data-lucide="users"></i></span><div style="flex:1" class="small semi">सदस्य जोड़ना / हटाना</div><i data-lucide="lock"></i></div>
+      <div class="perm lock-row"><span class="ico red"><i data-lucide="key-round"></i></span><div style="flex:1" class="small semi">अनुमति देना / वापस लेना</div><i data-lucide="lock"></i></div>
+
+      <div class="grid g-2" style="gap:10px;margin-top:18px">
+        <a class="btn btn-sm" style="color:var(--st-rejected);background:var(--st-rejected-bg)" href="#"><i data-lucide="user-minus"></i>सदस्य हटाएं</a>
+        <a class="btn btn-primary btn-sm" href="#"><i data-lucide="save"></i>सेव करें</a>
+      </div>
+    </aside>
+  </div>
+</main>
+<script src="vendor/lucide.min.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>

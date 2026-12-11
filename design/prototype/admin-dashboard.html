@@ -16,10 +16,10 @@
   .bars .bar-row { grid-template-columns: 96px 1fr 30px; }
 </style>
 </head>
-<body data-layout="admin" data-page="dash" data-title="डैशबोर्ड">
+<body data-layout="admin" data-role="pradhan" data-page="dash" data-title="डैशबोर्ड">
 <main>
   <div class="row-between wrap" style="margin-bottom:20px;gap:12px">
-    <div><div class="bold" style="font-size:20px">नमस्ते, रमेश जी 🙏</div><div class="subtle">शुक्रवार, 11 दिसंबर 2026 · आज 3 नई शिकायतें आईं</div></div>
+    <div><div class="bold" style="font-size:20px">नमस्ते, सुनीता जी 🙏</div><div class="subtle">शुक्रवार, 11 दिसंबर 2026 · शिकायत पेटी खुली है · आज 12 नई शिकायतें आईं</div></div>
     <div class="row" style="gap:10px">
       <a class="btn btn-outline btn-sm" href="#"><i data-lucide="file-down"></i>ग्राम सभा रिपोर्ट</a>
       <a class="btn btn-primary btn-sm" href="admin-notice.html"><i data-lucide="plus"></i>नई सूचना</a>
@@ -27,7 +27,7 @@
   </div>
 
   <section class="grid g-2 d-g-4" style="margin-bottom:20px">
-    <div class="card stat"><div class="label"><i data-lucide="clock" style="color:var(--st-pending)"></i>लंबित शिकायतें</div><div class="num">12</div><div class="delta">3 आज आईं · 2 पांच दिन से पुरानी</div></div>
+    <div class="card stat"><div class="label"><i data-lucide="clock" style="color:var(--st-pending)"></i>असाइन होना बाकी</div><div class="num">12</div><div class="delta">सभी आज पेटी से आईं</div></div>
     <div class="card stat"><div class="label"><i data-lucide="loader" style="color:var(--st-progress)"></i>प्रगति पर</div><div class="num">8</div><div class="delta">कर्मचारियों को सौंपी गईं</div></div>
     <div class="card stat"><div class="label"><i data-lucide="circle-check" style="color:var(--st-done)"></i>इस माह हल</div><div class="num">31</div><div class="delta">औसत समय 3.2 दिन</div></div>
     <div class="card stat"><div class="label"><i data-lucide="smartphone"></i>ऐप उपयोगकर्ता</div><div class="num">1,240</div><div class="delta">इस सप्ताह +86 नए</div></div>
@@ -80,20 +80,24 @@
       </div>
     </div>
     <div class="stack">
-      <div class="section-title" style="margin-bottom:0"><h2 style="font-size:18px">पिछली सूचनाएं</h2></div>
-      <div class="card">
-        <div class="row-between"><span class="tag red">जरूरी</span><span class="subtle">आज, 9:30</span></div>
-        <div class="semi" style="margin-top:6px">वार्ड 3–6 में कल पानी बंद</div>
-        <div class="row wrap subtle" style="gap:4px 14px;margin-top:8px"><span class="row" style="gap:4px"><i data-lucide="bell"></i>1,180 फ़ोन पर पहुंची</span><span class="row" style="gap:4px"><i data-lucide="eye"></i>412 ने खोली</span></div>
+      <div class="card" style="border-color:var(--green-200)">
+        <div class="row-between"><div class="row"><span class="ico sm" style="background:var(--green-600);color:#fff"><i data-lucide="archive"></i></span><div class="bold">शिकायत पेटी</div></div><span class="badge st-done"><i data-lucide="lock-open"></i>खुली है</span></div>
+        <div class="subtle" style="margin-top:8px">आज सुबह 10:00 बजे आपने खोली</div>
+        <div class="grid" style="grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;text-align:center">
+          <div class="card flat" style="padding:10px"><div class="bold" style="font-size:22px">12</div><div class="xs muted">शिकायतें</div></div>
+          <div class="card flat" style="padding:10px"><div class="bold" style="font-size:22px">7</div><div class="xs muted">दोहराव रोके</div></div>
+          <div class="card flat" style="padding:10px"><div class="bold" style="font-size:22px">5:13</div><div class="xs muted">घंटे से खुली</div></div>
+        </div>
+        <div class="grid g-2" style="gap:10px;margin-top:12px"><a class="btn btn-outline btn-sm" href="admin-box.html"><i data-lucide="settings-2"></i>प्रबंधन</a><a class="btn btn-danger btn-sm" href="admin-box.html"><i data-lucide="lock"></i>पेटी बंद करें</a></div>
       </div>
       <div class="card">
-        <div class="row-between"><span class="tag gold">ग्राम सभा</span><span class="subtle">10 दिसं</span></div>
-        <div class="semi" style="margin-top:6px">विशेष ग्राम सभा 15 दिसंबर को</div>
-        <div class="row wrap subtle" style="gap:4px 14px;margin-top:8px"><span class="row" style="gap:4px"><i data-lucide="bell"></i>1,172 फ़ोन पर पहुंची</span><span class="row" style="gap:4px"><i data-lucide="eye"></i>986 ने खोली</span></div>
-      </div>
-      <div class="card row" style="background:var(--marigold-100);border-color:#f2d9ab">
-        <span class="ico gold" style="background:#fff"><i data-lucide="calendar-clock"></i></span>
-        <div style="flex:1"><div class="semi">ग्राम सभा 4 दिन बाद</div><div class="subtle">रिमाइंडर नोटिफिकेशन 14 दिसं शाम को अपने आप जाएगा</div></div>
+        <div class="row-between" style="margin-bottom:6px"><div class="bold">हाल की गतिविधि</div><a class="small semi" style="color:var(--green-700)" href="#">पूरा लॉग</a></div>
+        <div class="stack" style="--g:10px">
+          <div class="row small" style="align-items:flex-start;gap:10px"><span class="ico sm blue" style="width:30px;height:30px"><i data-lucide="pencil"></i></span><div><b>रामेश्वर प्रसाद</b> ने ACH-0042 को “प्रगति पर” किया<div class="xs muted">10 दिसं, 11:05</div></div></div>
+          <div class="row small" style="align-items:flex-start;gap:10px"><span class="ico sm gold" style="width:30px;height:30px"><i data-lucide="megaphone"></i></span><div><b>रमेश कुमार</b> ने सूचना पोस्ट की: पानी आपूर्ति बंद<div class="xs muted">आज, 9:30</div></div></div>
+          <div class="row small" style="align-items:flex-start;gap:10px"><span class="ico sm" style="width:30px;height:30px"><i data-lucide="lock-open"></i></span><div><b>आपने</b> शिकायत पेटी खोली<div class="xs muted">आज, 10:00</div></div></div>
+          <div class="row small" style="align-items:flex-start;gap:10px"><span class="ico sm red" style="width:30px;height:30px"><i data-lucide="key-round"></i></span><div><b>आपने</b> मंजू देवी (वार्ड 6) को शिकायत अपडेट की अनुमति दी<div class="xs muted">9 दिसं, 4:20</div></div></div>
+        </div>
       </div>
     </div>
   </section>

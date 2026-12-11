@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>शिकायत पहले से दर्ज · ई-पंचायत अचरोल</title>
+<meta name="theme-color" content="#12613f">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="complaint-limit" data-title="शिकायत दर्ज करें" data-back="index.html">
+<main><div class="container">
+  <div class="page-head">
+    <div class="crumbs"><a href="index.html">होम</a> / शिकायत दर्ज करें</div>
+    <h1>शिकायत दर्ज करें</h1>
+    <p>शिकायत पेटी अभी खुली है · आज शाम 5 बजे तक</p>
+  </div>
+
+  <div class="split">
+    <section class="card card-l">
+      <div class="bold" style="font-size:18px;margin-bottom:14px">आपकी जानकारी</div>
+      <div class="grid d-g-3" style="gap:16px">
+        <label class="field" style="margin:0"><span class="lbl">पूरा नाम <span class="req">*</span></span><div class="input">सुरेश कुमार</div></label>
+        <label class="field" style="margin:0"><span class="lbl">मोबाइल नंबर <span class="req">*</span></span>
+          <div class="input row-between" style="border-color:#e8b15a;box-shadow:0 0 0 4px var(--st-pending-bg)"><span>90000 00012</span><i data-lucide="circle-alert" style="color:var(--st-pending)"></i></div></label>
+        <label class="field" style="margin:0"><span class="lbl">वार्ड नंबर <span class="req">*</span></span><div class="input row-between"><span>वार्ड 5</span><i data-lucide="chevron-down"></i></div></label>
+      </div>
+
+      <div class="card flat" style="margin-top:20px;background:var(--st-pending-bg);border-color:#f1d29c;padding:20px">
+        <div class="row" style="align-items:flex-start;gap:14px">
+          <span class="ico" style="background:#fff;color:var(--st-pending)"><i data-lucide="hand"></i></span>
+          <div>
+            <div class="bold" style="font-size:18px;color:#6b3f00">इस बार आपकी 1 शिकायत पहले ही दर्ज है</div>
+            <p class="small" style="color:#6b3f00;margin-top:4px">शिकायत पेटी के हर बार खुलने पर एक मोबाइल नंबर से <b>एक ही शिकायत</b> ली जाती है, ताकि सभी ग्रामवासियों की बात पंचायत तक पहुंच सके।</p>
+            <div class="row wrap small" style="gap:6px 16px;margin-top:12px;color:#6b3f00">
+              <span class="row" style="gap:6px"><i data-lucide="hash" style="width:16px"></i><b>ACH-2026-0061</b></span>
+              <span class="row" style="gap:6px"><i data-lucide="droplets" style="width:16px"></i>हैंडपंप खराब</span>
+              <span class="row" style="gap:6px"><i data-lucide="clock" style="width:16px"></i>आज, 11:42 AM</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cat-grid" style="margin-top:20px;opacity:.35;pointer-events:none">
+        <div class="cat"><span class="ico sm"><i data-lucide="droplets"></i></span>पानी / हैंडपंप</div>
+        <div class="cat"><span class="ico sm gold"><i data-lucide="lamp"></i></span>स्ट्रीट लाइट</div>
+        <div class="cat"><span class="ico sm"><i data-lucide="trash-2"></i></span>नाली / सफाई</div>
+        <div class="cat"><span class="ico sm red"><i data-lucide="construction"></i></span>सड़क</div>
+      </div>
+      <a class="btn btn-block" style="margin-top:20px;background:var(--line);color:var(--ink-3);cursor:not-allowed"><i data-lucide="lock"></i>इस बार और शिकायत नहीं भेजी जा सकती</a>
+
+      <div class="grid d-g-2" style="gap:10px;margin-top:12px">
+        <a class="btn btn-outline" href="#"><i data-lucide="bell-ring"></i>अगली बार पेटी खुलने पर बताएं</a>
+        <a class="btn btn-outline" href="index.html"><i data-lucide="house"></i>होम पर जाएं</a>
+      </div>
+    </section>
+
+    <aside class="stack-l sticky" style="margin-top:24px">
+      <div class="card">
+        <div class="bold" style="margin-bottom:10px">दूसरी समस्या भी है?</div>
+        <ul class="checklist small">
+          <li><i data-lucide="circle-check"></i>अगली बार पेटी खुलने पर नई शिकायत दर्ज करें</li>
+          <li><i data-lucide="circle-check"></i>अपने वार्ड पंच को सीधे बताएं</li>
+          <li><i data-lucide="circle-check"></i>ग्राम सभा में अपनी बात रखें</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="row" style="margin-bottom:10px"><span class="ico sm red"><i data-lucide="siren"></i></span><div class="bold">आपात स्थिति?</div></div>
+        <div class="grid" style="gap:10px;grid-template-columns:repeat(3,1fr)">
+          <a class="btn btn-danger btn-sm" href="tel:112">112</a><a class="btn btn-outline btn-sm" href="tel:108">108</a><a class="btn btn-outline btn-sm" href="tel:101">101</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div></main>
+<script src="vendor/lucide.min.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>
