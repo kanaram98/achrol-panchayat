@@ -1,6 +1,6 @@
 // Step 2: the 6-digit code sent on WhatsApp. After a minute without success, more options appear:
 // resend, change the number, or (named complaints only) file without a code as "not verified".
-import { useEffect, useRef, useState, type ClipboardEvent, type FormEvent, type KeyboardEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import { Navigate, useNavigate } from 'react-router';
 import {
   Building2, ChevronRight, CircleAlert, CircleHelp, EyeOff, FlaskConical, Hand, MessageCircle,
@@ -14,6 +14,7 @@ import { phoneDisplay, telHref } from '../lib/format';
 import { reasonOf, requestOtp, verifyOtp } from '../lib/callables';
 import { getFlow, phoneSpaced, setFlow, type Flow } from '../lib/complaintFlow';
 import { StepPage, Stepper, useErrText } from '../components/complaint';
+import { OtpBoxes } from '../components/OtpBoxes';
 
 const HELP_AFTER_MS = 60_000;
 
@@ -43,59 +44,29 @@ function CodeStep({ initial }: { initial: Flow }) {
   const village = useVillage();
   const now = useNow();
   const [flow, setLocal] = useState(initial);
-  const [digits, setDigits] = useState<string[]>(() => Array(6).fill(''));
+  const [code, setCode] = useState('');
+  const [resetKey, setResetKey] = useState(0);
   const [busy, setBusy] = useState<'verify' | 'resend' | null>(null);
   const [err, setErr] = useState('');
-  const boxes = useRef<(HTMLInputElement | null)[]>([]);
   const sentAt = flow.sentAt ?? 0;
   const resendIn = Math.max(0, Math.ceil((sentAt + (flow.resendAfterSec ?? 30) * 1000 - now) / 1000));
   const showHelp = now - sentAt >= HELP_AFTER_MS;
   const officePhone = village.data?.office.phone ?? null;
-
-  useEffect(() => boxes.current[0]?.focus(), []);
 
   function save(f: Flow) {
     setFlow(f);
     setLocal(f);
   }
 
-  /** Puts typed or pasted digits into the boxes from position i onwards. */
-  function fill(i: number, raw: string) {
-    const typed = raw.replace(/\D/g, '');
-    const next = [...digits];
-    if (!typed) next[i] = '';
-    for (let k = 0; k < typed.length && i + k < 6; k++) next[i + k] = typed[k];
-    setDigits(next);
-    setErr('');
-    const at = Math.min(i + typed.length, 5);
-    if (typed) boxes.current[at]?.focus();
-    const code = next.join('');
-    if (code.length === 6 && typed && !busy) void verify(code);
-  }
-  function onKey(i: number, e: KeyboardEvent<HTMLInputElement>) {
-    if (e.key === 'Backspace' && !digits[i] && i > 0) {
-      const next = [...digits];
-      next[i - 1] = '';
-      setDigits(next);
-      boxes.current[i - 1]?.focus();
-      e.preventDefault();
-    } else if (e.key === 'ArrowLeft' && i > 0) boxes.current[i - 1]?.focus();
-    else if (e.key === 'ArrowRight' && i < 5) boxes.current[i + 1]?.focus();
-  }
-  function onPaste(i: number, e: ClipboardEvent<HTMLInputElement>) {
-    e.preventDefault();
-    fill(i, e.clipboardData.getData('text'));
-  }
-
-  async function verify(code = digits.join('')) {
-    if (code.length !== 6) {
+  async function verify(entered = code) {
+    if (entered.length !== 6) {
       setErr(t('err.otp-invalid'));
       return;
     }
     setBusy('verify');
     setErr('');
     try {
-      const r = await verifyOtp({ phone: `+91${flow.phone}`, code, purpose: 'complaint' });
+      const r = await verifyOtp({ phone: `+91${flow.phone}`, code: entered, purpose: 'complaint' });
       save({ ...flow, ticket: r.ticket ?? null, ticketExp: Date.now() + (r.expiresInMin ?? 30) * 60_000 });
       navigate('/complaint/form', { replace: true });
     } catch (e) {
@@ -105,8 +76,8 @@ function CodeStep({ initial }: { initial: Flow }) {
         return;
       }
       setErr(errText(e));
-      setDigits(Array(6).fill(''));
-      boxes.current[0]?.focus();
+      setCode('');
+      setResetKey((k) => k + 1);
     } finally {
       setBusy(null);
     }
@@ -118,8 +89,8 @@ function CodeStep({ initial }: { initial: Flow }) {
     try {
       const r = await requestOtp({ phone: `+91${flow.phone}`, purpose: 'complaint', deviceKey: deviceKey(), lang });
       save({ ...flow, sentAt: Date.now(), resendAfterSec: r.resendAfterSec, testMode: r.testMode });
-      setDigits(Array(6).fill(''));
-      boxes.current[0]?.focus();
+      setCode('');
+      setResetKey((k) => k + 1);
       toast(t('cf.resent'));
     } catch (e) {
       if (reasonOf(e) === 'already-filed') navigate('/complaint/filed', { replace: true });
@@ -160,19 +131,9 @@ function CodeStep({ initial }: { initial: Flow }) {
         )}
 
         <div className="field" style={{ marginTop: 20 }}>
-          <span className="lbl" id="cf-code-lbl">{t('cf.codeLabel')}</span>
-          <div className={`otp${bad ? ' err' : ''}`} role="group" aria-labelledby="cf-code-lbl">
-            {digits.map((d, i) => (
-              <input
-                key={i} ref={(el) => { boxes.current[i] = el; }}
-                value={d} inputMode="numeric" pattern="[0-9]*" autoComplete={i === 0 ? 'one-time-code' : 'off'}
-                aria-label={`${t('cf.codeLabel')} ${i + 1}`} aria-invalid={bad}
-                onChange={(e) => fill(i, e.target.value.slice(d && e.target.value.length > 1 ? 1 : 0))}
-                onKeyDown={(e) => onKey(i, e)} onPaste={(e) => onPaste(i, e)} onFocus={(e) => e.target.select()}
-                disabled={busy === 'verify'}
-              />
-            ))}
-          </div>
+          <span className="lbl">{t('cf.codeLabel')}</span>
+          <OtpBoxes label={t('cf.codeLabel')} bad={bad} disabled={busy === 'verify'} resetKey={resetKey}
+            onChange={(c) => { setCode(c); setErr(''); }} onComplete={(c) => { if (!busy) void verify(c); }} />
           <div className="row-between hint" style={{ marginTop: 8 }}>
             <span><Timer className="i-inline" /> {t('cf.codeValid')}</span>
             {resendIn > 0

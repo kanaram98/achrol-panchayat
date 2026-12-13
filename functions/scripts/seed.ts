@@ -93,7 +93,7 @@ const notice = (n: NoticeSeed) => ({
 });
 const notices = [
   notice({
-    id: 'box-open', category: 'box', publishedAt: at(0, 10), source: hi('प्रधान', 'Pradhan'),
+    id: 'box-open', category: 'box', publishedAt: at(0, 10), source: hi('प्रधान', 'Pradhan'), status: boxClosed ? 'draft' : 'published',
     title: hi('शिकायत पेटी खुल गई है — शाम तक शिकायत दर्ज करें', 'The complaint box is open — file your complaint today'),
     body: hi('इस बार एक मोबाइल नंबर से एक शिकायत ली जाएगी। शिकायत भेजने के लिए इंटरनेट ज़रूरी है।\n\nमोबाइल नंबर WhatsApp पर आए कोड से सत्यापित होगा। चाहें तो अपना नाम गुप्त रख सकते हैं।',
       'One complaint per mobile number this time. You need internet to send it.\n\nYour number is verified with a code on WhatsApp. You can keep your name secret if you wish.'),
@@ -603,7 +603,7 @@ const sessions = [
   { id: prevSession, openedAt: at(-8, 10), openedBy: { uid: P, name: memberName(P) }, closedAt: at(-7, 17), closedBy: { uid: P, name: memberName(P) },
     autoClosed: false, closesAt: null, reminderSent: false, counts: countFor(prevSession), noticeId: null },
   ...(curSession ? [{ id: curSession, openedAt: at(0, 10), openedBy: { uid: P, name: memberName(P) }, closedAt: null, closedBy: null,
-    autoClosed: false, closesAt: box.closesAt, reminderSent: false, counts: countFor(curSession), noticeId: null }] : []),
+    autoClosed: false, closesAt: box.closesAt, reminderSent: false, counts: countFor(curSession), noticeId: 'box-open' }] : []),
 ];
 
 // ---------- activity log ----------
@@ -626,7 +626,7 @@ const activity = [
   { at: at(-1, 16, 5), actor: actorOf(P), action: 'member.update', target: { type: 'member', id: 'u-ramesh' }, summary: 'रमेश कुमार की अनुमतियां बदलीं — सामग्री संपादन: बंद → चालू' },
   { at: at(-1, 11), actor: actorOf('u-vikas'), action: 'content.create', target: { type: 'gallery', id: 'g1' }, summary: 'गैलरी फोटो "स्वच्छता अभियान" जोड़ा' },
   { at: at(0, 9, 30), actor: actorOf('u-ramesh'), action: 'notice.create', target: { type: 'notice', id: 'n1' }, summary: 'नई सूचना बनाई — "पानी की आपूर्ति बंद रहेगी" · वार्ड 3, 4, 5, 6' },
-  { at: at(0, 11, 30), actor: actorOf('u-ward-5'), action: 'content.update', target: { type: 'team', id: 't12' }, summary: 'अपनी टीम प्रोफ़ाइल बदला — पता, मिलने का समय' },
+  { at: at(0, 11, 30), actor: actorOf('u-ward-5'), action: 'content.update', target: { type: 'team', id: 't12' }, summary: 'अपनी टीम प्रोफ़ाइल बदली — पता, मिलने का समय' },
 ];
 
 // ---------- write ----------

@@ -7,6 +7,7 @@ import { downloadReminder, shareOrCopy, whatsappShare } from '../lib/share';
 import { usePageTitle, useToast } from '../lib/hooks';
 import { Empty, NoticeRow, SectionTitle, Skeleton, noticeMeta } from '../components/ui';
 import { RichText } from '../components/RichText';
+import { publicFileUrl } from '../lib/firebase';
 
 export default function NoticeDetail() {
   const { id } = useParams();
@@ -50,7 +51,7 @@ export default function NoticeDetail() {
               <span className="play"><Volume2 /></span>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <div className="semi small" style={{ color: 'var(--green-800)' }}>{t('notice.listenFull')}</div>
-                <audio controls preload="none" src={n.audioPath} style={{ width: '100%', marginTop: 6 }} />
+                <audio controls preload="none" src={publicFileUrl(n.audioPath)} style={{ width: '100%', marginTop: 6 }} />
               </div>
             </div>
           )}
@@ -63,7 +64,7 @@ export default function NoticeDetail() {
             <div key={a.path} className="card flat row" style={{ marginTop: 20, background: 'var(--bg)' }}>
               <span className="ico sm red"><FileText /></span>
               <div style={{ flex: 1 }}><div className="semi">{a.name}</div><div className="subtle">{a.type.toUpperCase()}</div></div>
-              <a className="btn btn-outline btn-sm" href={a.path} target="_blank" rel="noreferrer">{t('common.download')}</a>
+              <a className="btn btn-outline btn-sm" href={publicFileUrl(a.path)} target="_blank" rel="noreferrer">{t('common.download')}</a>
             </div>
           ))}
 

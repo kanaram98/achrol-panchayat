@@ -14,7 +14,7 @@ export const useEmulators = env.VITE_USE_EMULATORS !== 'false' && (env.DEV || en
 
 const bucket = env.VITE_FIREBASE_STORAGE_BUCKET || 'demo-achrol-panchayat.appspot.com';
 
-const app = initializeApp({
+export const app = initializeApp({
   apiKey: env.VITE_FIREBASE_API_KEY || 'demo-api-key',
   authDomain: env.VITE_FIREBASE_AUTH_DOMAIN || 'demo-achrol-panchayat.firebaseapp.com',
   projectId: env.VITE_FIREBASE_PROJECT_ID || 'demo-achrol-panchayat',
