@@ -133,21 +133,29 @@ ${strip}
         ${link('complaints', 'admin-complaints.html', 'inbox', 'शिकायतें', '<span class="count">12</span>')}
         ${link('box', 'admin-box.html', 'archive', 'शिकायत पेटी', boxDot)}
         ${link('notice-new', 'admin-notice.html', 'megaphone', 'सूचनाएं')}
+        ${link('report', 'admin-report.html', 'file-chart-column', 'ग्राम सभा रिपोर्ट')}
         <div class="navlabel">सामग्री</div>
-        ${link('x', '#', 'scroll-text', 'योजनाएं')}${link('x', '#', 'hammer', 'विकास कार्य')}${link('x', '#', 'images', 'गैलरी')}${link('x', '#', 'vote', 'मतदान')}
+        ${link('content', 'admin-content.html', 'files', 'योजनाएं, कार्य, गैलरी…')}${link('polls', 'admin-polls.html', 'vote', 'मतदान')}
         <div class="navlabel">केवल प्रधान</div>
         ${link('users', 'admin-users.html', 'user-cog', 'सदस्य व अनुमतियां')}
-        ${link('x', '#', 'history', 'गतिविधि लॉग')}`,
+        ${link('activity', 'admin-activity.html', 'history', 'गतिविधि लॉग')}
+        ${link('transfer', 'admin-transfer.html', 'repeat', 'प्रधान पद सौंपें')}
+        <div class="navlabel">आप</div>
+        ${link('profile', 'admin-profile.html', 'circle-user-round', 'मेरी प्रोफ़ाइल')}`,
       staff: `
         ${link('notice-new', 'admin-notice.html', 'megaphone', 'सूचनाएं')}
         ${link('box', 'admin-box.html', 'archive', 'शिकायत पेटी', boxDot)}
         <div class="navlabel">सामग्री</div>
-        ${link('x', '#', 'scroll-text', 'योजनाएं')}${link('x', '#', 'hammer', 'विकास कार्य')}${link('x', '#', 'images', 'गैलरी')}
+        ${link('content', 'admin-content.html', 'files', 'योजनाएं, कार्य, गैलरी…')}
+        <div class="navlabel">आप</div>
+        ${link('profile', 'admin-profile.html', 'circle-user-round', 'मेरी प्रोफ़ाइल')}
         <div class="navlabel">आपकी अनुमतियां</div>
         <div class="xs" style="padding:2px 12px;color:#9fbfae;line-height:1.7">सूचना पोस्ट करना · शिकायत पेटी खोलना/बंद करना · सामग्री संपादन<br>(प्रधान द्वारा दी गई)</div>`,
       ward: `
         ${link('ward-mine', 'admin-ward.html', 'clipboard-list', 'मुझे सौंपी गईं', '<span class="count">3</span>')}
         ${link('x', '#', 'inbox', 'सभी शिकायतें')}
+        <div class="navlabel">आप</div>
+        ${link('profile', 'admin-profile.html', 'circle-user-round', 'मेरी प्रोफ़ाइल')}
         <div class="navlabel">आपकी अनुमतियां</div>
         <div class="xs" style="padding:2px 12px;color:#9fbfae;line-height:1.7">सभी शिकायतें देखना · सौंपी गई शिकायत अपडेट करना</div>`,
     };
@@ -157,7 +165,7 @@ ${strip}
         ['box', 'admin-box.html', 'archive', 'पेटी', 'cta'], ['users', 'admin-users.html', 'user-cog', 'सदस्य'], ['x', '#', 'menu', 'और']],
       staff: [['notice-new', 'admin-notice.html', 'megaphone', 'सूचनाएं'], ['x', 'admin-notice.html', 'plus', 'नई सूचना', 'cta'],
         ['box', 'admin-box.html', 'archive', 'पेटी'], ['x', '#', 'menu', 'और']],
-      ward: [['ward-mine', 'admin-ward.html', 'clipboard-list', 'मेरी शिकायतें'], ['x', '#', 'inbox', 'सभी शिकायतें'], ['x', '#', 'menu', 'और']],
+      ward: [['ward-mine', 'admin-ward.html', 'clipboard-list', 'मेरी शिकायतें'], ['x', '#', 'inbox', 'सभी शिकायतें'], ['profile', 'admin-profile.html', 'circle-user-round', 'प्रोफ़ाइल']],
     }[role];
 
     const shell = document.createElement('div');

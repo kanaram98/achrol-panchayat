@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>गतिविधि लॉग · स्टाफ पैनल · ई-पंचायत अचरोल</title>
+<meta name="theme-color" content="#0b3d2c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .al { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 1024px) { .al { grid-template-columns: minmax(0, 1fr) 300px; align-items: start; } }
+  .act .what b { font-weight: 700; }
+  .act .kind { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--ink-3); }
+  .act .kind svg.lucide { width: 13px; height: 13px; }
+  .chg { font-size: 13px; color: var(--ink-2); background: var(--line-2); border-radius: 8px; padding: 4px 8px; display: inline-block; margin-top: 4px; }
+  .chg s { color: var(--ink-3); }
+</style>
+</head>
+<body data-layout="admin" data-role="pradhan" data-page="activity" data-title="गतिविधि लॉग">
+<main>
+  <div class="al">
+    <div class="stack">
+      <div class="row-between wrap" style="gap:10px">
+        <div class="chips"><span class="chip on">सभी</span><span class="chip"><i data-lucide="message-square-warning"></i>शिकायतें</span><span class="chip"><i data-lucide="files"></i>सामग्री</span><span class="chip"><i data-lucide="megaphone"></i>सूचना</span><span class="chip"><i data-lucide="inbox"></i>पेटी</span><span class="chip"><i data-lucide="users"></i>सदस्य</span></div>
+        <a class="btn btn-outline btn-sm hide-m" href="#"><i data-lucide="download"></i>CSV डाउनलोड</a>
+      </div>
+
+      <div class="list">
+        <div class="day-head">आज · शुक्रवार, 11 दिसंबर</div>
+        <div class="act"><span class="time">15:05</span><span class="avatar av2">वि</span><div class="what"><b>विकास यादव</b> ने विकास कार्य बदला — सीसी सड़क, मंदिर से स्कूल तक<br><span class="chg">प्रगति <s>60%</s> → 70%</span><div class="xs"><span class="kind"><i data-lucide="files"></i>सामग्री</span></div></div></div>
+        <div class="act"><span class="time">14:20</span><span class="avatar av1">सु</span><div class="what"><b>सुनीता देवी</b> ने शिकायत <a href="admin-complaint.html" class="semi" style="color:var(--green-700)">ACH-2026-0050</a> राधा कुमारी (वार्ड 4) को सौंपी · ज़रूरी<div class="xs"><span class="kind"><i data-lucide="message-square-warning"></i>शिकायत</span></div></div></div>
+        <div class="act"><span class="time">12:40</span><span class="avatar" style="background:var(--line-2);color:var(--ink-2)"><i data-lucide="inbox" style="width:16px"></i></span><div class="what"><b>ग्रामवासी</b> — नई शिकायत ACH-2026-0051 · गुप्त · वार्ड 7<div class="xs"><span class="kind"><i data-lucide="inbox"></i>शिकायत पेटी · आज की 12वीं शिकायत</span></div></div></div>
+        <div class="act"><span class="time">11:30</span><span class="avatar av6">रा</span><div class="what"><b>रामेश्वर प्रसाद</b> ने अपनी टीम प्रोफ़ाइल बदली<br><span class="chg">पता, मिलने का समय</span><div class="xs"><span class="kind"><i data-lucide="circle-user-round"></i>प्रोफ़ाइल</span></div></div></div>
+        <div class="act"><span class="time">10:00</span><span class="avatar av1">सु</span><div class="what"><b>सुनीता देवी</b> ने शिकायत पेटी खोली<div class="xs"><span class="kind"><i data-lucide="inbox"></i>शिकायत पेटी · सबको सूचना भेजी</span></div></div></div>
+        <div class="act"><span class="time">09:30</span><span class="avatar av4">रा</span><div class="what"><b>रमेश कुमार</b> ने ज़रूरी सूचना भेजी — "12 दिसंबर को सुबह 10 से दोपहर 2 बजे तक पानी की आपूर्ति बंद रहेगी"<div class="xs"><span class="kind"><i data-lucide="megaphone"></i>सूचना · वार्ड 3 से 6</span></div></div></div>
+
+        <div class="day-head">कल · 10 दिसंबर</div>
+        <div class="act"><span class="time">18:30</span><span class="avatar av1">सु</span><div class="what"><b>सुनीता देवी</b> ने मतदान बंद किया — "नई स्ट्रीट लाइट पहले कहां लगें?" · 530 वोट<div class="xs"><span class="kind"><i data-lucide="vote"></i>मतदान</span></div></div></div>
+        <div class="act"><span class="time">16:05</span><span class="avatar av1">सु</span><div class="what"><b>सुनीता देवी</b> ने रमेश कुमार की अनुमतियां बदलीं<br><span class="chg">सामग्री संपादन: <s>बंद</s> → चालू</span><div class="xs"><span class="kind"><i data-lucide="users"></i>सदस्य</span></div></div></div>
+        <div class="act"><span class="time">11:05</span><span class="avatar av6">रा</span><div class="what"><b>रामेश्वर प्रसाद</b> ने <a href="admin-complaint-ward.html" class="semi" style="color:var(--green-700)">ACH-2026-0042</a> को "प्रगति पर" किया<br><span class="chg">पुर्ज़े आने का इंतज़ार</span><div class="xs"><span class="kind"><i data-lucide="message-square-warning"></i>शिकायत</span></div></div></div>
+        <div class="act"><span class="time">11:00</span><span class="avatar av2">वि</span><div class="what"><b>विकास यादव</b> ने गैलरी में 6 फोटो जोड़ीं — "स्वच्छता अभियान, दिसंबर"<div class="xs"><span class="kind"><i data-lucide="files"></i>सामग्री</span></div></div></div>
+
+        <div class="day-head">8 दिसंबर</div>
+        <div class="act"><span class="time">14:20</span><span class="avatar av1">सु</span><div class="what"><b>सुनीता देवी</b> ने शिकायत ACH-2026-0039 अस्वीकार की<br><span class="chg">कारण: बिजली विभाग का मामला — 1912 पर भेजा</span><div class="xs"><span class="kind"><i data-lucide="message-square-warning"></i>शिकायत</span></div></div></div>
+      </div>
+      <a class="btn btn-outline btn-block" href="#">और पुराना देखें</a>
+    </div>
+
+    <aside class="stack-l" style="position:sticky;top:96px">
+      <div class="card">
+        <div class="bold" style="margin-bottom:10px">छांटें</div>
+        <label class="field"><span class="lbl">सदस्य</span><div class="input row-between"><span>सभी सदस्य</span><i data-lucide="chevron-down"></i></div></label>
+        <label class="field" style="margin-bottom:0"><span class="lbl">तारीख</span><div class="input row-between"><span>पिछले 30 दिन</span><i data-lucide="calendar"></i></div></label>
+        <a class="btn btn-outline btn-block only-m" style="margin-top:14px" href="#"><i data-lucide="download"></i>CSV डाउनलोड</a>
+      </div>
+      <div class="card" style="background:var(--green-50);border-color:var(--green-200)">
+        <div class="row" style="gap:8px;margin-bottom:6px"><i data-lucide="shield-check" style="color:var(--green-700)"></i><span class="bold">यह लॉग कोई नहीं बदल सकता</span></div>
+        <ul class="checklist small">
+          <li><i data-lucide="eye"></i><span>केवल प्रधान देख सकते हैं</span></li>
+          <li><i data-lucide="lock"></i><span>प्रधान भी कुछ हटा या बदल नहीं सकते</span></li>
+          <li><i data-lucide="eye-off"></i><span>गुप्त शिकायत का नाम या नंबर यहां कभी नहीं आता</span></li>
+          <li><i data-lucide="archive"></i><span>2 साल तक रखा जाता है</span></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+<script src="vendor/lucide.min.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>

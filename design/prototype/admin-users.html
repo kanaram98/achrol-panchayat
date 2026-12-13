@@ -26,7 +26,7 @@
   <div class="row-between wrap" style="gap:12px;margin-bottom:16px">
     <div class="alert info" style="flex:1;min-width:280px;padding:10px 14px"><div class="ico" style="width:32px;height:32px"><i data-lucide="crown"></i></div>
       <div class="small">केवल <b>प्रधान</b> सदस्य जोड़ / हटा सकते हैं और अनुमति दे सकते हैं। हर बदलाव गतिविधि लॉग में दर्ज होता है।</div></div>
-    <a class="btn btn-primary" href="#"><i data-lucide="user-plus"></i>सदस्य जोड़ें</a>
+    <a class="btn btn-primary" href="admin-member.html"><i data-lucide="user-plus"></i>सदस्य जोड़ें</a>
   </div>
 
   <div class="bulk" style="margin-bottom:16px">
@@ -82,29 +82,31 @@
     <aside class="card" style="position:sticky;top:96px">
       <div class="row">
         <div class="avatar av4" style="width:52px;height:52px;font-size:18px">रा</div>
-        <div style="flex:1"><div class="bold" style="font-size:18px">रमेश कुमार</div><div class="subtle">+91 90000 00002 · OTP लॉगिन</div></div>
+        <div style="flex:1"><div class="bold" style="font-size:18px">रमेश कुमार</div><div class="subtle">+91 90000 00003 · WhatsApp कोड से लॉगिन</div></div>
       </div>
       <label class="field" style="margin-top:14px"><span class="lbl small">भूमिका</span>
         <div class="input row-between" style="min-height:44px;padding:8px 14px"><span class="small">स्टाफ — ग्राम विकास अधिकारी</span><i data-lucide="chevron-down"></i></div></label>
 
       <div class="bold small" style="margin:18px 0 2px">अनुमतियां</div>
-      <div class="perm"><span class="ico"><i data-lucide="layout-dashboard"></i></span><div style="flex:1" class="small semi">डैशबोर्ड देखना</div><span class="toggle"></span></div>
-      <div class="perm"><span class="ico blue"><i data-lucide="inbox"></i></span><div style="flex:1" class="small semi">सभी शिकायतें देखना</div><span class="toggle"></span></div>
-      <div class="perm"><span class="ico blue"><i data-lucide="pencil"></i></span><div style="flex:1" class="small semi">शिकायत अपडेट करना</div><span class="toggle"></span></div>
-      <div class="perm"><span class="ico blue"><i data-lucide="user-plus"></i></span><div style="flex:1" class="small semi">शिकायत सौंपना</div><span class="toggle"></span></div>
       <div class="perm"><span class="ico gold"><i data-lucide="megaphone"></i></span><div style="flex:1" class="small semi">सूचना पोस्ट करना</div><span class="toggle on"></span></div>
       <div class="perm"><span class="ico"><i data-lucide="archive"></i></span><div style="flex:1" class="small semi">शिकायत पेटी खोलना / बंद करना</div><span class="toggle on"></span></div>
-      <div class="perm"><span class="ico gold"><i data-lucide="file-pen"></i></span><div style="flex:1"><div class="small semi">सामग्री संपादन</div><div class="xs muted">योजनाएं, विकास कार्य, गैलरी</div></div><span class="toggle on"></span></div>
+      <div class="perm"><span class="ico blue"><i data-lucide="user-plus"></i></span><div style="flex:1" class="small semi">शिकायत सौंपना</div><span class="toggle"></span></div>
+      <div class="perm"><span class="ico gold"><i data-lucide="file-pen"></i></span><div style="flex:1"><div class="small semi">सामग्री संपादन</div><div class="xs muted">योजनाएं, विकास कार्य, गैलरी, संपर्क…</div></div><span class="toggle on"></span></div>
+      <div class="perm"><span class="ico"><i data-lucide="vote"></i></span><div style="flex:1" class="small semi">मतदान चलाना</div><span class="toggle"></span></div>
+      <div class="perm"><span class="ico blue"><i data-lucide="chart-column"></i></span><div style="flex:1" class="small semi">डैशबोर्ड व ग्राम सभा रिपोर्ट</div><span class="toggle"></span></div>
+      <p class="xs muted" style="margin-top:6px">बिना अनुमति के भी हर सदस्य नाम वाली सभी शिकायतें देख सकता है और अपनी सौंपी गई शिकायत अपडेट कर सकता है।</p>
 
       <div class="bold small" style="margin:16px 0 2px;color:var(--ink-3)">केवल प्रधान — किसी को नहीं दी जा सकती</div>
       <div class="perm lock-row"><span class="ico red"><i data-lucide="trash-2"></i></span><div style="flex:1" class="small semi">कुछ भी हटाना</div><i data-lucide="lock"></i></div>
       <div class="perm lock-row"><span class="ico red"><i data-lucide="users"></i></span><div style="flex:1" class="small semi">सदस्य जोड़ना / हटाना</div><i data-lucide="lock"></i></div>
       <div class="perm lock-row"><span class="ico red"><i data-lucide="key-round"></i></span><div style="flex:1" class="small semi">अनुमति देना / वापस लेना</div><i data-lucide="lock"></i></div>
 
-      <div class="grid g-2" style="gap:10px;margin-top:18px">
+      <a class="btn btn-primary btn-sm btn-block" style="margin-top:18px" href="#"><i data-lucide="save"></i>सेव करें</a>
+      <div class="grid g-2" style="gap:10px;margin-top:10px">
+        <a class="btn btn-outline btn-sm" href="#"><i data-lucide="pause"></i>निष्क्रिय करें</a>
         <a class="btn btn-sm" style="color:var(--st-rejected);background:var(--st-rejected-bg)" href="#"><i data-lucide="user-minus"></i>सदस्य हटाएं</a>
-        <a class="btn btn-primary btn-sm" href="#"><i data-lucide="save"></i>सेव करें</a>
       </div>
+      <p class="xs muted" style="margin-top:8px">निष्क्रिय करने पर लॉगिन बंद, टीम पेज पर कार्ड बना रहेगा। हटाने पर कार्ड भी हटेगा (खुली सौंपी शिकायतें होने पर नहीं हटेगा)।</p>
     </aside>
   </div>
 </main>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>नया सदस्य जोड़ें · स्टाफ पैनल · ई-पंचायत अचरोल</title>
+<meta name="theme-color" content="#0b3d2c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .fm { display: grid; gap: 20px; }
+  @media (min-width: 768px) { .fm { grid-template-columns: minmax(0, 1fr) 360px; align-items: start; } }
+  .perm { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line-2); }
+  .perm:last-child { border-bottom: 0; }
+  .perm .ico { width: 34px; height: 34px; border-radius: 10px; }
+  .perm .ico svg.lucide { width: 17px; height: 17px; }
+</style>
+</head>
+<body data-layout="admin" data-role="pradhan" data-page="users" data-title="नया सदस्य जोड़ें">
+<main>
+  <a class="row small semi" href="admin-users.html" style="gap:6px;color:var(--green-700);margin-bottom:14px"><i data-lucide="arrow-left" style="width:18px"></i>सदस्य व अनुमतियां</a>
+
+  <div class="fm">
+    <form class="card card-l" onsubmit="return false">
+      <div class="form-sec"><i data-lucide="user-round" style="color:var(--green-700)"></i>सदस्य की जानकारी</div>
+      <div class="grid d-g-2" style="gap:16px">
+        <label class="field" style="margin:0"><span class="lbl">पूरा नाम <span class="req">*</span></span><div class="input">पूजा कुमारी</div></label>
+        <label class="field" style="margin:0"><span class="lbl">मोबाइल नंबर <span class="req">*</span></span>
+          <div class="input with-ic"><i data-lucide="smartphone"></i><span style="color:var(--ink-3)">+91</span><span style="color:var(--ink);font-weight:600">90000 00108</span></div>
+          <div class="hint">इसी नंबर पर WhatsApp कोड से लॉगिन होगा</div></label>
+      </div>
+      <div class="field" style="margin-top:16px"><span class="lbl">भूमिका <span class="req">*</span></span>
+        <div class="seg" style="max-width:420px"><span><i data-lucide="briefcase"></i>स्टाफ</span><span class="on"><i data-lucide="map-pin"></i>वार्ड पंच</span></div></div>
+      <div class="grid d-g-2" style="gap:16px;margin-top:16px">
+        <label class="field" style="margin:0"><span class="lbl">वार्ड <span class="req">*</span></span><div class="input row-between"><span>वार्ड 8</span><i data-lucide="chevron-down"></i></div></label>
+        <label class="field" style="margin:0"><span class="lbl">पद (टीम पेज पर दिखेगा)</span><div class="input">वार्ड पंच</div></label>
+      </div>
+
+      <div class="form-sec"><i data-lucide="key-round" style="color:var(--green-700)"></i>अतिरिक्त अनुमतियां <span class="xs muted" style="font-weight:500">(वैकल्पिक)</span></div>
+      <div class="alert info" style="padding:10px 14px;margin-bottom:6px"><div class="ico" style="width:30px;height:30px"><i data-lucide="info"></i></div>
+        <div class="xs">हर सदस्य बिना अनुमति के भी: <b style="color:#163f6e">नाम वाली सभी शिकायतें और किसे सौंपी गईं</b> देख सकता है, अपनी सौंपी गई शिकायत अपडेट कर सकता है, और अपनी प्रोफ़ाइल बदल सकता है।</div></div>
+      <div class="perm"><span class="ico gold"><i data-lucide="megaphone"></i></span><div style="flex:1"><div class="small semi">सूचना पोस्ट करना</div><div class="xs muted">सूचना बनाना, ऑडियो जोड़ना, नोटिफिकेशन भेजना</div></div><span class="toggle"></span></div>
+      <div class="perm"><span class="ico"><i data-lucide="archive"></i></span><div style="flex:1"><div class="small semi">शिकायत पेटी खोलना / बंद करना</div></div><span class="toggle"></span></div>
+      <div class="perm"><span class="ico blue"><i data-lucide="user-plus"></i></span><div style="flex:1"><div class="small semi">शिकायत सौंपना</div><div class="xs muted">नाम वाली शिकायतें सौंपना, दोबारा सौंपना, अस्वीकार करना</div></div><span class="toggle"></span></div>
+      <div class="perm"><span class="ico gold"><i data-lucide="file-pen"></i></span><div style="flex:1"><div class="small semi">सामग्री संपादन</div><div class="xs muted">योजनाएं, विकास कार्य, गैलरी, संपर्क, गांव की जानकारी</div></div><span class="toggle"></span></div>
+      <div class="perm"><span class="ico"><i data-lucide="vote"></i></span><div style="flex:1"><div class="small semi">मतदान चलाना</div><div class="xs muted">मतदान बनाना, शुरू और बंद करना</div></div><span class="toggle on"></span></div>
+      <div class="perm"><span class="ico blue"><i data-lucide="chart-column"></i></span><div style="flex:1"><div class="small semi">डैशबोर्ड व ग्राम सभा रिपोर्ट</div></div><span class="toggle"></span></div>
+
+      <div class="row wrap" style="gap:10px;margin-top:22px">
+        <a class="btn btn-primary" style="flex:1;min-width:200px" href="admin-users.html"><i data-lucide="user-plus"></i>सदस्य जोड़ें</a>
+        <a class="btn btn-outline" href="admin-users.html">रद्द करें</a>
+      </div>
+    </form>
+
+    <aside class="stack-l" style="position:sticky;top:96px">
+      <div class="card">
+        <div class="bold" style="margin-bottom:12px">जोड़ने के बाद</div>
+        <ol class="numsteps">
+          <li><div><div class="semi">तुरंत लॉगिन कर सकेंगी</div><div class="subtle">स्टाफ लॉगिन → मोबाइल नंबर → WhatsApp कोड</div></div></li>
+          <li><div><div class="semi">पंचायत टीम पेज पर कार्ड बनेगा</div><div class="subtle">नाम, पद, वार्ड और नंबर के साथ</div></div></li>
+          <li><div><div class="semi">फोटो और पता वे स्वयं जोड़ेंगी</div><div class="subtle">"मेरी प्रोफ़ाइल" से — नाम, पद, वार्ड और नंबर केवल आप बदल सकते हैं</div></div></li>
+        </ol>
+      </div>
+      <div class="card">
+        <div class="xs muted" style="margin-bottom:8px">टीम पेज पर ऐसा दिखेगा</div>
+        <div class="li member" style="padding:10px 0;border:0"><span class="tag" style="width:64px;justify-content:center">वार्ड 8</span><div class="who"><div class="n">पूजा कुमारी</div></div><span class="call-btn"><i data-lucide="phone"></i></span></div>
+      </div>
+      <div class="alert info" style="padding:10px 14px"><div class="ico" style="width:30px;height:30px"><i data-lucide="crown"></i></div>
+        <div class="xs">केवल प्रधान सदस्य जोड़ सकते हैं। यह बदलाव गतिविधि लॉग में दर्ज होगा।</div></div>
+    </aside>
+  </div>
+</main>
+<script src="vendor/lucide.min.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>

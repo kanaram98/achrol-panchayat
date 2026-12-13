@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ग्राम सभा रिपोर्ट · स्टाफ पैनल · ई-पंचायत अचरोल</title>
+<meta name="theme-color" content="#0b3d2c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .rp { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 1024px) { .rp { grid-template-columns: 300px minmax(0, 1fr); align-items: start; } }
+  .check { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 14.5px; font-weight: 600; }
+  .check .bx { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--line); display: grid; place-items: center; flex: none; }
+  .check.on .bx { background: var(--green-700); border-color: var(--green-700); color: #fff; }
+  .check .bx svg.lucide { width: 14px; height: 14px; }
+  .paper .bars .bar-row { grid-template-columns: 110px 1fr 30px; font-size: 13.5px; }
+  .paper .bars .bar-row .track, .paper .bars .bar-row .fill { height: 12px; }
+  .paper .table td.num, .paper .table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .paper .table tfoot td { font-weight: 800; border-top: 2px solid var(--ink); }
+  .sign { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 40px; font-size: 13px; color: var(--ink-2); }
+  .sign div { border-top: 1px solid var(--ink-2); padding-top: 6px; }
+  .phead { text-align: center; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+  .phead .t { font-size: 20px; font-weight: 800; margin-top: 6px; }
+</style>
+</head>
+<body data-layout="admin" data-role="pradhan" data-page="report" data-title="ग्राम सभा रिपोर्ट">
+<main>
+  <div class="rp">
+    <aside class="stack-l" style="position:sticky;top:96px">
+      <div class="card">
+        <div class="bold" style="margin-bottom:10px">किस अवधि की रिपोर्ट?</div>
+        <div class="chips" style="flex-wrap:wrap"><span class="chip on">इस माह</span><span class="chip">पिछली ग्राम सभा से</span><span class="chip">यह वित्त वर्ष</span></div>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+          <label class="field" style="margin:0"><span class="lbl">से</span><div class="input small">1 दिसं 2026</div></label>
+          <label class="field" style="margin:0"><span class="lbl">तक</span><div class="input small">11 दिसं 2026</div></label>
+        </div>
+      </div>
+      <div class="card">
+        <div class="bold" style="margin-bottom:4px">रिपोर्ट में शामिल करें</div>
+        <div class="check on"><span class="bx"><i data-lucide="check"></i></span>शिकायतें — कुल व वार्ड अनुसार</div>
+        <div class="check on"><span class="bx"><i data-lucide="check"></i></span>शिकायतें — प्रकार अनुसार</div>
+        <div class="check on"><span class="bx"><i data-lucide="check"></i></span>विकास कार्यों की स्थिति</div>
+        <div class="check on"><span class="bx"><i data-lucide="check"></i></span>मतदान के परिणाम</div>
+        <div class="check"><span class="bx"></span>हर शिकायत की सूची (नंबर, वार्ड, स्थिति)</div>
+      </div>
+      <div class="grid" style="gap:10px">
+        <a class="btn btn-primary btn-block" href="#"><i data-lucide="file-down"></i>PDF डाउनलोड</a>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px">
+          <a class="btn btn-outline" href="#"><i data-lucide="printer"></i>प्रिंट</a>
+          <a class="btn btn-outline" href="#"><i data-lucide="sheet"></i>CSV</a>
+        </div>
+      </div>
+      <p class="xs muted row" style="gap:6px;align-items:flex-start"><i data-lucide="eye-off" style="width:14px;flex:none;margin-top:2px"></i>रिपोर्ट में किसी शिकायतकर्ता का नाम या मोबाइल नंबर नहीं आता — इसे ग्राम सभा में सबके सामने पढ़ा जा सकता है।</p>
+    </aside>
+
+    <article class="paper">
+      <div class="phead">
+        <div class="xs muted">ग्राम पंचायत अचरोल · जिला जयपुर, राजस्थान</div>
+        <div class="t">शिकायत व कार्य रिपोर्ट</div>
+        <div class="small" style="color:var(--ink-2)">विशेष ग्राम सभा, 15 दिसंबर 2026 · अवधि 1 – 11 दिसंबर 2026</div>
+      </div>
+
+      <h3>शिकायतें — एक नज़र में</h3>
+      <div class="stats">
+        <div><b>53</b><span>कुल शिकायतें</span></div>
+        <div><b>31</b><span>हल हुईं</span></div>
+        <div><b>8</b><span>काम चल रहा</span></div>
+        <div><b>12</b><span>सौंपना बाकी</span></div>
+        <div><b>2</b><span>अस्वीकार*</span></div>
+      </div>
+      <p class="xs muted" style="margin-top:8px">हल होने में औसत समय 3.2 दिन · * दूसरे विभाग का मामला — शिकायतकर्ता को सही नंबर बताया गया</p>
+
+      <h3>वार्ड अनुसार</h3>
+      <div class="table-wrap" style="box-shadow:none">
+        <table class="table">
+          <thead><tr><th>वार्ड</th><th>वार्ड पंच</th><th class="num">कुल</th><th class="num">हल</th><th class="num">चालू</th><th class="num">अस्वीकार</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>सुरेश चंद</td><td class="num">3</td><td class="num">2</td><td class="num">1</td><td class="num">–</td></tr>
+            <tr><td>2</td><td>सीता देवी</td><td class="num">6</td><td class="num">3</td><td class="num">3</td><td class="num">–</td></tr>
+            <tr><td>3</td><td>भंवरलाल</td><td class="num">4</td><td class="num">3</td><td class="num">1</td><td class="num">–</td></tr>
+            <tr><td>4</td><td>राधा कुमारी</td><td class="num">9</td><td class="num">4</td><td class="num">4</td><td class="num">1</td></tr>
+            <tr><td>5</td><td>रामेश्वर प्रसाद</td><td class="num">7</td><td class="num">5</td><td class="num">2</td><td class="num">–</td></tr>
+            <tr><td>6</td><td>मंजू देवी</td><td class="num">5</td><td class="num">3</td><td class="num">2</td><td class="num">–</td></tr>
+            <tr><td>7</td><td>हरिराम</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="num">–</td></tr>
+            <tr><td>8</td><td>पूजा कुमारी</td><td class="num">4</td><td class="num">3</td><td class="num">1</td><td class="num">–</td></tr>
+            <tr><td>9</td><td>कैलाश चंद</td><td class="num">8</td><td class="num">4</td><td class="num">3</td><td class="num">1</td></tr>
+            <tr><td>10</td><td>संतोष देवी</td><td class="num">3</td><td class="num">2</td><td class="num">1</td><td class="num">–</td></tr>
+            <tr><td>11</td><td>महेश कुमार</td><td class="num">2</td><td class="num">1</td><td class="num">1</td><td class="num">–</td></tr>
+          </tbody>
+          <tfoot><tr><td colspan="2">कुल</td><td class="num">53</td><td class="num">31</td><td class="num">20</td><td class="num">2</td></tr></tfoot>
+        </table>
+      </div>
+
+      <h3>प्रकार अनुसार</h3>
+      <div class="bars">
+        <div class="bar-row"><span class="lbl">पानी / हैंडपंप</span><span class="track"><span class="fill" style="width:100%"></span></span><span class="v">18</span></div>
+        <div class="bar-row"><span class="lbl">स्ट्रीट लाइट</span><span class="track"><span class="fill" style="width:66.7%"></span></span><span class="v">12</span></div>
+        <div class="bar-row"><span class="lbl">नाली / सफाई</span><span class="track"><span class="fill" style="width:55.6%"></span></span><span class="v">10</span></div>
+        <div class="bar-row"><span class="lbl">सड़क</span><span class="track"><span class="fill" style="width:38.9%"></span></span><span class="v">7</span></div>
+        <div class="bar-row"><span class="lbl">बिजली</span><span class="track"><span class="fill" style="width:22.2%"></span></span><span class="v">4</span></div>
+        <div class="bar-row"><span class="lbl">अन्य</span><span class="track"><span class="fill" style="width:11.1%"></span></span><span class="v">2</span></div>
+      </div>
+
+      <h3>विकास कार्यों की स्थिति · 2026-27</h3>
+      <div class="table-wrap" style="box-shadow:none">
+        <table class="table">
+          <thead><tr><th>कार्य</th><th>वार्ड</th><th class="num">लागत</th><th class="num">प्रगति</th></tr></thead>
+          <tbody>
+            <tr><td>सीसी सड़क — मंदिर से स्कूल तक</td><td>4</td><td class="num">₹8.50 लाख</td><td class="num">70%</td></tr>
+            <tr><td>तालाब गहरीकरण</td><td>6</td><td class="num">₹9.80 लाख</td><td class="num">55%</td></tr>
+            <tr><td>पक्की नाली — मुख्य बाज़ार</td><td>2</td><td class="num">₹4.20 लाख</td><td class="num">35%</td></tr>
+            <tr><td>सामुदायिक भवन मरम्मत</td><td>1</td><td class="num">₹3.10 लाख</td><td class="num">पूर्ण</td></tr>
+            <tr><td>नए हैंडपंप (3 स्थान)</td><td>7, 9, 10</td><td class="num">₹2.40 लाख</td><td class="num">पूर्ण</td></tr>
+            <tr><td>LED स्ट्रीट लाइट (40)</td><td>सभी</td><td class="num">₹2.60 लाख</td><td class="num">स्वीकृत</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>मतदान के परिणाम</h3>
+      <p class="small" style="line-height:1.7"><b>नई स्ट्रीट लाइट पहले कहां लगें?</b> — 530 वोट<br>मुख्य बाज़ार 47% · स्कूल वाला रास्ता 38% · बस स्टैंड 15%<br><span style="color:var(--ink-2)">पंचायत का फैसला: मुख्य बाज़ार में 40 LED लाइट स्वीकृत — काम जनवरी में।</span></p>
+      <p class="small" style="line-height:1.7;margin-top:8px"><b>अगले साल सबसे पहले कौन-सा काम होना चाहिए?</b> — मतदान 20 दिसंबर तक चालू, अब तक 612 वोट</p>
+
+      <div class="sign"><div>सरपंच (प्रधान)</div><div>ग्राम विकास अधिकारी</div></div>
+      <p class="xs muted" style="margin-top:20px;text-align:center">ई-पंचायत अचरोल से बनाई गई · 11 दिसंबर 2026, 3:20 PM · इसमें किसी शिकायतकर्ता का नाम या नंबर नहीं है</p>
+    </article>
+  </div>
+</main>
+<script src="vendor/lucide.min.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>

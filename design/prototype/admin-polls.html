@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>मतदान · स्टाफ पैनल · ई-पंचायत अचरोल</title>
+<meta name="theme-color" content="#0b3d2c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .pl { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 1024px) { .pl { grid-template-columns: minmax(0, 1fr) 380px; align-items: start; } }
+  .opt-in { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .opt-in .input { flex: 1; }
+  .opt-in .x { width: 36px; height: 36px; border-radius: 10px; display: grid; place-items: center; color: var(--ink-3); background: var(--line-2); flex: none; }
+  .outcome { border: 1.5px dashed var(--marigold-500); background: #fffaf2; border-radius: 14px; padding: 14px; margin-top: 14px; }
+</style>
+</head>
+<body data-layout="admin" data-role="pradhan" data-page="polls" data-title="मतदान">
+<main>
+  <div class="pl">
+    <div class="stack-l">
+      <section class="card card-l">
+        <div class="row-between wrap" style="gap:8px"><span class="tag"><i data-lucide="vote"></i>चालू · 20 दिसंबर तक</span><span class="subtle">612 वोट · आज +38</span></div>
+        <h2 style="font-size:19px;margin-top:10px">अगले साल सबसे पहले कौन-सा काम होना चाहिए?</h2>
+        <div class="bars" style="margin-top:16px">
+          <div class="bar-row" style="grid-template-columns:150px 1fr 70px"><span class="lbl">पक्की सड़क (8–11)</span><span class="track"><span class="fill hi" style="width:42%"></span></span><span class="v">257 · 42%</span></div>
+          <div class="bar-row" style="grid-template-columns:150px 1fr 70px"><span class="lbl">नई पेयजल टंकी</span><span class="track"><span class="fill" style="width:31%"></span></span><span class="v">190 · 31%</span></div>
+          <div class="bar-row" style="grid-template-columns:150px 1fr 70px"><span class="lbl">खेल मैदान</span><span class="track"><span class="fill" style="width:15%"></span></span><span class="v">92 · 15%</span></div>
+          <div class="bar-row" style="grid-template-columns:150px 1fr 70px"><span class="lbl">सार्वजनिक पुस्तकालय</span><span class="track"><span class="fill" style="width:12%"></span></span><span class="v">73 · 12%</span></div>
+        </div>
+        <div class="row wrap" style="gap:10px;margin-top:18px">
+          <a class="btn btn-outline btn-sm" href="#"><i data-lucide="calendar-plus"></i>तारीख बढ़ाएं</a>
+          <a class="btn btn-outline btn-sm" href="#"><i data-lucide="circle-stop"></i>अभी बंद करें</a>
+          <a class="btn btn-outline btn-sm" href="#"><i data-lucide="share-2"></i>WhatsApp पर भेजें</a>
+        </div>
+      </section>
+
+      <section class="card card-l">
+        <div class="row-between wrap" style="gap:8px"><span class="badge st-done"><i data-lucide="circle-check"></i>बंद · फैसला दिख रहा है</span><span class="subtle">10 दिसंबर को बंद · 530 वोट</span></div>
+        <h2 style="font-size:19px;margin-top:10px">नई स्ट्रीट लाइट पहले कहां लगें?</h2>
+        <div class="bars" style="margin-top:16px">
+          <div class="bar-row" style="grid-template-columns:150px 1fr 70px"><span class="lbl">मुख्य बाज़ार</span><span class="track"><span class="fill hi" style="width:47%"></span></span><span class="v">249 · 47%</span></div>
+          <div class="bar-row" style="grid-template-columns:150px 1fr 70px"><span class="lbl">स्कूल वाला रास्ता</span><span class="track"><span class="fill" style="width:38%"></span></span><span class="v">201 · 38%</span></div>
+          <div class="bar-row" style="grid-template-columns:150px 1fr 70px"><span class="lbl">बस स्टैंड</span><span class="track"><span class="fill" style="width:15%"></span></span><span class="v">80 · 15%</span></div>
+        </div>
+        <div class="outcome">
+          <div class="small bold row" style="gap:6px"><i data-lucide="flag" style="width:16px"></i>पंचायत का फैसला</div><div class="xs muted" style="margin-top:2px">मतदान बंद होने के बाद लिखें — गांव वालों को परिणाम के साथ दिखता है</div>
+          <div class="seg" style="margin-top:10px"><span>विचाराधीन</span><span class="on">कार्य स्वीकृत</span><span>लागू</span></div>
+          <label class="field" style="margin-top:10px"><span class="lbl">गांव वालों के लिए एक लाइन</span><div class="input">मुख्य बाज़ार में 40 LED लाइट स्वीकृत — काम जनवरी में</div></label>
+          <a class="btn btn-outline btn-sm" href="#"><i data-lucide="save"></i>फैसला अपडेट करें</a>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-title"><h2>पिछले मतदान</h2></div>
+        <div class="list">
+          <div class="li"><span class="ico sm"><i data-lucide="chart-bar"></i></span><div style="flex:1"><div class="title">स्वच्छता अभियान किस दिन हो?</div><div class="meta"><span>शनिवार (58%)</span><span>480 वोट</span></div></div><span class="badge st-done"><i data-lucide="circle-check"></i>लागू</span></div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="stack-l" style="position:sticky;top:96px">
+      <form class="card card-l" onsubmit="return false">
+        <div class="row" style="margin-bottom:12px"><span class="ico gold"><i data-lucide="plus"></i></span><div><div class="bold">नया मतदान</div><div class="subtle">एक मोबाइल नंबर से एक वोट</div></div></div>
+        <label class="field"><span class="lbl">सवाल <span class="req">*</span></span><div class="input">ग्राम सभा के लिए कौन-सा समय सबसे सुविधाजनक है?</div></label>
+        <div class="field"><span class="lbl">विकल्प <span class="xs muted" style="font-weight:500">(2 से 6)</span></span>
+          <div class="opt-in"><div class="input">सुबह 9 से 11 बजे</div><span class="x"><i data-lucide="x" style="width:16px"></i></span></div>
+          <div class="opt-in"><div class="input">सुबह 11 से 1 बजे</div><span class="x"><i data-lucide="x" style="width:16px"></i></span></div>
+          <div class="opt-in"><div class="input">शाम 4 से 6 बजे</div><span class="x"><i data-lucide="x" style="width:16px"></i></span></div>
+          <a class="small semi row" href="#" style="gap:6px;color:var(--green-700)"><i data-lucide="plus" style="width:16px"></i>विकल्प जोड़ें</a>
+        </div>
+        <label class="field"><span class="lbl">कब तक</span><div class="input row-between"><span>25 दिसंबर 2026</span><i data-lucide="calendar"></i></div></label>
+        <div class="switch-row on" style="margin-top:4px"><div style="flex:1"><div class="small semi">परिणाम वोट देने के बाद दिखाएं</div><div class="xs muted">बंद करने पर — मतदान खत्म होने के बाद</div></div><span class="toggle on"></span></div>
+        <div class="switch-row on" style="margin-top:10px"><div style="flex:1"><div class="small semi">सबको सूचना भेजें</div><div class="xs muted">जिन्होंने सूचना चालू की है</div></div><span class="toggle on"></span></div>
+        <a class="btn btn-primary btn-block" style="margin-top:14px" href="#"><i data-lucide="send"></i>मतदान शुरू करें</a>
+        <p class="xs muted" style="margin-top:10px">शुरू होने के बाद सवाल और विकल्प नहीं बदले जा सकते — ताकि किसी के वोट का मतलब न बदले।</p>
+      </form>
+    </aside>
+  </div>
+</main>
+<script src="vendor/lucide.min.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>

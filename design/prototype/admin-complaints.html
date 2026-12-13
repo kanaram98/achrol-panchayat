@@ -25,6 +25,7 @@
       <span class="chip"><i data-lucide="loader"></i>प्रगति पर 8</span>
       <span class="chip"><i data-lucide="circle-check"></i>हल 31</span>
       <span class="chip"><i data-lucide="circle-x"></i>अन्य विभाग 2</span>
+      <span class="chip"><i data-lucide="eye-off"></i>गुप्त 2</span>
     </div>
     <div class="row hide-m" style="gap:8px">
       <span class="chip"><i data-lucide="map-pin"></i>सभी वार्ड <i data-lucide="chevron-down"></i></span>
@@ -33,13 +34,21 @@
     </div>
   </div>
 
+  <div class="card row wrap" style="background:var(--green-900);color:#fff;border-color:var(--green-900);margin-bottom:16px;gap:12px">
+    <span class="ico" style="background:rgba(255,255,255,.12);color:#fff"><i data-lucide="eye-off"></i></span>
+    <div style="flex:1;min-width:240px"><div class="bold">2 गुप्त शिकायतें सौंपे जाने का इंतज़ार कर रही हैं</div>
+      <div class="xs" style="color:#b9d3c4;line-height:1.6">ये केवल आपको दिखती हैं। सौंपने पर सौंपे गए सदस्य को भी दिखेंगी। शिकायतकर्ता का नाम और नंबर किसी को नहीं दिखता।</div></div>
+    <a class="btn btn-accent btn-sm" href="#"><i data-lucide="user-plus"></i>देखें और सौंपें</a>
+  </div>
+
   <div class="cm">
     <!-- desktop table -->
     <div class="table-wrap hide-m">
       <table class="table">
         <thead><tr><th>नंबर</th><th>समस्या</th><th>वार्ड</th><th>शिकायतकर्ता</th><th>दिनांक</th><th>सौंपा गया</th><th>स्थिति</th></tr></thead>
         <tbody>
-          <tr><td class="semi">0050</td><td><div class="row" style="gap:8px"><i data-lucide="trash-2" style="color:var(--green-700)"></i>नाली जाम, पानी सड़क पर <i data-lucide="image" style="color:var(--ink-3);width:16px"></i></div></td><td>4</td><td>गोपाल</td><td>आज</td><td class="small"><a class="semi small" style="color:var(--green-700)">+ सौंपें</a></td><td><span class="badge st-pending"><i data-lucide="clock"></i>लंबित</span></td></tr>
+          <tr><td class="semi">0051</td><td><div class="row" style="gap:8px"><i data-lucide="droplets" style="color:var(--green-700)"></i>सार्वजनिक नल से गंदा पानी</div></td><td>7</td><td><span class="tag"><i data-lucide="eye-off"></i>गुप्त</span></td><td>आज</td><td class="small"><a class="semi small" style="color:var(--green-700)">+ सौंपें</a></td><td><span class="badge st-pending"><i data-lucide="clock"></i>लंबित</span></td></tr>
+          <tr><td class="semi"><a href="admin-complaint.html" style="color:var(--green-700)">0050</a></td><td><div class="row" style="gap:8px"><i data-lucide="trash-2" style="color:var(--green-700)"></i>नाली जाम, पानी सड़क पर <i data-lucide="image" style="color:var(--ink-3);width:16px"></i></div></td><td>4</td><td>गोपाल<span class="badge st-pending" style="font-size:11px;padding:1px 6px;margin-left:4px"><i data-lucide="circle-alert"></i>सत्यापित नहीं</span></td><td>आज</td><td class="small"><a class="semi small" style="color:var(--green-700)">+ सौंपें</a></td><td><span class="badge st-pending"><i data-lucide="clock"></i>लंबित</span></td></tr>
           <tr><td class="semi">0049</td><td><div class="row" style="gap:8px"><i data-lucide="lamp" style="color:#9a5f00"></i>स्कूल के सामने लाइट बंद</div></td><td>9</td><td>प्रिया</td><td>आज</td><td class="small"><a class="semi small" style="color:var(--green-700)">+ सौंपें</a></td><td><span class="badge st-pending"><i data-lucide="clock"></i>लंबित</span></td></tr>
           <tr><td class="semi">0048</td><td><div class="row" style="gap:8px"><i data-lucide="construction" style="color:var(--terracotta-600)"></i>सड़क में गड्ढा <i data-lucide="image" style="color:var(--ink-3);width:16px"></i></div></td><td>2</td><td>राजेश</td><td>कल</td><td class="small"><a class="semi small" style="color:var(--green-700)">+ सौंपें</a></td><td><span class="badge st-pending"><i data-lucide="clock"></i>लंबित</span></td></tr>
           <tr class="sel"><td class="semi">0042</td><td><div class="row" style="gap:8px"><i data-lucide="droplets" style="color:var(--green-700)"></i>हैंडपंप खराब <i data-lucide="image" style="color:var(--ink-3);width:16px"></i></div></td><td>5</td><td>सुरेश कुमार</td><td>8 दिसं</td><td class="small">रामेश्वर (वा. 5)</td><td><span class="badge st-progress"><i data-lucide="loader"></i>प्रगति पर</span></td></tr>
@@ -54,11 +63,14 @@
 
     <!-- mobile cards -->
     <div class="grid only-m" style="gap:10px">
-      <div class="card"><div class="row-between"><span class="semi small">ACH-2026-0050</span><span class="badge st-pending"><i data-lucide="clock"></i>लंबित</span></div>
-        <div class="row" style="margin-top:8px;align-items:flex-start"><span class="ico sm"><i data-lucide="trash-2"></i></span><div><div class="semi">नाली जाम, पानी सड़क पर</div><div class="subtle">वार्ड 4 · गोपाल · आज 9:10</div></div></div>
-        <div class="grid g-2" style="gap:8px;margin-top:12px"><a class="btn btn-outline btn-sm" href="#"><i data-lucide="phone"></i>कॉल</a><a class="btn btn-primary btn-sm" href="#"><i data-lucide="user-plus"></i>सौंपें</a></div></div>
+      <div class="card"><div class="row-between"><span class="semi small">ACH-2026-0051</span><span class="badge st-pending"><i data-lucide="clock"></i>लंबित</span></div>
+        <div class="row" style="margin-top:8px;align-items:flex-start"><span class="ico sm"><i data-lucide="droplets"></i></span><div><div class="semi">सार्वजनिक नल से गंदा पानी</div><div class="subtle">वार्ड 7 · <span class="tag" style="font-size:11.5px;padding:1px 8px"><i data-lucide="eye-off"></i>गुप्त</span> · आज 8:40</div></div></div>
+        <a class="btn btn-primary btn-sm btn-block" style="margin-top:12px" href="#"><i data-lucide="user-plus"></i>सौंपें</a></div>
+      <a class="card" href="admin-complaint.html" style="display:block;color:inherit"><div class="row-between"><span class="semi small">ACH-2026-0050</span><span class="badge st-pending"><i data-lucide="clock"></i>लंबित</span></div>
+        <div class="row" style="margin-top:8px;align-items:flex-start"><span class="ico sm"><i data-lucide="trash-2"></i></span><div><div class="semi">नाली जाम, पानी सड़क पर</div><div class="subtle">वार्ड 4 · गोपाल · आज 10:20</div><span class="badge st-pending" style="font-size:11px;padding:1px 6px;margin-left:4px"><i data-lucide="circle-alert"></i>सत्यापित नहीं</span></div></div>
+        <div class="grid g-2" style="gap:8px;margin-top:12px"><span class="btn btn-outline btn-sm"><i data-lucide="phone"></i>कॉल</span><span class="btn btn-primary btn-sm"><i data-lucide="user-plus"></i>सौंपें</span></div></a>
       <div class="card"><div class="row-between"><span class="semi small">ACH-2026-0049</span><span class="badge st-pending"><i data-lucide="clock"></i>लंबित</span></div>
-        <div class="row" style="margin-top:8px;align-items:flex-start"><span class="ico sm gold"><i data-lucide="lamp"></i></span><div><div class="semi">स्कूल के सामने लाइट बंद</div><div class="subtle">वार्ड 9 · प्रिया · आज 8:02</div></div></div>
+        <div class="row" style="margin-top:8px;align-items:flex-start"><span class="ico sm gold"><i data-lucide="lamp"></i></span><div><div class="semi">स्कूल के सामने लाइट बंद</div><div class="subtle">वार्ड 9 · प्रिया · आज 10:12</div></div></div>
         <div class="grid g-2" style="gap:8px;margin-top:12px"><a class="btn btn-outline btn-sm" href="#"><i data-lucide="phone"></i>कॉल</a><a class="btn btn-primary btn-sm" href="#"><i data-lucide="user-plus"></i>सौंपें</a></div></div>
       <div class="card" style="border-color:var(--green-200);box-shadow:0 0 0 3px var(--green-100)"><div class="row-between"><span class="semi small">ACH-2026-0042</span><span class="badge st-progress"><i data-lucide="loader"></i>प्रगति पर</span></div>
         <div class="row" style="margin-top:8px;align-items:flex-start"><span class="ico sm"><i data-lucide="droplets"></i></span><div><div class="semi">हैंडपंप खराब</div><div class="subtle">वार्ड 5 · सुरेश कुमार · 8 दिसं</div><div class="subtle">सौंपा: रामेश्वर प्रसाद (वार्ड पंच)</div></div></div>

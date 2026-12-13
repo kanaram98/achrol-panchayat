@@ -46,11 +46,11 @@ Panchayat staff get a role-based panel that the Pradhan controls.
 
 | # | Milestone | Status |
 |---|---|---|
-| 0 | **Design prototype:** 32 screens, mobile and desktop. Villager side complete; more staff screens in progress | 🔄 In progress |
+| 0 | **Design prototype:** 42 screens, mobile and desktop: the villager app and the full staff panel | ✅ Done |
 | 1 | **Setup:** React + Vite + TypeScript, Tailwind with the prototype's colours, PWA, Hindi/English, local Firebase emulator, dummy data in the real database shape | ✅ Done |
 | 2 | **Villager pages:** home, notices, schemes, complaint box status, contacts, team (with details popup), works & budget, gallery, about, polls, office services | ✅ Done |
 | 3 | **Complaint box:** WhatsApp OTP, named and anonymous complaints, one per number, complaint number | Next |
-| 4 | **Staff panel:** login, Pradhan dashboard, assigning complaints, ward member view, box control, members & permissions, posting notices, activity log, my profile (photo, address) | |
+| 4 | **Staff panel:** login, Pradhan dashboard, assigning complaints, ward member view, box control, members & permissions, posting notices, content editing, polls, Gram Sabha report, activity log, my profile (photo, address), Pradhan handover | |
 | 5 | **Security & alerts:** security rules with tests, push notifications | |
 | 6 | **Online demo:** deploy to a Firebase dev project | |
 

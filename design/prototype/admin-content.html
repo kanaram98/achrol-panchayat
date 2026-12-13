@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>सामग्री · विकास कार्य · स्टाफ पैनल · ई-पंचायत अचरोल</title>
+<meta name="theme-color" content="#0b3d2c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .types { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 20px; }
+  @media (min-width: 768px) { .types { grid-template-columns: repeat(4, 1fr); } }
+  .types a { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); }
+  .types a.on { border-color: var(--green-600); background: var(--green-50); box-shadow: 0 0 0 3px var(--green-100); }
+  .types .c { margin-left: auto; font-size: 13px; color: var(--ink-3); font-weight: 700; }
+  .mini-bar { width: 90px; height: 8px; border-radius: 99px; background: var(--line-2); overflow: hidden; display: inline-block; vertical-align: middle; margin-right: 8px; }
+  .mini-bar i { display: block; height: 100%; background: var(--green-600); }
+</style>
+</head>
+<body data-layout="admin" data-role="staff" data-page="content" data-title="सामग्री संपादन">
+<main>
+  <div class="types">
+    <a href="#"><span class="ico sm gold"><i data-lucide="scroll-text"></i></span><span class="small semi">योजनाएं</span><span class="c">14</span></a>
+    <a href="admin-content.html" class="on"><span class="ico sm gold"><i data-lucide="hammer"></i></span><span class="small semi">विकास कार्य व बजट</span><span class="c">6</span></a>
+    <a href="#"><span class="ico sm blue"><i data-lucide="images"></i></span><span class="small semi">फोटो गैलरी</span><span class="c">86</span></a>
+    <a href="#"><span class="ico sm red"><i data-lucide="siren"></i></span><span class="small semi">संपर्क व हेल्पलाइन</span><span class="c">17</span></a>
+    <a href="#"><span class="ico sm"><i data-lucide="users"></i></span><span class="small semi">टीम (बिना लॉगिन वाले)</span><span class="c">4</span></a>
+    <a href="#"><span class="ico sm"><i data-lucide="file-badge"></i></span><span class="small semi">कार्यालय सेवाएं</span><span class="c">8</span></a>
+    <a href="#"><span class="ico sm blue"><i data-lucide="external-link"></i></span><span class="small semi">सरकारी पोर्टल</span><span class="c">6</span></a>
+    <a href="#"><span class="ico sm"><i data-lucide="map-pinned"></i></span><span class="small semi">गांव की जानकारी</span><span class="c">1</span></a>
+  </div>
+
+  <div class="row-between wrap" style="gap:10px;margin-bottom:14px">
+    <div class="chips"><span class="chip on">2026-27</span><span class="chip">2025-26</span><span class="chip">2024-25</span><span class="chip"><i data-lucide="wallet"></i>बजट (प्राप्त / खर्च)</span></div>
+    <a class="btn btn-primary btn-sm" href="admin-content-edit.html"><i data-lucide="plus"></i>नया कार्य जोड़ें</a>
+  </div>
+
+  <div class="table-wrap hide-m">
+    <table class="table">
+      <thead><tr><th>कार्य</th><th>वार्ड</th><th>फंड</th><th class="num">लागत</th><th>प्रगति</th><th>स्थिति</th><th>अपडेट</th><th></th></tr></thead>
+      <tbody>
+        <tr><td class="semi">सीसी सड़क — मंदिर से स्कूल तक</td><td>4</td><td>15वां वित्त</td><td class="num">₹8.50 लाख</td><td><span class="mini-bar"><i style="width:70%"></i></span>70%</td><td><span class="badge st-progress"><i data-lucide="loader"></i>प्रगति पर</span></td><td class="small muted">आज · विकास या.</td><td><a class="btn btn-outline btn-sm" href="admin-content-edit.html"><i data-lucide="pencil"></i>बदलें</a></td></tr>
+        <tr><td class="semi">तालाब गहरीकरण</td><td>6</td><td>मनरेगा</td><td class="num">₹9.80 लाख</td><td><span class="mini-bar"><i style="width:55%"></i></span>55%</td><td><span class="badge st-progress"><i data-lucide="loader"></i>प्रगति पर</span></td><td class="small muted">3 दिन पहले</td><td><a class="btn btn-outline btn-sm" href="admin-content-edit.html"><i data-lucide="pencil"></i>बदलें</a></td></tr>
+        <tr><td class="semi">पक्की नाली — मुख्य बाज़ार</td><td>2</td><td>राज्य वित्त</td><td class="num">₹4.20 लाख</td><td><span class="mini-bar"><i style="width:35%"></i></span>35%</td><td><span class="badge st-progress"><i data-lucide="loader"></i>प्रगति पर</span></td><td class="small muted">1 सप्ताह</td><td><a class="btn btn-outline btn-sm" href="admin-content-edit.html"><i data-lucide="pencil"></i>बदलें</a></td></tr>
+        <tr><td class="semi">सामुदायिक भवन मरम्मत</td><td>1</td><td>15वां वित्त</td><td class="num">₹3.10 लाख</td><td><span class="mini-bar"><i style="width:100%"></i></span>100%</td><td><span class="badge st-done"><i data-lucide="circle-check"></i>पूर्ण</span></td><td class="small muted">2 सप्ताह</td><td><a class="btn btn-outline btn-sm" href="admin-content-edit.html"><i data-lucide="pencil"></i>बदलें</a></td></tr>
+        <tr><td class="semi">नए हैंडपंप (3 स्थान)</td><td>7, 9, 10</td><td>राज्य वित्त</td><td class="num">₹2.40 लाख</td><td><span class="mini-bar"><i style="width:100%"></i></span>100%</td><td><span class="badge st-done"><i data-lucide="circle-check"></i>पूर्ण</span></td><td class="small muted">1 माह</td><td><a class="btn btn-outline btn-sm" href="admin-content-edit.html"><i data-lucide="pencil"></i>बदलें</a></td></tr>
+        <tr><td class="semi">LED स्ट्रीट लाइट (40)</td><td>सभी</td><td>15वां वित्त</td><td class="num">₹2.60 लाख</td><td><span class="mini-bar"><i style="width:0%"></i></span>0%</td><td><span class="badge st-pending"><i data-lucide="clock"></i>स्वीकृत</span></td><td class="small muted">1 माह</td><td><a class="btn btn-outline btn-sm" href="admin-content-edit.html"><i data-lucide="pencil"></i>बदलें</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid only-m" style="gap:10px">
+    <a class="card" href="admin-content-edit.html" style="display:block;color:inherit"><div class="row-between"><span class="semi">सीसी सड़क — मंदिर से स्कूल तक</span><i data-lucide="pencil" style="color:var(--green-700);width:18px"></i></div>
+      <div class="subtle">वार्ड 4 · 15वां वित्त · ₹8.50 लाख</div><div class="row" style="margin-top:8px;gap:8px"><span class="mini-bar" style="flex:1"><i style="width:70%"></i></span><span class="small semi">70%</span><span class="badge st-progress"><i data-lucide="loader"></i>प्रगति पर</span></div></a>
+    <a class="card" href="admin-content-edit.html" style="display:block;color:inherit"><div class="row-between"><span class="semi">तालाब गहरीकरण</span><i data-lucide="pencil" style="color:var(--green-700);width:18px"></i></div>
+      <div class="subtle">वार्ड 6 · मनरेगा · ₹9.80 लाख</div><div class="row" style="margin-top:8px;gap:8px"><span class="mini-bar" style="flex:1"><i style="width:55%"></i></span><span class="small semi">55%</span><span class="badge st-progress"><i data-lucide="loader"></i>प्रगति पर</span></div></a>
+    <a class="card" href="admin-content-edit.html" style="display:block;color:inherit"><div class="row-between"><span class="semi">सामुदायिक भवन मरम्मत</span><i data-lucide="pencil" style="color:var(--green-700);width:18px"></i></div>
+      <div class="subtle">वार्ड 1 · 15वां वित्त · ₹3.10 लाख</div><div class="row" style="margin-top:8px;gap:8px"><span class="mini-bar" style="flex:1"><i style="width:100%"></i></span><span class="small semi">100%</span><span class="badge st-done"><i data-lucide="circle-check"></i>पूर्ण</span></div></a>
+  </div>
+
+  <p class="xs muted" style="margin-top:14px"><i data-lucide="info" style="width:14px;height:14px;vertical-align:-2px"></i> हर सामग्री इसी तरह — सूची, फिर "बदलें" से फॉर्म। बदलाव तुरंत ऐप में दिखते हैं; हटाना केवल प्रधान कर सकते हैं।</p>
+</main>
+<script src="vendor/lucide.min.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>

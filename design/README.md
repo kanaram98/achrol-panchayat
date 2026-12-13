@@ -52,25 +52,35 @@ The same responsive page produces both layouts:
 | 26 | **स्टाफ लॉगिन (WhatsApp कोड)** | Staff login (mobile + WhatsApp code) | [mobile](screenshots/mobile/26-staff-login-otp.png) | [desktop](screenshots/desktop/26-staff-login-otp.png) | [HTML](prototype/admin-login.html) |
 | 27 | **डैशबोर्ड (प्रधान)** | Dashboard — Pradhan | [mobile](screenshots/mobile/27-pradhan-dashboard.png) | [desktop](screenshots/desktop/27-pradhan-dashboard.png) | [HTML](prototype/admin-dashboard.html) |
 | 28 | **शिकायत प्रबंधन (प्रधान)** | Complaint management — Pradhan | [mobile](screenshots/mobile/28-pradhan-complaints.png) | [desktop](screenshots/desktop/28-pradhan-complaints.png) | [HTML](prototype/admin-complaints.html) |
-| 29 | **शिकायत पेटी नियंत्रण** | Complaint box open/close & rules | [mobile](screenshots/mobile/29-complaint-box-control.png) | [desktop](screenshots/desktop/29-complaint-box-control.png) | [HTML](prototype/admin-box.html) |
-| 30 | **सदस्य व अनुमतियां** | Members & permissions — Pradhan only | [mobile](screenshots/mobile/30-members-permissions.png) | [desktop](screenshots/desktop/30-members-permissions.png) | [HTML](prototype/admin-users.html) |
-| 31 | **वार्ड पंच — मेरी शिकायतें** | Ward member: assigned complaints | [mobile](screenshots/mobile/31-ward-member-view.png) | [desktop](screenshots/desktop/31-ward-member-view.png) | [HTML](prototype/admin-ward.html) |
-| 32 | **नई सूचना (स्टाफ)** | Post notice — permitted staff | [mobile](screenshots/mobile/32-staff-post-notice.png) | [desktop](screenshots/desktop/32-staff-post-notice.png) | [HTML](prototype/admin-notice.html) |
+| 29 | **शिकायत सौंपें / अस्वीकार** | Complaint detail: assign, reject, delete | [mobile](screenshots/mobile/29-complaint-assign.png) | [desktop](screenshots/desktop/29-complaint-assign.png) | [HTML](prototype/admin-complaint.html) |
+| 30 | **शिकायत पेटी नियंत्रण** | Complaint box open/close & rules | [mobile](screenshots/mobile/30-complaint-box-control.png) | [desktop](screenshots/desktop/30-complaint-box-control.png) | [HTML](prototype/admin-box.html) |
+| 31 | **सदस्य व अनुमतियां** | Members & permissions — Pradhan only | [mobile](screenshots/mobile/31-members-permissions.png) | [desktop](screenshots/desktop/31-members-permissions.png) | [HTML](prototype/admin-users.html) |
+| 32 | **नया सदस्य जोड़ें** | Add member: role and permissions | [mobile](screenshots/mobile/32-add-member.png) | [desktop](screenshots/desktop/32-add-member.png) | [HTML](prototype/admin-member.html) |
+| 33 | **वार्ड पंच — मेरी शिकायतें** | Ward member: assigned complaints | [mobile](screenshots/mobile/33-ward-member-view.png) | [desktop](screenshots/desktop/33-ward-member-view.png) | [HTML](prototype/admin-ward.html) |
+| 34 | **शिकायत अपडेट (वार्ड पंच)** | Ward member: notes, mark resolved with photo | [mobile](screenshots/mobile/34-ward-complaint-update.png) | [desktop](screenshots/desktop/34-ward-complaint-update.png) | [HTML](prototype/admin-complaint-ward.html) |
+| 35 | **मेरी प्रोफ़ाइल** | My Team card: photo, address, hours, show/hide | [mobile](screenshots/mobile/35-my-profile.png) | [desktop](screenshots/desktop/35-my-profile.png) | [HTML](prototype/admin-profile.html) |
+| 36 | **नई सूचना (स्टाफ)** | Post notice — permitted staff | [mobile](screenshots/mobile/36-staff-post-notice.png) | [desktop](screenshots/desktop/36-staff-post-notice.png) | [HTML](prototype/admin-notice.html) |
+| 37 | **सामग्री संपादन** | Content editing: types and works list | [mobile](screenshots/mobile/37-content-list.png) | [desktop](screenshots/desktop/37-content-list.png) | [HTML](prototype/admin-content.html) |
+| 38 | **कार्य बदलें** | Edit a development work | [mobile](screenshots/mobile/38-content-edit.png) | [desktop](screenshots/desktop/38-content-edit.png) | [HTML](prototype/admin-content-edit.html) |
+| 39 | **मतदान प्रबंधन** | Polls: live results, decision, new poll | [mobile](screenshots/mobile/39-polls-manage.png) | [desktop](screenshots/desktop/39-polls-manage.png) | [HTML](prototype/admin-polls.html) |
+| 40 | **ग्राम सभा रिपोर्ट** | Gram Sabha report (no complainant names) | [mobile](screenshots/mobile/40-gram-sabha-report.png) | [desktop](screenshots/desktop/40-gram-sabha-report.png) | [HTML](prototype/admin-report.html) |
+| 41 | **गतिविधि लॉग** | Activity log — Pradhan only | [mobile](screenshots/mobile/41-activity-log.png) | [desktop](screenshots/desktop/41-activity-log.png) | [HTML](prototype/admin-activity.html) |
+| 42 | **प्रधान पद सौंपें** | Hand over the Pradhan role | [mobile](screenshots/mobile/42-pradhan-transfer.png) | [desktop](screenshots/desktop/42-pradhan-transfer.png) | [HTML](prototype/admin-transfer.html) |
 
 ## Roles and permissions
 
 | Role | Who | Can do |
 |---|---|---|
 | **Pradhan** | Sarpanch (one person) | Everything. The **only** role that can delete anything, add or remove members, and grant or remove permissions. |
-| **Permitted staff** | Anyone the Pradhan picks (one or more people, e.g. the VDO) | Only the permissions the Pradhan switches on: view dashboard, view all complaints, update complaints, assign complaints, post notices, open/close the complaint box, edit content |
+| **Permitted staff** | Anyone the Pradhan picks (one or more people, e.g. the VDO) | Only the permissions the Pradhan switches on (screens 31–32): post notices, open/close the complaint box, assign complaints, edit content, manage polls, view reports |
 | **Ward member** | Ward panch | See **all** complaints and who each is assigned to; update only the complaints assigned to them |
 | **Villager** | Everyone, no login | Read information; **file a complaint only while the box is open**. They get a complaint number, with no tracking in the app. |
 
-Staff log in with **mobile number + WhatsApp code**. Only numbers the Pradhan has added can log in. Every change is recorded in an activity log.
+Staff log in with **mobile number + WhatsApp code** (screen 26). Only numbers the Pradhan has added can log in. Every change is recorded in an activity log (screen 41).
 
 ### Complaint box (शिकायत पेटी)
 
-- The Pradhan or an authorised person **opens and closes the box by hand**, e.g. weekly or every two weeks (screen 29).
+- The Pradhan or an authorised person **opens and closes the box by hand**, e.g. weekly or every two weeks (screen 30).
 - When the box opens, villagers who turned on notifications (screen 25) get a push notification. When it's closed, villagers see screen 15, with emergency numbers.
 - Filing takes three steps (screens 08–12): **mobile number → WhatsApp code → complaint**. A named complaint needs name and ward; it also needs an **internet connection** (no offline queue).
 - **Anonymous ("अपना नाम गुप्त रखें"):** still verified by the WhatsApp code, but name and number are not saved. Only the Pradhan sees it until it is assigned. The location button is hidden and the form asks for full details, because nobody can call back.
@@ -79,6 +89,17 @@ Staff log in with **mobile number + WhatsApp code**. Only numbers the Pradhan ha
 - **One complaint per mobile number** each time the box opens. A second attempt shows screen 14.
 - An extra free check allows **one complaint per phone/browser** too, so nobody can bypass the limit by typing different numbers.
 - Notes on a complaint are **internal**: only the panchayat team sees them.
+
+### Staff panel
+
+- **Complaint detail (screen 29):** assign to a member with a priority and an internal note, or reject with a reason (another department, duplicate, incomplete, outside the panchayat). A complaint filed without the WhatsApp code shows "सत्यापित नहीं" (not verified) and asks for a confirming call first. Only the Pradhan can delete.
+- **Ward member (screens 33–34):** sees the complaints assigned to them, adds notes, and marks one resolved with a photo and a line on what was done.
+- **Members (screens 31–32):** only the Pradhan adds, deactivates or removes members and switches the six permissions. Adding a member also creates their Team card.
+- **My profile (screen 35):** every member edits their own Team card: photo, address, meeting hours and a message, with switches to show or hide the mobile number and the address. Name, post and number come from the panchayat record, and only the Pradhan can change them. Edits go live at once.
+- **Content (screens 37–38):** a list for each content type, then a form. Changes go live at once and are logged; only the Pradhan can delete.
+- **Polls (screen 39):** live results, closing a poll, and the panchayat's decision, which villagers see with the result. A poll's question and options cannot change once it starts.
+- **Gram Sabha report (screen 40):** a printable PDF or CSV for a date range. It never contains a complainant's name or number.
+- **Pradhan only:** the activity log (screen 41), which nobody can edit, and handing over the Pradhan role after elections (screen 42), confirmed with a fresh WhatsApp code.
 
 ## Design decisions
 
@@ -95,7 +116,7 @@ Staff log in with **mobile number + WhatsApp code**. Only numbers the Pradhan ha
   - अन्य विभाग (sent to another department): red, cross
 - **Works offline.** Screen 06 shows the offline banner. Emergency numbers and schemes are cached on the phone.
 - **WhatsApp sharing** for notices and scheme pages. Complaints go only through the box, so WhatsApp can't be used to get around the limits.
-- **Audio notices** for residents who can't read. Staff record a voice note when posting a notice (screen 32).
+- **Audio notices** for residents who can't read. Staff record a voice note when posting a notice (screen 36).
 - **No official emblems.** The app uses its own "अ" logo, so it can't be mistaken for an official government site.
 
 ### Colours

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>कार्य बदलें · सामग्री · स्टाफ पैनल · ई-पंचायत अचरोल</title>
+<meta name="theme-color" content="#0b3d2c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .fm { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 768px) { .fm { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; } }
+  .slider { position: relative; height: 8px; border-radius: 99px; background: var(--line-2); margin: 18px 4px 8px; }
+  .slider i { position: absolute; left: 0; top: 0; bottom: 0; width: 70%; border-radius: 99px; background: var(--green-600); }
+  .slider b { position: absolute; left: 70%; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -12px; border-radius: 50%; background: #fff; border: 3px solid var(--green-600); box-shadow: var(--shadow); }
+  .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ba .ph { height: 110px; }
+</style>
+</head>
+<body data-layout="admin" data-role="staff" data-page="content" data-title="कार्य बदलें">
+<main>
+  <a class="row small semi" href="admin-content.html" style="gap:6px;color:var(--green-700);margin-bottom:14px"><i data-lucide="arrow-left" style="width:18px"></i>विकास कार्य</a>
+
+  <div class="fm">
+    <form class="card card-l" onsubmit="return false">
+      <div class="form-sec"><i data-lucide="hammer" style="color:var(--green-700)"></i>कार्य की जानकारी</div>
+      <label class="field"><span class="lbl">कार्य का नाम <span class="req">*</span></span><div class="input">सीसी सड़क — मंदिर से स्कूल तक</div></label>
+      <label class="field"><span class="lbl">अंग्रेज़ी में नाम <span class="xs muted" style="font-weight:500">(वैकल्पिक — खाली रहने पर हिंदी दिखेगी)</span></span><div class="input" style="color:var(--ink-3)">CC road — temple to school</div></label>
+      <div class="field"><span class="lbl">वार्ड <span class="req">*</span></span>
+        <div class="chips" style="flex-wrap:wrap"><span class="chip">सभी</span><span class="chip">1</span><span class="chip">2</span><span class="chip">3</span><span class="chip on">4</span><span class="chip">5</span><span class="chip">6</span><span class="chip">7</span><span class="chip">8</span><span class="chip">9</span><span class="chip">10</span><span class="chip">11</span></div></div>
+      <div class="grid d-g-3" style="gap:16px;margin-top:16px">
+        <label class="field" style="margin:0"><span class="lbl">वित्त वर्ष</span><div class="input row-between"><span>2026-27</span><i data-lucide="chevron-down"></i></div></label>
+        <label class="field" style="margin:0"><span class="lbl">फंड</span><div class="input row-between"><span>15वां वित्त आयोग</span><i data-lucide="chevron-down"></i></div></label>
+        <label class="field" style="margin:0"><span class="lbl">लागत (₹ लाख)</span><div class="input">8.50</div></label>
+      </div>
+
+      <div class="form-sec"><i data-lucide="loader" style="color:var(--green-700)"></i>प्रगति</div>
+      <div class="seg"><span>स्वीकृत</span><span class="on">प्रगति पर</span><span>पूर्ण</span></div>
+      <div class="row-between small" style="margin-top:14px"><span class="semi">काम कितना हुआ</span><span class="bold" style="font-size:18px">70%</span></div>
+      <div class="slider"><i></i><b></b></div>
+      <div class="grid d-g-2" style="gap:16px;margin-top:12px">
+        <label class="field" style="margin:0"><span class="lbl">शुरू</span><div class="input row-between"><span>4 अक्टूबर 2026</span><i data-lucide="calendar"></i></div></label>
+        <label class="field" style="margin:0"><span class="lbl">पूरा होने की उम्मीद</span><div class="input row-between"><span>31 जनवरी 2027</span><i data-lucide="calendar"></i></div></label>
+      </div>
+
+      <div class="form-sec"><i data-lucide="images" style="color:var(--green-700)"></i>फोटो — पहले और बाद</div>
+      <div class="ba">
+        <div><div class="xs muted" style="margin-bottom:4px">पहले</div><div class="ph ph4"><i data-lucide="image"></i></div></div>
+        <div><div class="xs muted" style="margin-bottom:4px">अभी / बाद</div><div class="upload" style="height:110px;justify-content:center;flex-direction:column;gap:6px;padding:10px"><i data-lucide="camera"></i><span class="xs semi">फोटो जोड़ें</span></div></div>
+      </div>
+
+      <div class="row wrap" style="gap:10px;margin-top:22px">
+        <a class="btn btn-primary" style="flex:1;min-width:200px" href="admin-content.html"><i data-lucide="save"></i>सेव करें</a>
+        <a class="btn btn-outline" href="admin-content.html">रद्द करें</a>
+      </div>
+    </form>
+
+    <aside class="stack-l" style="position:sticky;top:96px">
+      <div class="card">
+        <div class="bold" style="margin-bottom:8px">सेव करते ही</div>
+        <ul class="checklist small">
+          <li><i data-lucide="globe"></i><span>"विकास कार्य व बजट" पेज पर तुरंत दिखेगा</span></li>
+          <li><i data-lucide="history"></i><span>किसने, कब बदला — गतिविधि लॉग में दर्ज</span></li>
+          <li><i data-lucide="image-down"></i><span>फोटो अपने-आप छोटी होकर अपलोड</span></li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="xs muted">पिछला बदलाव</div>
+        <div class="small semi" style="margin-top:4px">विकास यादव · आज 15:05</div>
+        <div class="xs muted">प्रगति 60% → 70%</div>
+      </div>
+      <div class="row-between" style="padding:0 4px"><span class="xs muted row" style="gap:4px"><i data-lucide="crown" style="width:14px"></i>हटाना केवल प्रधान</span><span class="btn btn-sm" style="color:var(--ink-3);background:var(--line-2)"><i data-lucide="lock"></i>कार्य हटाएं</span></div>
+    </aside>
+  </div>
+</main>
+<script src="vendor/lucide.min.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>

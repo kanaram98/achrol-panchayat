@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>मेरी प्रोफ़ाइल · स्टाफ पैनल · ई-पंचायत अचरोल</title>
+<meta name="theme-color" content="#0b3d2c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .fm { display: grid; gap: 20px; }
+  @media (min-width: 768px) { .fm { grid-template-columns: minmax(0, 1fr) 380px; align-items: start; } }
+  .photo-edit { display: flex; align-items: center; gap: 18px; }
+  .photo-edit .avatar { position: relative; }
+  .switch-line { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line-2); }
+  .switch-line:last-child { border-bottom: 0; }
+</style>
+</head>
+<body data-layout="admin" data-role="ward" data-page="profile" data-title="मेरी प्रोफ़ाइल">
+<main>
+  <div class="fm">
+    <form class="card card-l" onsubmit="return false">
+      <div class="form-sec"><i data-lucide="camera" style="color:var(--green-700)"></i>प्रोफ़ाइल फोटो</div>
+      <div class="photo-edit">
+        <div class="avatar xl av3">रा</div>
+        <div>
+          <div class="row wrap" style="gap:8px"><a class="btn btn-primary btn-sm" href="#"><i data-lucide="camera"></i>फोटो खींचें</a><a class="btn btn-outline btn-sm" href="#"><i data-lucide="image"></i>गैलरी से चुनें</a></div>
+          <div class="xs muted" style="margin-top:8px;line-height:1.6">फोटो चौकोर काटी जाएगी और छोटी हो जाएगी (लगभग 50 KB)। लोकेशन की जानकारी हटा दी जाती है।</div>
+        </div>
+      </div>
+
+      <div class="form-sec"><i data-lucide="lock" style="color:var(--ink-3)"></i>पंचायत रिकॉर्ड <span class="xs muted" style="font-weight:500">· केवल प्रधान बदल सकते हैं</span></div>
+      <div class="grid d-g-2" style="gap:10px">
+        <div><div class="xs muted" style="margin-bottom:4px">नाम</div><div class="ro">रामेश्वर प्रसाद<i data-lucide="lock"></i></div></div>
+        <div><div class="xs muted" style="margin-bottom:4px">पद</div><div class="ro">वार्ड पंच · वार्ड 5<i data-lucide="lock"></i></div></div>
+        <div><div class="xs muted" style="margin-bottom:4px">मोबाइल नंबर</div><div class="ro">+91 90000 00105<i data-lucide="lock"></i></div></div>
+      </div>
+
+      <div class="form-sec"><i data-lucide="pencil" style="color:var(--green-700)"></i>आपकी जानकारी</div>
+      <label class="field"><span class="lbl">पता</span>
+        <div class="input" style="min-height:70px;line-height:1.6">वार्ड 5, बस स्टैंड के पास, अचरोल</div>
+        <div class="counter">32 / 300</div></label>
+      <label class="field"><span class="lbl">मिलने का समय</span><div class="input">रोज़ शाम 6 से 8 बजे</div></label>
+      <label class="field"><span class="lbl">गांव वालों के लिए संदेश <span class="xs muted" style="font-weight:500">(वैकल्पिक)</span></span>
+        <div class="input" style="min-height:70px;line-height:1.6">वार्ड 5 की कोई भी समस्या हो, बेझिझक मिलें।</div>
+        <div class="counter">41 / 500</div></label>
+
+      <div class="form-sec"><i data-lucide="eye" style="color:var(--green-700)"></i>सबको क्या दिखे</div>
+      <div class="switch-line"><span class="ico sm"><i data-lucide="phone"></i></span><div style="flex:1"><div class="small semi">मेरा मोबाइल नंबर दिखाएं</div><div class="xs muted">कॉल और WhatsApp बटन दिखेंगे</div></div><span class="toggle on"></span></div>
+      <div class="switch-line"><span class="ico sm"><i data-lucide="map-pin"></i></span><div style="flex:1"><div class="small semi">मेरा पता दिखाएं</div><div class="xs muted">ऐप सार्वजनिक है — पता कोई भी देख सकता है</div></div><span class="toggle on"></span></div>
+
+      <a class="btn btn-primary btn-block" style="margin-top:20px;min-height:52px" href="#"><i data-lucide="save"></i>सेव करें</a>
+      <p class="xs muted" style="text-align:center;margin-top:8px">सेव करते ही टीम पेज पर दिखेगा · बदलाव गतिविधि लॉग में दर्ज होता है</p>
+    </form>
+
+    <aside class="stack-l" style="position:sticky;top:96px">
+      <div class="xs muted semi" style="padding:0 4px">गांव वालों को ऐसा दिखेगा</div>
+      <div class="card" style="box-shadow:var(--shadow-l)">
+        <div class="person-head">
+          <div class="avatar xl av3">रा</div>
+          <span class="tag">वार्ड पंच · वार्ड 5</span>
+          <h2 style="font-size:20px">रामेश्वर प्रसाद</h2>
+        </div>
+        <ul class="person-info">
+          <li><i data-lucide="phone"></i><div><div class="l">मोबाइल नंबर</div><div class="v" style="color:var(--green-700)">+91 90000 00105</div></div></li>
+          <li><i data-lucide="map-pin"></i><div><div class="l">पता</div><div class="v">वार्ड 5, बस स्टैंड के पास, अचरोल</div></div></li>
+          <li><i data-lucide="clock"></i><div><div class="l">मिलने का समय</div><div class="v">रोज़ शाम 6 से 8 बजे</div></div></li>
+        </ul>
+        <div class="row" style="gap:8px;margin-top:12px"><span class="btn btn-primary btn-sm" style="flex:1"><i data-lucide="phone"></i>कॉल करें</span><span class="btn btn-wa btn-sm" style="flex:1"><i data-lucide="message-circle"></i>WhatsApp</span></div>
+      </div>
+      <a class="row small semi" href="team-detail.html" style="gap:6px;color:var(--green-700);padding:0 4px"><i data-lucide="external-link" style="width:16px"></i>टीम पेज पर देखें</a>
+    </aside>
+  </div>
+</main>
+<script src="vendor/lucide.min.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>
