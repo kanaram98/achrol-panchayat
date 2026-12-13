@@ -59,7 +59,7 @@ service cloud.firestore {
 
     // ---------- public settings ----------
     match /settings/box     { allow read: if true;  allow write: if false; }
-    match /settings/village { allow read: if true;  allow write: if false; }
+    match /settings/village { allow read: if true;  allow write: if can('content.edit') && stamped(request.resource.data); }
     // settings/limits: no rule -> denied to all clients
 
     // ---------- notices ----------

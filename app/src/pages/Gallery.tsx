@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Image as ImageIcon, Play } from 'lucide-react';
 import { useLang } from '../lib/i18n';
 import { useGallery } from '../lib/data';
+import { publicFileUrl } from '../lib/firebase';
 import { shortDate } from '../lib/format';
 import { usePageTitle } from '../lib/hooks';
 import { DummyNote, Empty, LoadError, PageHead, Skeleton } from '../components/ui';
@@ -33,7 +34,7 @@ export default function Gallery() {
             const cap = [tr(g.caption), g.takenAt ? shortDate(g.takenAt, lang) : '', g.count ? t('gallery.photos', { n: g.count }) : ''].filter(Boolean).join(' · ');
             return (
               <figure key={g.id} className={`ph ph${g.tone}${size}`} style={{ margin: 0 }}>
-                {g.path ? <img src={g.path} alt={tr(g.caption)} loading="lazy" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} /> : (
+                {g.path ? <img src={publicFileUrl(g.path)} alt={tr(g.caption)} loading="lazy" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} /> : (
                   <>
                     {g.featured && album === 'all' && <span className="ph-note">{t('gallery.sample')}</span>}
                     {g.kind === 'video' ? <span className="play-ov"><Play /></span> : <ImageIcon />}

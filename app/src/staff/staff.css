@@ -138,4 +138,22 @@
   /* dashboard */
   .dash2 { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
   @media (min-width: 768px) { .dash2 { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; } }
+
+  /* content forms */
+  .cf-grid { display: grid; grid-template-columns: 1fr; gap: 14px 16px; }
+  @media (min-width: 768px) { .cf-grid { grid-template-columns: 1fr 1fr; } .cf-grid > .cf-full { grid-column: 1 / -1; } }
+  .cf-grid > .form-sec { margin: 10px 0 0; }
+  .cf-grid > .form-sec:first-child { margin-top: 0; }
+  .cf-row { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 8px; }
+  .cf-item { border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; margin-bottom: 10px; background: var(--bg); }
+  .cf-photos { display: flex; flex-wrap: wrap; gap: 10px; }
+  .cf-photos[aria-invalid=true] .cf-add { border-color: var(--terracotta-600); }
+  .cf-photos .thumb { width: 96px; height: 96px; }
+  .cf-add { width: 96px; height: 96px; padding: 8px; display: grid; place-items: center; align-content: center; gap: 4px; text-align: center; }
+  .icon-pick { display: flex; flex-wrap: wrap; gap: 6px; }
+  .icon-pick button { width: 40px; height: 40px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; display: grid; place-items: center; cursor: pointer; color: var(--ink-2); }
+  .icon-pick button svg.lucide { width: 18px; height: 18px; }
+  .icon-pick button.on { border-color: var(--green-600); background: var(--green-50); color: var(--green-800); box-shadow: 0 0 0 2px var(--green-100); }
+  .cf-tabs { flex-wrap: wrap; }
+  .cf-tabs .chip svg.lucide { width: 16px; height: 16px; }
 }

@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Download, Hammer, Image as ImageIcon, IndianRupee, Users, Wallet } from 'lucide-react';
+import { Download, Hammer, IndianRupee, Users, Wallet } from 'lucide-react';
 import { useLang } from '../lib/i18n';
 import { useBudget, useWorks } from '../lib/data';
+import { publicFileUrl } from '../lib/firebase';
 import { currentFY, lakhNumber, money, num, recentFYs, shortDate, wardsLabel } from '../lib/format';
 import { downloadCsv } from '../lib/share';
 import { usePageTitle } from '../lib/hooks';
@@ -110,7 +111,7 @@ export default function Works() {
                 <tbody>
                   {list.map((w) => (
                     <tr key={w.id}>
-                      <td className="semi">{tr(w.title)}</td>
+                      <td className="semi">{tr(w.title)}<WorkPhotos w={w} height={56} /></td>
                       <td>{w.wards.length ? w.wards.join(', ') : t('common.all')}</td>
                       <td>{tr(w.fundSource)}</td>
                       <td className="num">{money(w.sanctionedAmount, lang)}</td>
@@ -132,12 +133,8 @@ export default function Works() {
                     {w.status === 'completed' && w.endDate && <span>{t('works.completedOn', { date: shortDate(w.endDate, lang) })}</span>}
                     {w.status !== 'completed' && w.startDate && <span>{t('works.startedOn', { date: shortDate(w.startDate, lang) })}</span>}
                   </div>
-                  {w.status === 'completed' ? (
-                    <div className="grid g-2" style={{ marginTop: 10, gap: 8 }}>
-                      <div className="ph ph4" style={{ height: 90, borderRadius: 12 }}><span className="ph-note">{t('works.before')}</span><ImageIcon /></div>
-                      <div className="ph ph1" style={{ height: 90, borderRadius: 12 }}><span className="ph-note">{t('works.after')}</span><ImageIcon /></div>
-                    </div>
-                  ) : w.status === 'ongoing' ? <div style={{ marginTop: 10 }}><Progress value={w.progress} /></div> : null}
+                  {w.status === 'ongoing' && <div style={{ marginTop: 10 }}><Progress value={w.progress} /></div>}
+                  <WorkPhotos w={w} height={90} />
                 </div>
               ))}
             </div>
@@ -146,5 +143,24 @@ export default function Works() {
         <DummyNote>{t('works.dummy')}</DummyNote>
       </section>
     </>
+  );
+}
+
+/** First "before" and latest "after" photo of a work, when there are any. */
+function WorkPhotos({ w, height }: { w: Work; height: number }) {
+  const { t } = useLang();
+  const before = w.photos?.before?.[0];
+  const after = w.photos?.after?.at(-1);
+  if (!before && !after) return null;
+  const one = (path: string, label: string) => (
+    <a className="work-ph" href={publicFileUrl(path)} target="_blank" rel="noreferrer" style={{ height, flex: '0 1 50%' }}>
+      <img src={publicFileUrl(path)} alt={label} loading="lazy" /><span className="ph-note">{label}</span>
+    </a>
+  );
+  return (
+    <div className="row" style={{ marginTop: 10, gap: 8, maxWidth: height > 60 ? undefined : 240 }}>
+      {before && one(before, t('works.before'))}
+      {after && one(after, t('works.after'))}
+    </div>
   );
 }
