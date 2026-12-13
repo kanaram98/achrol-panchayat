@@ -7,7 +7,7 @@ import {
   Tent, Wheat, Zap, type LucideIcon, type LucideProps,
 } from 'lucide-react';
 
-const icons: Record<string, LucideIcon> = {
+export const ICONS: Record<string, LucideIcon> = {
   ambulance: Ambulance, archive: Archive, baby: Baby, bath: Bath, 'book-open': BookOpen, bus: Bus,
   droplets: Droplets, 'file-minus': FileMinus, flame: Flame, 'folder-lock': FolderLock,
   'graduation-cap': GraduationCap, 'hand-heart': HandHeart, heart: Heart, 'heart-handshake': HeartHandshake,
@@ -18,7 +18,7 @@ const icons: Record<string, LucideIcon> = {
 };
 
 export function Icon({ name, ...props }: { name: string } & LucideProps) {
-  const C = icons[name] ?? Circle;
+  const C = ICONS[name] ?? Circle;
   return <C aria-hidden {...props} />;
 }
 
