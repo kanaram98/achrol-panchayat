@@ -1,6 +1,5 @@
 // What each content section holds and how its form looks. The form engine (Fields.tsx) and the
 // hub (pages/Content.tsx) read only this; adding a field here adds it everywhere.
-import { currentFY, recentFYs } from '../../lib/format';
 
 /** [Hindi, English] */
 export type Txt = [string, string];
@@ -20,7 +19,7 @@ export type Field =
   | (Base & { type: 'list'; add: Txt; fields: Field[] })
   | { type: 'heading'; label: Txt; k?: undefined };
 
-export type SectionId = 'schemes' | 'works' | 'budgets' | 'gallery' | 'contacts' | 'team' | 'services' | 'links' | 'village';
+export type SectionId = 'schemes' | 'gallery' | 'contacts' | 'team' | 'services' | 'links' | 'village';
 
 export interface Section {
   id: SectionId;
@@ -55,11 +54,6 @@ const nextOrder = (all: Rec[]) => all.reduce((m, d) => Math.max(m, Number(d.orde
 const order: Field = { k: 'order', type: 'number', label: ['क्रम (छोटा पहले)', 'Order (lower first)'], half: true, min: 0, max: 9999 };
 const hiOf = (v: unknown) => (v && typeof v === 'object' ? String((v as { hi?: string }).hi ?? '') : String(v ?? ''));
 
-const fyOptions = () => {
-  const next = Number(currentFY().slice(0, 4)) + 1;
-  return [`${next}-${String((next + 1) % 100).padStart(2, '0')}`, ...recentFYs(4)].map((v) => ({ v, l: [v, v] as Txt }));
-};
-const money = (n: unknown) => `₹${(Number(n ?? 0) / 100000).toFixed(2)} लाख`;
 
 export const SECTIONS: Section[] = [
   {
@@ -103,59 +97,6 @@ export const SECTIONS: Section[] = [
         { k: 'title', type: 'i18n', label: ['कदम', 'Step'], max: 80 },
         { k: 'detail', type: 'i18n', label: ['विवरण', 'Detail'], max: 300, multiline: true }] },
       { k: 'officialUrl', type: 'url', label: ['सरकारी वेबसाइट', 'Official website'], max: 300 },
-    ],
-  },
-  {
-    id: 'works', col: 'works', icon: 'shovel', label: ['विकास कार्य', 'Development works'], addLabel: ['नया कार्य', 'New work'],
-    blank: () => ({ fy: currentFY(), title: { hi: '' }, description: { hi: '' }, wards: [], fundSource: { hi: '' }, sanctionedAmount: 0, spentAmount: 0,
-      progress: 0, status: 'planned', startDate: null, endDate: null, photos: { before: [], after: [] } }),
-    title: (d, tr) => tr(d.title),
-    sub: (d, tr, L) => [String(d.fy), (d.wards as number[])?.length ? L(`वार्ड ${(d.wards as number[]).join(', ')}`, `Ward ${(d.wards as number[]).join(', ')}`) : L('पूरा गांव', 'Whole village'),
-      tr(d.fundSource), money(d.sanctionedAmount), `${d.progress ?? 0}%`].filter(Boolean).join(' · '),
-    sort: (a, b) => String(b.fy).localeCompare(String(a.fy)) || ['ongoing', 'planned', 'completed'].indexOf(String(a.status)) - ['ongoing', 'planned', 'completed'].indexOf(String(b.status)),
-    publicPath: () => '/works',
-    fields: [
-      { type: 'heading', label: ['कार्य की जानकारी', 'About the work'] },
-      { k: 'title', type: 'i18n', label: ['कार्य का नाम', 'Name of the work'], req: true, max: 120 },
-      { k: 'description', type: 'i18n', label: ['विवरण', 'Description'], multiline: true, max: 1000 },
-      { k: 'wards', type: 'wards', label: ['वार्ड', 'Wards'], hint: ['कोई न चुनें तो "पूरा गांव"', 'None chosen means "whole village"'] },
-      { k: 'fy', type: 'select', label: ['वित्त वर्ष', 'Financial year'], half: true, options: fyOptions },
-      { k: 'fundSource', type: 'i18n', label: ['फंड', 'Fund'], half: true, max: 60, hint: ['जैसे: 15वां वित्त आयोग, मनरेगा', 'e.g. 15th Finance Commission, MGNREGA'] },
-      { k: 'sanctionedAmount', type: 'money', label: ['स्वीकृत लागत (₹)', 'Sanctioned (₹)'], half: true, min: 0 },
-      { k: 'spentAmount', type: 'money', label: ['अब तक खर्च (₹)', 'Spent so far (₹)'], half: true, min: 0 },
-      { type: 'heading', label: ['प्रगति', 'Progress'] },
-      { k: 'status', type: 'select', label: ['स्थिति', 'Status'], options: [
-        { v: 'planned', l: ['स्वीकृत', 'Sanctioned'] }, { v: 'ongoing', l: ['प्रगति पर', 'In progress'] }, { v: 'completed', l: ['पूर्ण', 'Completed'] }] },
-      { k: 'progress', type: 'range', label: ['काम कितना हुआ', 'How much is done'] },
-      { k: 'startDate', type: 'date', label: ['शुरू', 'Started'], half: true },
-      { k: 'endDate', type: 'date', label: ['पूरा / पूरा होने की उम्मीद', 'Finished / expected'], half: true },
-      { type: 'heading', label: ['फोटो — पहले और बाद', 'Photos — before and after'] },
-      { k: 'photos.before', type: 'photos', label: ['पहले', 'Before'], folder: 'works' },
-      { k: 'photos.after', type: 'photos', label: ['अभी / बाद', 'Now / after'], folder: 'works' },
-    ],
-  },
-  {
-    id: 'budgets', col: 'budgets', icon: 'landmark', label: ['बजट', 'Budget'], addLabel: ['नए वर्ष का बजट', 'Budget for a new year'],
-    blank: () => ({ fy: currentFY(), received: [], spent: [], mgnregaPersonDays: null }),
-    idOf: (d) => String(d.fy),
-    title: (d) => `${d.fy}`,
-    sub: (d, _tr, L) => {
-      const sum = (l: unknown) => ((l as { amount: number }[]) ?? []).reduce((s, x) => s + Number(x.amount || 0), 0);
-      return L(`प्राप्त ${money(sum(d.received))} · खर्च ${money(sum(d.spent))}`, `Received ${money(sum(d.received))} · spent ${money(sum(d.spent))}`);
-    },
-    sort: (a, b) => String(b.fy).localeCompare(String(a.fy)),
-    publicPath: () => '/works',
-    fields: [
-      { k: 'fy', type: 'select', label: ['वित्त वर्ष', 'Financial year'], options: fyOptions, hint: ['हर वर्ष का एक बजट', 'One budget per year'] },
-      { type: 'heading', label: ['प्राप्त राशि', 'Money received'] },
-      { k: 'received', type: 'list', label: ['प्राप्त', 'Received'], add: ['स्रोत जोड़ें', 'Add a source'], fields: [
-        { k: 'label', type: 'i18n', label: ['कहां से', 'From'], max: 60, half: true },
-        { k: 'amount', type: 'money', label: ['राशि (₹)', 'Amount (₹)'], half: true, min: 0 }] },
-      { type: 'heading', label: ['खर्च', 'Spent'] },
-      { k: 'spent', type: 'list', label: ['खर्च', 'Spent'], add: ['मद जोड़ें', 'Add a head'], fields: [
-        { k: 'label', type: 'i18n', label: ['किस पर', 'On what'], max: 60, half: true },
-        { k: 'amount', type: 'money', label: ['राशि (₹)', 'Amount (₹)'], half: true, min: 0 }] },
-      { k: 'mgnregaPersonDays', type: 'number', label: ['मनरेगा मानव दिवस', 'MGNREGA person-days'], min: 0, hint: ['खाली छोड़ सकते हैं', 'Can be left empty'] },
     ],
   },
   {

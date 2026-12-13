@@ -19,6 +19,8 @@ export function permName(p: Perm, L: LFn): string {
     'polls.manage': L('मतदान', 'Polls'),
     'reports.view': L('रिपोर्ट', 'Reports'),
     'families.manage': L('परिवार रजिस्टर', 'Family register'),
+    'works.manage': L('विकास कार्य', 'Development works'),
+    'budget.manage': L('बजट', 'Budget'),
   }[p];
 }
 

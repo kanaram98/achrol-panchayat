@@ -168,7 +168,7 @@ export default function Home() {
               <SectionTitle title={t('home.ongoingWorks')} to="/works" linkText={t('home.allWorks')} />
               <div className="grid d-g-2">
                 {ongoing.map((w) => (
-                  <Link key={w.id} className="card" to="/works">
+                  <Link key={w.id} className="card" to={`/works/${w.id}`}>
                     <div className="row-between"><span className="tag">{wardsLabel(w.wards, t)}</span><WorkStatus status={w.status} /></div>
                     <div className="bold" style={{ marginTop: 10 }}>{tr(w.title)}</div>
                     <div className="row-between small" style={{ marginTop: 10 }}>

@@ -173,6 +173,14 @@ Every staff callable that changes something writes one `activity` entry.
 | `saveFamily` | perm:`families.manage` | `{ id?, family }` (ward, house, head, mobile, last-4 Jan Aadhaar / ration card, ration category, job card, house and facilities, members with age, sex, last-4 Aadhaar, widow/disabled, pension and follow-up, `consent: true`) | Checks everything, refuses a second family with the same ward + house (`family-exists`), writes `families/{id}` (summary with scheme gaps) and `families/{id}/private/detail`, applies the change to the counts in `stats/village`, logs `family.create` / `family.update` with what changed. |
 | `getFamily` | perm:`families.manage` | `{ id }` | Returns summary, detail and the last 15 changes. Logs `family.view`: the private detail is readable only this way. |
 | `deleteFamily` | pradhan | `{ id, reason }` | Deletes both docs, takes the family out of `stats/village`, logs `family.delete`. |
+| `saveWork` | perm:`works.manage` | `{ id, create, work }`: title, description, wards, kind, fund, fy, sanctioned amount and number, agency, place, stage, progress, dates, contractor, supervisor, linked complaints, photos, visible, note | One transaction writes `works/{id}` and its private detail; adds villager timeline entries for new stages and progress (with the note); if fy or fund changes, moves the money already paid between budgets. Logs `work.create` / `work.update`. |
+| `setWorkVisible` | perm:`works.manage` | `{ id, visible }` | Shows or hides a work from villagers. |
+| `addWorkPayment` | perm:`works.manage` | `{ id, payment: { at, label, to, amount } }` | Adds a payment; raises `spentAmount` and the budget's `src.{fund}.spent` and `worksSpent`. Logs `work.payment`. |
+| `removeWorkPayment` | Pradhan | `{ id, pid, reason }` | Takes a payment off the work and the budget. Logs `work.payment.delete`. |
+| `deleteWork` | Pradhan | `{ id, reason }` | Deletes the work and its private detail, takes its payments off the budget, deletes its photos. Logs `work.delete`. |
+| `addBudgetEntry` | perm:`budget.manage` | `{ fy, kind: 'receipt' \| 'expense', entry: { at, fund, amount, note, head?, payee? } }` | Adds to the ledger and the counters (`src.{fund}.received` or `.spent`, `other.{head}`, `otherSpent`). Logs `budget.receipt` / `budget.expense`. |
+| `removeBudgetEntry` | Pradhan | `{ fy, kind, eid, reason }` | Removes a ledger entry and takes it off the counters. Logs `budget.delete`. |
+| `saveBudgetSettings` | perm:`budget.manage` | `{ fy, visible, mgnregaPersonDays }` | Shows or hides the year's budget; MGNREGA person-days. Logs `budget.update`. |
 | `setFollowUp` | perm:`families.manage` | `{ id, kind, pid?, follow }`: `kind` a gap key, `pid` the member for a pension gap, `follow` `none` / `applied` / `sanctioned` (job card and facility gaps: `none` / `applied` only) | Changes one gap's follow-up from the scheme-gaps list, in the same transaction as `saveFamily` (summary, detail, history, counts). `gap-closed` if that gap no longer applies. Logs `family.update` with "फॉलो-अप: …". The gap itself stays until the benefit is recorded on the family. |
 
 Ward facts (`wards/{n}`: areas, record counts, facilities) are written directly by members with `families.manage`; `onWardsWritten` logs the change.
@@ -182,7 +190,7 @@ Ward facts (`wards/{n}`: areas, record counts, facilities) are written directly 
 | Name | Type | What it does |
 |---|---|---|
 | `onNoticeWritten` | Firestore `notices/{id}`, with auth context | When a notice becomes `published` with `notify`: push to `all` or the listed `ward-{n}` topics (urgent → high priority). Writes activity. |
-| `onContentWritten` | Firestore `{schemes,contacts,team,works,gallery,polls}/{id}`, with auth context | Writes activity entries for content changes (incl. a member editing their own card). When a `team` card's `photoPath` changes, deletes the old photo file. |
+| `onContentWritten` | Firestore `{schemes,contacts,team,gallery,polls,services,links,wards}/{id}`, with auth context | Writes activity entries for content changes (incl. a member editing their own card). When a `team` card's `photoPath` changes, deletes the old photo file. |
 | `autoCloseBox` | Every 10 min | Closes the box if `closesAt` has passed; 1 hour before, pushes "पेटी आज {time} बजे बंद होगी" |
 | `dailyCleanup` | Daily 03:00 IST | Deletes `filers`/`devices` of sessions closed > 30 days; activity > 2 years; stale FCM tokens |
 | `whatsappWebhook` | HTTPS (optional) | Receives delivery status from Meta, verifies `X-Hub-Signature-256`, updates `otp.deliveryStatus` and a daily failure counter for monitoring |
@@ -201,7 +209,9 @@ Direct Firestore reads. Lists use `limit()` and pagination (`startAfter`).
 | Notice board | `notices` where `status == 'published'` order by `pinned` desc, `publishedAt` desc, limit 20 |
 | Schemes | `schemes` where `active == true` order by `order` |
 | Contacts / team | `contacts` / `team` order by `order`; tapping a card opens its details popup (`/team?p={id}`, so Back closes it) |
-| Works | `works` where `status == …` order by `startDate` desc |
+| Works | `works` where `fy == …` and `visible == true` order by `startDate` desc; `budgets/{fy}` (refused when hidden: the page then shows works only) |
+| Work | `works/{id}` (refused when hidden: "not found") |
+| Budget | `budgets/{fy}` and the year's visible works |
 | Polls | `polls` where `status == 'open'`; `polls/{id}/results/summary` |
 
 **Staff**
@@ -218,4 +228,4 @@ Direct Firestore reads. Lists use `limit()` and pagination (`startAfter`).
 | Activity (Pradhan) | `activity` [where `target.type` in (kind) ] [where `actor.uid` == (member, `null` for villagers/system) ] where `at` >= (period start) order by `at` desc, limit 50, "see older" raises the limit by 50 (indexes in `firestore.indexes.json`) |
 | Gram Sabha report | `complaintReport` rows for the period (so anonymous complaints are counted for any member with `reports.view`), plus `team`, `works` of the period's financial year and `polls`; the page is printed / saved as PDF and the CSV built in the browser |
 
-**Content edits** (`notices`, `schemes`, `contacts`, `team`, `works`, `gallery`, `polls`) are plain `setDoc`/`updateDoc` calls with `updatedBy: uid` and `updatedAt: serverTimestamp()`; rules validate them. A member may also update their own `team` card (self-editable fields only).
+**Content edits** (`notices`, `schemes`, `contacts`, `team`, `gallery`, `polls`) are plain `setDoc`/`updateDoc` calls with `updatedBy: uid` and `updatedAt: serverTimestamp()`; rules validate them. A member may also update their own `team` card (self-editable fields only).

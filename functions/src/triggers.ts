@@ -108,10 +108,8 @@ function contentTrigger(col: string) {
 export const onSchemesWritten = contentTrigger('schemes');
 export const onContactsWritten = contentTrigger('contacts');
 export const onTeamWritten = contentTrigger('team');
-export const onWorksWritten = contentTrigger('works');
 export const onGalleryWritten = contentTrigger('gallery');
 export const onPollsWritten = contentTrigger('polls');
 export const onServicesWritten = contentTrigger('services');
 export const onLinksWritten = contentTrigger('links');
-export const onBudgetsWritten = contentTrigger('budgets');
 export const onWardsWritten = contentTrigger('wards');

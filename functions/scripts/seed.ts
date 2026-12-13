@@ -10,6 +10,7 @@ import { getFirestore, Timestamp, type WriteBatch } from 'firebase-admin/firesto
 import { getStorage } from 'firebase-admin/storage';
 import { getAuth } from 'firebase-admin/auth';
 import { villageSeed } from './seed-families.js';
+import { worksSeed, workPhotoSvg } from './seed-works.js';
 
 const PROJECT = 'demo-achrol-panchayat';
 process.env.FIRESTORE_EMULATOR_HOST ??= '127.0.0.1:8080';
@@ -346,6 +347,10 @@ async function uploadPhotos(): Promise<number> {
   try {
     const bucket = getStorage().bucket();
     await bucket.deleteFiles({ prefix: 'public/team/' });
+    await bucket.deleteFiles({ prefix: 'public/works/' });
+    for (const p of money.photoFiles) {
+      await bucket.file(p.path).save(Buffer.from(workPhotoSvg(p.label, p.tone)), { contentType: 'image/svg+xml', resumable: false });
+    }
     for (const [id, svg] of Object.entries(photos)) {
       // A new name each run: clearing the old cards fires the photo-cleanup trigger, which must not hit the new file.
       const path = `public/team/${id}/seed-${now.getTime()}.svg`;
@@ -353,7 +358,7 @@ async function uploadPhotos(): Promise<number> {
       const p = team.find((t) => t.id === id);
       if (p) p.photoPath = path;
     }
-    return Object.keys(photos).length;
+    return Object.keys(photos).length + money.photoFiles.length;
   } catch (e) {
     console.warn(`Storage emulator not reachable, team photos skipped: ${(e as Error).message}`);
     return 0;
@@ -364,40 +369,8 @@ async function uploadPhotos(): Promise<number> {
 // Indian financial year (April–March), same rule as the app's currentFY().
 const fyStart = new Date().getMonth() >= 3 ? new Date().getFullYear() : new Date().getFullYear() - 1;
 const FY = `${fyStart}-${String((fyStart + 1) % 100).padStart(2, '0')}`;
-const work = (id: string, title: string, wards: number[], fund: string, lakh: number, progress: number, status: 'planned' | 'ongoing' | 'completed', start: number, end: number | null) => ({
-  id, fy: FY, title: hi(title), description: hi(''), wards, fundSource: hi(fund),
-  sanctionedAmount: Math.round(lakh * 100000), spentAmount: Math.round(lakh * 100000 * progress / 100),
-  progress, status, startDate: at(start), endDate: end === null ? null : at(end),
-  photos: { before: [], after: [] }, ...stamp,
-});
-const works = [
-  work('w1', 'सीसी सड़क — मंदिर से स्कूल तक', [4], '15वां वित्त आयोग', 8.5, 70, 'ongoing', -40, null),
-  work('w2', 'तालाब गहरीकरण', [6], 'मनरेगा', 9.8, 55, 'ongoing', -58, null),
-  work('w3', 'पक्की नाली — मुख्य बाज़ार', [2], 'राज्य वित्त आयोग', 4.2, 35, 'ongoing', -25, null),
-  work('w4', 'आंगनवाड़ी भवन की छत मरम्मत', [9], 'राज्य वित्त आयोग', 1.6, 80, 'ongoing', -30, null),
-  work('w5', 'सामुदायिक भवन मरम्मत', [1], '15वां वित्त आयोग', 3.1, 100, 'completed', -90, -21),
-  work('w6', 'नए हैंडपंप (3 स्थान)', [7, 9, 10], 'राज्य वित्त आयोग', 2.4, 100, 'completed', -80, -35),
-  work('w7', 'श्मशान घाट तक खड़ंजा', [11], 'मनरेगा', 3.6, 100, 'completed', -120, -60),
-  work('w8', 'LED स्ट्रीट लाइट (40)', [], '15वां वित्त आयोग', 2.6, 0, 'planned', 30, null),
-];
-const budget = {
-  id: FY, fy: FY,
-  received: [
-    { label: hi('15वां वित्त आयोग', '15th Finance Commission'), amount: 2800000 },
-    { label: hi('मनरेगा', 'MGNREGA'), amount: 1620000 },
-    { label: hi('राज्य वित्त आयोग', 'State Finance Commission'), amount: 1450000 },
-    { label: hi('अन्य', 'Other'), amount: 370000 },
-  ],
-  spent: [
-    { label: hi('सड़क', 'Roads'), amount: 1420000 },
-    { label: hi('पेयजल', 'Drinking water'), amount: 910000 },
-    { label: hi('नाली व स्वच्छता', 'Drains & sanitation'), amount: 760000 },
-    { label: hi('भवन मरम्मत', 'Building repairs'), amount: 430000 },
-    { label: hi('अन्य', 'Other'), amount: 350000 },
-  ],
-  mgnregaPersonDays: 11240,
-  ...stamp,
-};
+const thisYearNo = now.getFullYear();
+const money = worksSeed(FY, at, thisYearNo);
 
 // ---------- gallery ----------
 order = 0;
@@ -484,12 +457,12 @@ const polls = [
 
 // ---------- members (people who log in) ----------
 // Each member's id is their Auth uid; their Team card links back with memberUid.
-type Perm = 'notices.post' | 'box.control' | 'complaints.assign' | 'content.edit' | 'polls.manage' | 'reports.view' | 'families.manage';
+type Perm = 'notices.post' | 'box.control' | 'complaints.assign' | 'content.edit' | 'polls.manage' | 'reports.view' | 'families.manage' | 'works.manage' | 'budget.manage';
 interface SeedMember { uid: string; teamId: string; role: 'pradhan' | 'staff' | 'ward'; perms: Perm[] }
 const seedMembers: SeedMember[] = [
   { uid: 'u-pradhan', teamId: 't1', role: 'pradhan', perms: [] },
-  { uid: 'u-ramesh', teamId: 't3', role: 'staff', perms: ['notices.post', 'box.control', 'content.edit', 'families.manage'] },
-  { uid: 'u-vikas', teamId: 't4', role: 'staff', perms: ['content.edit', 'families.manage'] },
+  { uid: 'u-ramesh', teamId: 't3', role: 'staff', perms: ['notices.post', 'box.control', 'content.edit', 'families.manage', 'works.manage', 'budget.manage'] },
+  { uid: 'u-vikas', teamId: 't4', role: 'staff', perms: ['content.edit', 'families.manage', 'works.manage'] },
   ...wardNames.map((_, i) => ({ uid: `u-ward-${i + 1}`, teamId: `t${8 + i}`, role: 'ward' as const, perms: [] as Perm[] })),
 ];
 const members = seedMembers.map((s) => {
@@ -675,8 +648,12 @@ async function main() {
   withId('schemes', schemes);
   withId('contacts', contacts);
   withId('team', team);
-  withId('works', works);
-  withId('budgets', [budget]);
+  for (const w of money.works) {
+    put(`works/${w.id}`, w.doc);
+    put(`works/${w.id}/private/detail`, w.priv);
+  }
+  put(`budgets/${FY}`, money.budget);
+  put(`budgets/${FY}/private/ledger`, money.ledger);
   withId('gallery', gallery);
   withId('services', services);
   withId('links', links);

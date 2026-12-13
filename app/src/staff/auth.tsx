@@ -76,7 +76,7 @@ export function homeOf(m: Member): string {
   if (m.role === 'ward') return '/staff/mine';
   const first = ([
     ['notices.post', '/staff/notices'], ['box.control', '/staff/box'], ['content.edit', '/staff/content'],
-    ['polls.manage', '/staff/polls'], ['reports.view', '/staff/report'], ['families.manage', '/staff/wards'],
+    ['polls.manage', '/staff/polls'], ['reports.view', '/staff/report'], ['families.manage', '/staff/wards'], ['works.manage', '/staff/works'], ['budget.manage', '/staff/budget'],
   ] as const).find(([p]) => can(m, p));
   return first ? first[1] : '/staff/mine';
 }

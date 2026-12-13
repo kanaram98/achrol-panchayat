@@ -22,7 +22,7 @@ service cloud.firestore {
         && (c.anonymous == false || isPradhan() || c.assigneeUid == request.auth.uid);
     }
     function isContent(col) {        // team has its own block below (people edit their own card)
-      return col in ['schemes', 'contacts', 'works', 'gallery', 'services', 'links', 'budgets'];
+      return col in ['schemes', 'contacts', 'gallery', 'services', 'links'];
     }
     function stamped(d) {            // every content write records who and when
       return d.updatedBy == request.auth.uid && d.updatedAt == request.time;
@@ -86,6 +86,25 @@ service cloud.firestore {
       allow read: if isContent(col);
       allow create, update: if isContent(col) && can('content.edit') && stamped(request.resource.data);
       allow delete: if isContent(col) && isPradhan();
+    }
+
+    // ---------- works & budget (written only by the works.ts callables) ----------
+    // Villagers see a work only when it is switched on; payments, contractor and staff log are private.
+    match /works/{id} {
+      allow read: if resource.data.visible == true || can('works.manage') || can('budget.manage');
+      allow write: if false;
+      match /private/{doc} {
+        allow read: if can('works.manage') || can('budget.manage');
+        allow write: if false;
+      }
+    }
+    match /budgets/{fy} {
+      allow read: if resource.data.visible == true || can('budget.manage') || can('works.manage');
+      allow write: if false;
+      match /private/{doc} {             // receipts and expenses with payee names
+        allow read: if can('budget.manage');
+        allow write: if false;
+      }
     }
 
     // ---------- team directory (public cards) ----------

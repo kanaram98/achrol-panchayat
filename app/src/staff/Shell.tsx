@@ -4,7 +4,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { Link, Navigate, NavLink, Outlet, useLocation, useNavigate, useOutletContext } from 'react-router';
 import {
   Archive, ArrowLeft, ClipboardList, CircleUserRound, FileChartColumn, Files, History, Inbox, LayoutDashboard,
-  House, LogOut, Map as MapIcon, Megaphone, Menu, Repeat, ShieldAlert, UserCog, Vote,
+  Hammer, House, IndianRupee, LogOut, Map as MapIcon, Megaphone, Menu, Repeat, ShieldAlert, UserCog, Vote,
 } from 'lucide-react';
 import { setLang, useLang } from '../lib/i18n';
 import { useBox } from '../lib/data';
@@ -35,8 +35,11 @@ function menuFor(me: Member, L: LFn, counts: { fresh: number; mine: number; boxO
       { to: '/staff/families', icon: <House />, label: L('परिवार रजिस्टर', 'Family register'), short: L('परिवार', 'Families'), group: villageGroup },
     );
   }
+  const money = L('कार्य व पैसा', 'Works & money');
+  if (has('works.manage')) items.push({ to: '/staff/works', icon: <Hammer />, label: L('विकास कार्य', 'Development works'), short: L('कार्य', 'Works'), group: money });
+  if (has('budget.manage')) items.push({ to: '/staff/budget', icon: <IndianRupee />, label: L('बजट', 'Budget'), group: money });
   const content = L('सामग्री', 'Content');
-  if (has('content.edit')) items.push({ to: '/staff/content', icon: <Files />, label: L('योजनाएं, कार्य, गैलरी…', 'Schemes, works, gallery…'), group: content });
+  if (has('content.edit')) items.push({ to: '/staff/content', icon: <Files />, label: L('योजनाएं, गैलरी, संपर्क…', 'Schemes, gallery, contacts…'), group: content });
   if (has('polls.manage')) items.push({ to: '/staff/polls', icon: <Vote />, label: L('मतदान', 'Polls'), group: content });
   if (p) {
     const only = L('केवल प्रधान', 'Pradhan only');
@@ -59,6 +62,8 @@ export function permText(me: Member, L: LFn): string {
     'polls.manage': L('मतदान संभालना', 'manage polls'),
     'reports.view': L('रिपोर्ट देखना', 'view reports'),
     'families.manage': L('परिवार रजिस्टर', 'family register'),
+    'works.manage': L('विकास कार्य', 'development works'),
+    'budget.manage': L('बजट', 'budget'),
   };
   const list = (Object.keys(names) as Perm[]).filter((p) => me.perms?.[p]).map((p) => names[p]);
   if (me.role === 'ward') list.unshift(L('सभी नाम वाली शिकायतें देखना · सौंपी गई शिकायत अपडेट करना', 'see named complaints · update assigned ones'));

@@ -230,16 +230,7 @@
 .meter-row .v { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .meter-row .l { color: var(--ink-2); }
 .num-r { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.money-big { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
-/* stage tracker that wraps on phones */
-.stages { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-@media (min-width: 768px) { .stages { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-.stages div { border-top: 4px solid var(--line); padding-top: 8px; font-size: 12.5px; font-weight: 700; color: var(--ink-3); }
-.stages div small { display: block; font-weight: 500; font-size: 11.5px; }
-.stages .done { border-color: var(--green-600); color: var(--green-700); }
-.stages .now { border-color: var(--st-progress); color: var(--st-progress); }
 .cols .ylab { position: absolute; left: 0; font-size: 11px; color: var(--ink-3); transform: translateY(-100%); }
-@media (max-width: 767px) { .money-big { font-size: 20px; } }
 .work .meta2 { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--ink-3); margin-top: 4px; }
 }
 @layer components {
@@ -300,4 +291,36 @@
 @layer components {
   .gp-li { align-items: center; gap: 10px; }
   .gp-li .meta a { font-weight: 600; }
+}
+@layer components {
+  /* works & budget management */
+  .wk-filters { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 768px) { .wk-filters { grid-template-columns: minmax(0, 1fr) 160px 200px; } }
+  .wk-filters select.input { cursor: pointer; }
+  .wd, .fm, .bd { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 1180px) {
+    .wd, .bd { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; }
+    .fm { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
+    .fm aside, .bd aside { position: sticky; top: 96px; }
+  }
+  .wk-kv { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 20px; }
+  @media (min-width: 768px) { .wk-kv { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .wk-kv .k { font-size: 12.5px; color: var(--ink-3); font-weight: 600; }
+  .wk-kv .v { font-weight: 700; margin-top: 2px; overflow-wrap: anywhere; }
+  .wk-ba { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .wk-ba .work-ph { height: 120px; }
+  .stage-pick { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 768px) { .stage-pick { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .stage-pick button { border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; font: inherit; font-weight: 700; font-size: 14px; display: flex; gap: 8px; align-items: center; background: #fff; color: var(--ink-2); cursor: pointer; text-align: left; }
+  .stage-pick button.on { border-color: var(--green-600); background: var(--green-50, #eef6f1); color: var(--green-800); }
+  .stage-pick button.past { color: var(--green-700); }
+  .stage-pick button svg.lucide { width: 16px; height: 16px; flex: none; }
+  .stage-pick button:focus-visible { outline: 2px solid var(--green-600); outline-offset: 2px; }
+  input[type=range].wk-range { width: 100%; accent-color: var(--green-600); margin: 12px 0 4px; height: 28px; }
+  .use { display: flex; align-items: center; gap: 8px; min-width: 110px; }
+  .use .progress { flex: 1; }
+  .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 14px; }
+  .wk-pay { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line-2); }
+  .wk-pay:last-child { border-bottom: 0; }
+  .money-big .u { font-size: 14px; color: var(--ink-3); font-weight: 600; }
 }
