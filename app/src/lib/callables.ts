@@ -68,3 +68,4 @@ export const waitOf = (e: unknown): number => Number((e as { details?: { seconds
 export const saveFamily = fn<{ id?: string; family: import('../staff/family').FamilyInput }, { id: string }>('saveFamily');
 export const getFamily = fn<{ id: string }, import('../staff/family').FamilyFull>('getFamily');
 export const deleteFamily = fn<{ id: string; reason: string }, Ok>('deleteFamily');
+export const setFollowUp = fn<{ id: string; kind: import('../staff/family').GapKey; pid?: string | null; follow: import('../staff/family').Follow }, Ok>('setFollowUp');

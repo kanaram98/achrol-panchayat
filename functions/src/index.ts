@@ -13,4 +13,4 @@ export {
 } from './triggers.js';
 export { dailyCleanup } from './cleanup.js';
 export { complaintReport } from './reports.js';
-export { saveFamily, getFamily, deleteFamily } from './families.js';
+export { saveFamily, getFamily, deleteFamily, setFollowUp } from './families.js';

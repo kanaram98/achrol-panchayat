@@ -45,6 +45,8 @@ export const routes: RouteObject[] = [
         children: [
           { index: true, lazy: page(() => import('./staff/pages/Index')) },
           { path: 'dashboard', lazy: page(() => import('./staff/pages/Dashboard')) },
+          { path: 'dashboard/village', lazy: page(() => import('./staff/pages/DashVillage')) },
+          { path: 'dashboard/gaps', lazy: page(() => import('./staff/pages/DashGaps')) },
           { path: 'complaints', lazy: page(() => import('./staff/pages/Complaints')) },
           { path: 'complaints/:number', lazy: page(() => import('./staff/pages/ComplaintDetail')) },
           { path: 'mine', lazy: page(() => import('./staff/pages/Mine')) },

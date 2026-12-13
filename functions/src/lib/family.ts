@@ -260,3 +260,33 @@ export function changeText(a: FamilyInput | null, b: FamilyInput): string {
   else if (JSON.stringify(a.members) !== JSON.stringify(b.members)) out.push('सदस्य');
   return out.length ? `बदला: ${out.join(', ')}` : 'सेव किया (कोई बदलाव नहीं)';
 }
+
+const GAP_HI: Record<GapKey, string> = {
+  'pension.old': 'वृद्धावस्था पेंशन', 'pension.widow': 'विधवा पेंशन', 'pension.disabled': 'दिव्यांग पेंशन',
+  card: 'राशन कार्ड', house: 'PM आवास', jobcard: 'जॉब कार्ड', toilet: 'शौचालय', tap: 'नल कनेक्शन', lpg: 'गैस कनेक्शन', power: 'बिजली',
+};
+const FOLLOW_HI: Record<Follow, string> = { none: 'अभी कुछ नहीं', applied: 'आवेदन करवाया', sanctioned: 'स्वीकृत' };
+
+/**
+ * The family with the follow-up of one gap changed, or null when that gap is not open for it
+ * (the person or the gap is gone, or "sanctioned" for a gap that only has applied / not).
+ * Job card and facility gaps keep the follow-up in the value itself: "applied" or "no".
+ */
+export function withFollow(f: FamilyInput, kind: GapKey, pid: string | null, follow: Follow): FamilyInput | null {
+  if (kind.startsWith('pension.')) {
+    const i = f.members.findIndex((m) => m.id === pid);
+    if (i < 0 || pensionGap(f.members[i]) !== kind) return null;
+    const members = f.members.slice();
+    members[i] = { ...members[i], follow };
+    return { ...f, members };
+  }
+  if (!summarise(f).gaps.includes(kind)) return null;
+  if (kind === 'card') return { ...f, cardFollow: follow };
+  if (kind === 'house') return { ...f, houseFollow: follow };
+  if (follow === 'sanctioned') return null;
+  const v: Yna = follow === 'applied' ? 'applied' : 'no';
+  return kind === 'jobcard' ? { ...f, jobCard: v } : { ...f, [kind]: v } as FamilyInput;
+}
+
+export const followChangeText = (kind: GapKey, name: string | null, follow: Follow) =>
+  `फॉलो-अप: ${GAP_HI[kind]}${name ? ` (${name})` : ''} → ${FOLLOW_HI[follow]}`;
