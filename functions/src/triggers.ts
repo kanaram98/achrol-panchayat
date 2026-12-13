@@ -60,13 +60,14 @@ export const onNoticeWritten = onDocumentWrittenWithAuthContext({ document: 'not
 
 const CONTENT: Record<string, string> = {
   schemes: 'योजना', contacts: 'संपर्क', team: 'टीम कार्ड', works: 'विकास कार्य', gallery: 'गैलरी फोटो',
-  polls: 'मतदान', services: 'कार्यालय सेवा', links: 'पोर्टल लिंक', budgets: 'बजट',
+  polls: 'मतदान', services: 'कार्यालय सेवा', links: 'पोर्टल लिंक', budgets: 'बजट', wards: 'वार्ड',
 };
 
 /** Fields whose change is worth naming in the log ("पता, मिलने का समय"). */
 const FIELD_HI: Record<string, string> = {
   photoPath: 'फोटो', address: 'पता', showAddress: 'पता दिखाना', showPhone: 'नंबर दिखाना', hours: 'मिलने का समय',
   message: 'संदेश', progress: 'प्रगति', status: 'स्थिति', title: 'नाम', name: 'नाम', amount: 'लागत', outcome: 'फैसला',
+  areas: 'मोहल्ले', records: 'रिकॉर्ड के आंकड़े', facilities: 'सुविधाएं',
 };
 
 function changed(before: DocumentData, after: DocumentData): string {
@@ -113,3 +114,4 @@ export const onPollsWritten = contentTrigger('polls');
 export const onServicesWritten = contentTrigger('services');
 export const onLinksWritten = contentTrigger('links');
 export const onBudgetsWritten = contentTrigger('budgets');
+export const onWardsWritten = contentTrigger('wards');

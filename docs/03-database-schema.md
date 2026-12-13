@@ -361,6 +361,17 @@ Anonymous complaint entries never contain a name or number.
 
 ---
 
+## Village register (panchayat only)
+
+Readable only by the Pradhan and members with `families.manage`; never by villagers. No full Aadhaar, Jan Aadhaar or ration card numbers (last 4 digits only), no card photos, no caste or religion.
+
+- **`wards/{n}`**: `{ areas, records: { families, population }, facilities: [{ kind, count, bad, note }], updatedAt, updatedBy }`. Written by members (rules check the shape and the stamp).
+- **`families/{id}`** (server-written): `{ ward, house, houseKey, mohalla, head, size, male, female, ration, jobCard, jobDays, houseType, toilet, tap, lpg, power, gaps[], gapCount, gapPeople[{ pid, name, age, kind, follow }], follow, consent: { at, by }, createdAt, createdBy, updatedAt, updatedBy }`. `ration`: aay, bpl, sbpl, nfsa, apl, none. Facilities: yes, no, applied.
+- **`families/{id}/private/detail`** (server only, read through `getFamily`): `{ phone, janAadhaar4, rationLast4, members: [{ id, name, rel, sex, age, aadhaar4, widow, disabled, pension, follow, note }], history: [{ at, by, text }] }`.
+- **`stats/village`** (server-written): counts per ward under `w.<n>`: `fam, ppl, male, female, job, jobDays, gapFam, ration.<cat>, house.<type>, has.<facility>, gap.<kind>`. Kept by `saveFamily` / `deleteFamily` as the difference between the old and new family, so the wards page and dashboards read one document.
+
+Scheme gaps: a member aged 60+, widowed or disabled with no pension; no ration card; kutcha house without PM Awas; BPL/AAY/State BPL family without a job card; no toilet, tap, gas or electricity.
+
 ## Cloud Storage paths
 
 | Path | Contents | Read | Write |
