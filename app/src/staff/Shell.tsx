@@ -4,7 +4,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { Link, Navigate, NavLink, Outlet, useLocation, useNavigate, useOutletContext } from 'react-router';
 import {
   Archive, ArrowLeft, ClipboardList, CircleUserRound, FileChartColumn, Files, History, Inbox, LayoutDashboard,
-  House, LogOut, Megaphone, Menu, Repeat, ShieldAlert, UserCog, Vote,
+  House, LogOut, Map as MapIcon, Megaphone, Menu, Repeat, ShieldAlert, UserCog, Vote,
 } from 'lucide-react';
 import { setLang, useLang } from '../lib/i18n';
 import { useBox } from '../lib/data';
@@ -27,6 +27,13 @@ function menuFor(me: Member, L: LFn, counts: { fresh: number; mine: number; boxO
   if (has('box.control')) items.push({ to: '/staff/box', icon: <Archive />, label: L('शिकायत पेटी', 'Complaint box'), short: L('पेटी', 'Box'), open: counts.boxOpen });
   if (has('notices.post')) items.push({ to: '/staff/notices', icon: <Megaphone />, label: L('सूचनाएं', 'Notices') });
   if (has('reports.view')) items.push({ to: '/staff/report', icon: <FileChartColumn />, label: L('ग्राम सभा रिपोर्ट', 'Gram Sabha report'), short: L('रिपोर्ट', 'Report') });
+  const villageGroup = L('गांव', 'Village');
+  if (has('families.manage')) {
+    items.push(
+      { to: '/staff/wards', icon: <MapIcon />, label: L('वार्ड', 'Wards'), group: villageGroup },
+      { to: '/staff/families', icon: <House />, label: L('परिवार रजिस्टर', 'Family register'), short: L('परिवार', 'Families'), group: villageGroup },
+    );
+  }
   const content = L('सामग्री', 'Content');
   if (has('content.edit')) items.push({ to: '/staff/content', icon: <Files />, label: L('योजनाएं, कार्य, गैलरी…', 'Schemes, works, gallery…'), group: content });
   if (has('polls.manage')) items.push({ to: '/staff/polls', icon: <Vote />, label: L('मतदान', 'Polls'), group: content });
@@ -50,6 +57,7 @@ export function permText(me: Member, L: LFn): string {
     'content.edit': L('सामग्री संपादन', 'edit content'),
     'polls.manage': L('मतदान संभालना', 'manage polls'),
     'reports.view': L('रिपोर्ट देखना', 'view reports'),
+    'families.manage': L('परिवार रजिस्टर', 'family register'),
   };
   const list = (Object.keys(names) as Perm[]).filter((p) => me.perms?.[p]).map((p) => names[p]);
   if (me.role === 'ward') list.unshift(L('सभी नाम वाली शिकायतें देखना · सौंपी गई शिकायत अपडेट करना', 'see named complaints · update assigned ones'));

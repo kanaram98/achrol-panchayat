@@ -23,6 +23,7 @@ Stored per member as `members/{uid}.perms`, a map of `permission → true`. The 
 | `content.edit` | Edit schemes, contacts, development works, gallery, village info, and team cards of people **without** a login |
 | `polls.manage` | Create, open and close polls |
 | `reports.view` | Dashboard statistics and Gram Sabha report export |
+| `families.manage` | Village register: ward details, add and edit families (survey). Panchayat only: villagers never see it. Deleting a family stays with the Pradhan. |
 
 **Never grantable (Pradhan only):**
 - delete anything (complaints, notices, content, media, members)

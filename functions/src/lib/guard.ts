@@ -2,8 +2,8 @@
 import type { CallableRequest } from 'firebase-functions/v2/https';
 import { db, fail } from './app.js';
 
-export type Perm = 'notices.post' | 'box.control' | 'complaints.assign' | 'content.edit' | 'polls.manage' | 'reports.view';
-export const PERMS: Perm[] = ['notices.post', 'box.control', 'complaints.assign', 'content.edit', 'polls.manage', 'reports.view'];
+export type Perm = 'notices.post' | 'box.control' | 'complaints.assign' | 'content.edit' | 'polls.manage' | 'reports.view' | 'families.manage';
+export const PERMS: Perm[] = ['notices.post', 'box.control', 'complaints.assign', 'content.edit', 'polls.manage', 'reports.view', 'families.manage'];
 
 export interface Member {
   name: string;

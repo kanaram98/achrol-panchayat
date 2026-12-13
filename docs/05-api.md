@@ -166,6 +166,16 @@ Every staff callable that changes something writes one `activity` entry.
 
 ---
 
+### Family register
+
+| Callable | Auth | Input | Effect |
+|---|---|---|---|
+| `saveFamily` | perm:`families.manage` | `{ id?, family }` (ward, house, head, mobile, last-4 Jan Aadhaar / ration card, ration category, job card, house and facilities, members with age, sex, last-4 Aadhaar, widow/disabled, pension and follow-up, `consent: true`) | Checks everything, refuses a second family with the same ward + house (`family-exists`), writes `families/{id}` (summary with scheme gaps) and `families/{id}/private/detail`, applies the change to the counts in `stats/village`, logs `family.create` / `family.update` with what changed. |
+| `getFamily` | perm:`families.manage` | `{ id }` | Returns summary, detail and the last 15 changes. Logs `family.view`: the private detail is readable only this way. |
+| `deleteFamily` | pradhan | `{ id, reason }` | Deletes both docs, takes the family out of `stats/village`, logs `family.delete`. |
+
+Ward facts (`wards/{n}`: areas, record counts, facilities) are written directly by members with `families.manage`; `onWardsWritten` logs the change.
+
 ## Triggers & scheduled jobs
 
 | Name | Type | What it does |

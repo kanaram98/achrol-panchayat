@@ -3,8 +3,8 @@ import type { Timestamp } from 'firebase/firestore';
 import type { I18n } from '../types';
 import type { ComplaintCategory } from '../lib/callables';
 
-export type Perm = 'notices.post' | 'box.control' | 'complaints.assign' | 'content.edit' | 'polls.manage' | 'reports.view';
-export const PERMS: Perm[] = ['notices.post', 'box.control', 'complaints.assign', 'content.edit', 'polls.manage', 'reports.view'];
+export type Perm = 'notices.post' | 'box.control' | 'complaints.assign' | 'content.edit' | 'polls.manage' | 'reports.view' | 'families.manage';
+export const PERMS: Perm[] = ['notices.post', 'box.control', 'complaints.assign', 'content.edit', 'polls.manage', 'reports.view', 'families.manage'];
 export type Role = 'pradhan' | 'staff' | 'ward';
 
 export interface Member {

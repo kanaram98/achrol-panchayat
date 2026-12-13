@@ -3,7 +3,7 @@
 import { Fragment, useMemo, useState, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import {
-  Archive, Bot, CircleUserRound, Download, Eye, EyeOff, Files, Inbox, Lock, Megaphone, MessageSquareWarning, ShieldCheck, Users, Vote,
+  Archive, Bot, CircleUserRound, Download, Eye, EyeOff, Files, House, Inbox, Lock, Megaphone, MessageSquareWarning, ShieldCheck, Users, Vote,
 } from 'lucide-react';
 import { collection, limit, orderBy, query, Timestamp, where, type QueryConstraint } from 'firebase/firestore';
 import { db } from '../../lib/firebase';
@@ -22,9 +22,9 @@ import { PERMS, type Activity as Act } from '../types';
 const PAGE = 50;
 const DAY = 86_400_000;
 const CONTENT = ['schemes', 'contacts', 'team', 'works', 'gallery', 'services', 'links', 'budgets', 'polls'];
-type Kind = 'all' | 'complaint' | 'content' | 'notice' | 'box' | 'member';
+type Kind = 'all' | 'complaint' | 'content' | 'notice' | 'box' | 'member' | 'family';
 const TYPES: Record<Exclude<Kind, 'all'>, string[]> = {
-  complaint: ['complaint'], content: CONTENT, notice: ['notice'], box: ['box'], member: ['member'],
+  complaint: ['complaint'], content: CONTENT, notice: ['notice'], box: ['box'], member: ['member'], family: ['family', 'wards'],
 };
 const NOBODY = '__villager';   // villager and system entries have no uid
 const COMPLAINT_NO = /(ACH-\d{4}-\d{4,6})/;
@@ -68,6 +68,7 @@ function Log() {
     { k: 'notice', icon: <Megaphone />, label: L('सूचना', 'Notices') },
     { k: 'box', icon: <Inbox />, label: L('पेटी', 'Box') },
     { k: 'member', icon: <Users />, label: L('सदस्य', 'Members') },
+    { k: 'family', icon: <House />, label: L('परिवार रजिस्टर', 'Family register') },
   ];
   const pick = (f: () => void) => { f(); setMax(PAGE); };
 
@@ -176,6 +177,7 @@ function Entry({ a, time }: { a: Act; time: string }) {
         : a.target.type === 'notice' ? [<Megaphone />, L('सूचना', 'Notice')]
           : a.target.type === 'box' ? [<Inbox />, L('शिकायत पेटी', 'Complaint box')]
             : a.target.type === 'member' ? [<Users />, L('सदस्य', 'Member')]
+            : a.target.type === 'family' || a.target.type === 'wards' ? [<House />, L('परिवार रजिस्टर', 'Family register')]
               : a.target.type === 'polls' ? [<Vote />, L('मतदान', 'Poll')]
                 : [<Files />, L('सामग्री', 'Content')];
   const nobody = !a.actor.uid;

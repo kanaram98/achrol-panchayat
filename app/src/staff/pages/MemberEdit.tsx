@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import {
-  Archive, ArrowLeft, Briefcase, ChartColumn, Crown, FilePen, Info, KeyRound, MapPin, Megaphone, Phone, Power,
+  Archive, ArrowLeft, Briefcase, House, ChartColumn, Crown, FilePen, Info, KeyRound, MapPin, Megaphone, Phone, Power,
   Save, Smartphone, Trash2, UserPlus, UserRound, Vote,
 } from 'lucide-react';
 import { useLang } from '../../lib/i18n';
@@ -27,6 +27,7 @@ function permInfo(L: LFn): Record<Perm, { icon: ReactNode; tone: string; name: s
     'content.edit': { icon: <FilePen />, tone: 'gold', name: L('सामग्री संपादन', 'Edit content'), sub: L('योजनाएं, विकास कार्य, गैलरी, संपर्क, गांव की जानकारी', 'schemes, works, gallery, contacts, village information') },
     'polls.manage': { icon: <Vote />, tone: '', name: L('मतदान चलाना', 'Run polls'), sub: L('मतदान बनाना, शुरू और बंद करना', 'create, start and close polls') },
     'reports.view': { icon: <ChartColumn />, tone: 'blue', name: L('डैशबोर्ड व ग्राम सभा रिपोर्ट', 'Dashboard & Gram Sabha report') },
+    'families.manage': { icon: <House />, tone: 'gold', name: L('परिवार रजिस्टर', 'Family register'), sub: L('वार्ड जानकारी, परिवार जोड़ना/बदलना, सर्वे · आधार के केवल आख़िरी 4 अंक · परिवार हटाना केवल प्रधान', 'ward details, add/edit families, survey · last 4 Aadhaar digits only · only the Pradhan deletes') },
   };
 }
 

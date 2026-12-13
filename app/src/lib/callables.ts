@@ -63,3 +63,8 @@ export function reasonOf(e: unknown): string {
 }
 /** Seconds to wait, for "resend-too-soon". */
 export const waitOf = (e: unknown): number => Number((e as { details?: { seconds?: number } })?.details?.seconds ?? 30);
+
+// ---------- village register (perm families.manage; delete Pradhan only) ----------
+export const saveFamily = fn<{ id?: string; family: import('../staff/family').FamilyInput }, { id: string }>('saveFamily');
+export const getFamily = fn<{ id: string }, import('../staff/family').FamilyFull>('getFamily');
+export const deleteFamily = fn<{ id: string; reason: string }, Ok>('deleteFamily');

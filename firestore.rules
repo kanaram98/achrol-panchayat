@@ -50,6 +50,12 @@ service cloud.firestore {
         // a card can only point at a photo in its own folder
         && (d.get('photoPath', null) == null || d.photoPath.matches('public/team/' + id + '/[^/]+'));
     }
+    function validWard(d) {
+      return d.keys().hasOnly(['areas', 'records', 'facilities', 'updatedAt', 'updatedBy'])
+        && d.areas is string && d.areas.size() <= 300
+        && d.records is map && d.records.keys().hasOnly(['families', 'population'])
+        && d.facilities is list && d.facilities.size() <= 20;
+    }
     // What a person may change on their own card. Name, designation, ward, mobile,
     // group, order and the login link stay with the Pradhan.
     function selfEditOnly() {
@@ -130,6 +136,26 @@ service cloud.firestore {
       allow read: if isMember();            // counts for the dashboard
       allow write: if false;
       match /{sub}/{doc} { allow read, write: if false; }   // filers, devices: never readable
+    }
+
+    // ---------- village register: panchayat only, never villagers ----------
+    // Ward facts are edited directly (logged by onWardsWritten). Families are written only by the
+    // saveFamily / deleteFamily callables; the private detail is read only through getFamily,
+    // which logs the view.
+    match /wards/{n} {
+      allow read: if can('families.manage');
+      allow create, update: if can('families.manage') && stamped(request.resource.data)
+        && validWard(request.resource.data);
+      allow delete: if false;
+    }
+    match /families/{id} {
+      allow read: if can('families.manage');
+      allow write: if false;
+      match /private/{doc} { allow read, write: if false; }
+    }
+    match /stats/village {
+      allow read: if can('families.manage');
+      allow write: if false;
     }
 
     // ---------- audit log ----------

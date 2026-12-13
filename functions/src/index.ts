@@ -9,7 +9,8 @@ export { upsertMember, setMemberActive, deleteMember, transferPradhan } from './
 export { registerDevice } from './devices.js';
 export {
   onNoticeWritten, onSchemesWritten, onContactsWritten, onTeamWritten, onWorksWritten, onGalleryWritten,
-  onPollsWritten, onServicesWritten, onLinksWritten, onBudgetsWritten,
+  onPollsWritten, onServicesWritten, onLinksWritten, onBudgetsWritten, onWardsWritten,
 } from './triggers.js';
 export { dailyCleanup } from './cleanup.js';
 export { complaintReport } from './reports.js';
+export { saveFamily, getFamily, deleteFamily } from './families.js';

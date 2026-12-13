@@ -9,6 +9,7 @@ import { initializeApp } from 'firebase-admin/app';
 import { getFirestore, Timestamp, type WriteBatch } from 'firebase-admin/firestore';
 import { getStorage } from 'firebase-admin/storage';
 import { getAuth } from 'firebase-admin/auth';
+import { villageSeed } from './seed-families.js';
 
 const PROJECT = 'demo-achrol-panchayat';
 process.env.FIRESTORE_EMULATOR_HOST ??= '127.0.0.1:8080';
@@ -483,12 +484,12 @@ const polls = [
 
 // ---------- members (people who log in) ----------
 // Each member's id is their Auth uid; their Team card links back with memberUid.
-type Perm = 'notices.post' | 'box.control' | 'complaints.assign' | 'content.edit' | 'polls.manage' | 'reports.view';
+type Perm = 'notices.post' | 'box.control' | 'complaints.assign' | 'content.edit' | 'polls.manage' | 'reports.view' | 'families.manage';
 interface SeedMember { uid: string; teamId: string; role: 'pradhan' | 'staff' | 'ward'; perms: Perm[] }
 const seedMembers: SeedMember[] = [
   { uid: 'u-pradhan', teamId: 't1', role: 'pradhan', perms: [] },
-  { uid: 'u-ramesh', teamId: 't3', role: 'staff', perms: ['notices.post', 'box.control', 'content.edit'] },
-  { uid: 'u-vikas', teamId: 't4', role: 'staff', perms: ['content.edit'] },
+  { uid: 'u-ramesh', teamId: 't3', role: 'staff', perms: ['notices.post', 'box.control', 'content.edit', 'families.manage'] },
+  { uid: 'u-vikas', teamId: 't4', role: 'staff', perms: ['content.edit', 'families.manage'] },
   ...wardNames.map((_, i) => ({ uid: `u-ward-${i + 1}`, teamId: `t${8 + i}`, role: 'ward' as const, perms: [] as Perm[] })),
 ];
 const members = seedMembers.map((s) => {
@@ -654,7 +655,7 @@ async function seedAuthUsers(): Promise<number> {
 
 async function main() {
   for (const c of ['settings', 'notices', 'schemes', 'contacts', 'team', 'works', 'budgets', 'gallery', 'services', 'links', 'polls',
-    'members', 'complaints', 'boxSessions', 'activity', 'counters', 'otp', 'otpDevices']) {
+    'members', 'complaints', 'boxSessions', 'activity', 'counters', 'otp', 'otpDevices', 'wards', 'families', 'stats']) {
     await clear(c);
   }
   const userCount = await seedAuthUsers();
@@ -692,6 +693,18 @@ async function main() {
   withId('boxSessions', sessions);
   put(`counters/complaints-${thisYear}`, { seq: Math.max(...c.map((x) => x.seq)) });
   activity.forEach((a, i) => put(`activity/a${String(i + 1).padStart(3, '0')}`, a));
+
+  // village register (panchayat only)
+  const register = villageSeed();
+  register.wards.forEach((w, i) => put(`wards/${i + 1}`, { ...w, updatedAt: at(-20), updatedBy: 'seed' }));
+  for (const f of register.families) {
+    const raw = at(-f.daysAgo, 9 + (f.daysAgo % 8), (f.daysAgo * 7) % 60);
+    const when = raw.toMillis() > now.getTime() - 60_000 ? Timestamp.fromMillis(now.getTime() - 3_600_000) : raw;
+    const by = { uid: f.by, name: memberName(f.by) };
+    put(`families/${f.id}`, { ...f.summary, createdAt: when, createdBy: by, updatedAt: when, updatedBy: by, consent: { at: when, by: by.name } });
+    put(`families/${f.id}/private/detail`, { ...f.detail, history: [{ at: when.toMillis(), by: by.name, text: `जोड़ा (${f.input.members.length} सदस्य)` }], updatedAt: when, updatedBy: by });
+  }
+  put('stats/village', { w: register.stats, updatedAt: nowTs });
 
   for (const b of batches) await b.commit();
   console.log(`Seeded ${n} documents, ${userCount} staff logins and ${photoCount} photos into ${PROJECT} (box ${boxClosed ? 'closed' : 'open'}).`);
