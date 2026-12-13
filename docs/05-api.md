@@ -151,7 +151,7 @@ Villager: subscribes the token to `all` and `ward-{n}` (unsubscribes from the pr
 
 | Function | Auth | Input | Effect |
 |---|---|---|---|
-| `complaintReport` | perm:`reports.view` | `{ from: ms, to: ms }` (at most 400 days) | Read-only. Every complaint created in the period, anonymous ones included, as `{ number, ward, category, status, createdAt, resolvedAt, rejectReason }`: no description, name, phone, photo or location. Up to 5,000 rows (`truncated` if more). No activity entry. |
+| `complaintReport` | perm:`reports.view` | `{ from: ms, to: ms, open? }` (at most 400 days) | Read-only. Every complaint created in the period, anonymous ones included, as `{ number, ward, category, status, anonymous, assigneeUid, assigneeName, createdAt, resolvedAt, rejectReason }`: no description, name, phone, photo or location. Up to 5,000 rows (`truncated` if more). With `open: true` also `open`: every complaint still new / assigned / in progress, whenever filed, oldest first (the complaints dashboard). No activity entry. |
 
 ### Members
 

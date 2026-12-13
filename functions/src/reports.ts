@@ -16,32 +16,52 @@ export interface ReportRow {
   ward: number;
   category: string;
   status: string;
+  anonymous: boolean;
+  assigneeUid: string | null;
+  assigneeName: string | null;
   createdAt: number;
   resolvedAt: number | null;
   rejectReason: string | null;
 }
 
-export const complaintReport = onCall<{ from: number; to: number }>(callableOptions, async (req) => {
+const OPEN = ['new', 'assigned', 'in_progress'];
+
+function rowOf(c: FirebaseFirestore.DocumentData): ReportRow {
+  return {
+    number: c.number,
+    ward: c.ward,
+    category: c.category,
+    status: c.status,
+    anonymous: c.anonymous === true,
+    assigneeUid: c.assigneeUid ?? null,
+    assigneeName: c.assigneeName ?? null,
+    createdAt: (c.createdAt as Timestamp).toMillis(),
+    resolvedAt: c.status === 'resolved' ? (c.resolution?.at as Timestamp | undefined)?.toMillis() ?? null : null,
+    rejectReason: c.status === 'rejected' ? c.rejection?.reason ?? null : null,
+  };
+}
+
+/**
+ * Complaints created in the period (reports and the complaints dashboard). With open: true it
+ * also returns every complaint still open, whenever it was filed (the dashboard's 7+ days list).
+ */
+export const complaintReport = onCall<{ from: number; to: number; open?: boolean }>(callableOptions, async (req) => {
   await requirePerm(req, 'reports.view');
-  const { from, to } = req.data ?? {};
+  const { from, to, open } = req.data ?? {};
   if (!Number.isFinite(from) || !Number.isFinite(to) || from >= to || to - from > MAX_DAYS * DAY) fail('invalid-argument', 'invalid-input');
-  const snap = await db.collection('complaints')
-    .where('createdAt', '>=', Timestamp.fromMillis(from))
-    .where('createdAt', '<', Timestamp.fromMillis(to))
-    .orderBy('createdAt', 'asc')
-    .limit(MAX_ROWS + 1)
-    .get();
-  const rows: ReportRow[] = snap.docs.slice(0, MAX_ROWS).map((d) => {
-    const c = d.data();
-    return {
-      number: c.number,
-      ward: c.ward,
-      category: c.category,
-      status: c.status,
-      createdAt: (c.createdAt as Timestamp).toMillis(),
-      resolvedAt: c.status === 'resolved' ? (c.resolution?.at as Timestamp | undefined)?.toMillis() ?? null : null,
-      rejectReason: c.status === 'rejected' ? c.rejection?.reason ?? null : null,
-    };
-  });
-  return { rows, truncated: snap.size > MAX_ROWS };
+  const [snap, openSnap] = await Promise.all([
+    db.collection('complaints')
+      .where('createdAt', '>=', Timestamp.fromMillis(from))
+      .where('createdAt', '<', Timestamp.fromMillis(to))
+      .orderBy('createdAt', 'asc')
+      .limit(MAX_ROWS + 1)
+      .get(),
+    open === true ? db.collection('complaints').where('status', 'in', OPEN).limit(MAX_ROWS).get() : null,
+  ]);
+  const rows = snap.docs.slice(0, MAX_ROWS).map((d) => rowOf(d.data()));
+  return {
+    rows,
+    truncated: snap.size > MAX_ROWS,
+    ...(openSnap ? { open: openSnap.docs.map((d) => rowOf(d.data())).sort((a, b) => a.createdAt - b.createdAt) } : {}),
+  };
 });

@@ -65,6 +65,11 @@ export function useMe(): Member {
 
 export const isPradhan = (m: Member) => m.role === 'pradhan';
 export const can = (m: Member, p: Perm) => m.role === 'pradhan' || m.perms?.[p] === true;
+// Dashboards: each tab for those who may open it; the summary shows the sections they may see.
+export const canComplaintDash = (m: Member) => can(m, 'reports.view');
+export const canWorksDash = (m: Member) => can(m, 'works.manage') || can(m, 'budget.manage');
+export const canVillageDash = (m: Member) => can(m, 'families.manage');
+export const canSummary = (m: Member) => canComplaintDash(m) || canWorksDash(m) || canVillageDash(m);
 /** Assign/reject a complaint: anonymous ones are the Pradhan's alone. */
 export const canAssign = (m: Member, anonymous: boolean) => (anonymous ? isPradhan(m) : can(m, 'complaints.assign'));
 
@@ -72,7 +77,8 @@ export const logout = () => { setStaffHint(null); return signOut(auth); };
 
 /** Where a member lands after signing in. */
 export function homeOf(m: Member): string {
-  if (isPradhan(m) || can(m, 'complaints.assign')) return '/staff/dashboard';
+  if (canComplaintDash(m)) return '/staff/dashboard';
+  if (can(m, 'complaints.assign')) return '/staff/complaints';
   if (m.role === 'ward') return '/staff/mine';
   const first = ([
     ['notices.post', '/staff/notices'], ['box.control', '/staff/box'], ['content.edit', '/staff/content'],

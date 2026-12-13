@@ -28,17 +28,85 @@ export default function DashVillage() {
   return <Village />;
 }
 
-function Village() {
-  const L = useL();
+/** Village totals for the tiles and the ration chart (this page and the summary page). */
+export function useVillageSummary() {
   const village = useVillage().data;
   const wards = useWards();
   const stats = useVillageStats();
-  const [sort, setSort] = useState<{ col: Col; desc: boolean }>({ col: 'ward', desc: false });
-
   const total = villageTotal(stats.data);
   const fam = total.fam ?? 0;
   const added = useAddedSince(7, stats.data ? fam : undefined);
   const count = village?.wardCount ?? 11;
+  const records = Array.from({ length: count }, (_, k) => wards.data.find((w) => w.id === String(k + 1))?.records.families ?? 0).reduce((t, n) => t + n, 0);
+  const ration = RATIONS.filter((r) => r !== 'none').map((r) => ({ r, n: total.ration?.[r] ?? 0 })).sort((a, b) => b.n - a.n);
+  const noCard = total.ration?.none ?? 0;
+  return {
+    loading: (wards.loading && !wards.data.length) || (stats.loading && !stats.data),
+    wards, stats, total, fam, added, count, records, poor: poorOf(total), job: total.job ?? 0,
+    ration, noCard, rationMax: Math.max(1, noCard, ...ration.map((x) => x.n)),
+  };
+}
+type VS = ReturnType<typeof useVillageSummary>;
+
+/** Surveyed, people, BPL/AAY and job cards. */
+export function VillageTiles({ v }: { v: VS }) {
+  const L = useL();
+  const { fam, records, added, total, poor, job } = v;
+  return (
+    <section className="grid g-2 d-g-4" style={{ marginBottom: 20 }} id="dv-stats">
+      <div className="card stat">
+        <div className="label"><ClipboardCheck />{L('सर्वे हो चुका', 'Surveyed')}</div>
+        <div className="num" data-v={fam}>{num(fam)} <span className="small muted">/ {num(records)}</span></div>
+        <div className="progress" style={{ marginTop: 8 }} role="progressbar" aria-valuenow={pct(fam, records)} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${Math.min(100, pct(fam, records))}%` }} /></div>
+        <div className="delta">{L(`${pct(fam, records)}% परिवार`, `${pct(fam, records)}% of families`)}{added != null && L(` · पिछले 7 दिन +${num(added)}`, ` · +${num(added)} in 7 days`)}</div>
+      </div>
+      <div className="card stat">
+        <div className="label"><UsersRound />{L('दर्ज लोग', 'People recorded')}</div>
+        <div className="num" data-v={total.ppl ?? 0}>{num(total.ppl ?? 0)}</div>
+        <div className="delta">{L(`पुरुष ${num(total.male ?? 0)} · महिला ${num(total.female ?? 0)}`, `Men ${num(total.male ?? 0)} · women ${num(total.female ?? 0)}`)}</div>
+      </div>
+      <div className="card stat">
+        <div className="label"><Wheat />{L('BPL / AAY / राज्य BPL', 'BPL / AAY / State BPL')}</div>
+        <div className="num" data-v={poor}>{num(poor)}</div>
+        <div className="delta">{L(`सर्वे हुए परिवारों का ${pct(poor, fam)}%`, `${pct(poor, fam)}% of surveyed families`)}</div>
+      </div>
+      <div className="card stat">
+        <div className="label"><IdCard />{L('मनरेगा जॉब कार्ड', 'MGNREGA job cards')}</div>
+        <div className="num" data-v={job}>{num(job)}</div>
+        <div className="delta">{L(`${pct(job, fam)}% परिवार`, `${pct(job, fam)}% of families`)}{job ? L(` · औसत ${Math.round((total.jobDays ?? 0) / job)} दिन काम`, ` · ${Math.round((total.jobDays ?? 0) / job)} days of work on average`) : ''}</div>
+      </div>
+    </section>
+  );
+}
+
+/** Ration cards by category, with the families that have none. */
+export function RationCard({ v }: { v: VS }) {
+  const L = useL();
+  const { ration, rationMax, noCard } = v;
+  return (
+    <div className="card" id="dv-ration">
+      <div className="row-between" style={{ marginBottom: 10 }}><div className="bold">{L('राशन कार्ड — श्रेणी अनुसार', 'Ration cards by category')}</div><span className="subtle">{L('परिवार', 'families')}</span></div>
+      {ration.map(({ r, n }) => (
+        <div key={r} className="meter-row" data-r={r} title={`${rationText(r, L)}: ${n}`}>
+          <span className="l">{rationText(r, L)}</span>
+          <div className="progress"><i style={{ width: `${(n / rationMax) * 100}%` }} /></div>
+          <span className="v">{num(n)}</span>
+        </div>
+      ))}
+      <div className="meter-row" data-r="none" title={`${rationText('none', L)}: ${noCard}`}>
+        <Link className="l semi" style={{ color: 'var(--terracotta-600)' }} to="/staff/dashboard/gaps?gap=card">{L('कोई कार्ड नहीं →', 'No card →')}</Link>
+        <div className="progress"><i style={{ width: `${(noCard / rationMax) * 100}%`, background: 'var(--terracotta-600)' }} /></div>
+        <span className="v" style={{ color: 'var(--terracotta-600)' }}>{num(noCard)}</span>
+      </div>
+    </div>
+  );
+}
+
+function Village() {
+  const L = useL();
+  const v = useVillageSummary();
+  const { wards, stats, total, fam, count, records, poor, job, noCard } = v;
+  const [sort, setSort] = useState<{ col: Col; desc: boolean }>({ col: 'ward', desc: false });
 
   const rows = useMemo(() => Array.from({ length: count }, (_, i) => {
     const n = i + 1;
@@ -51,14 +119,8 @@ function Village() {
     };
   }), [count, stats.data, wards.data]);
 
-  if ((wards.loading && !wards.data.length) || (stats.loading && !stats.data)) return <><DashTabs /><Loading /></>;
+  if (v.loading) return <><DashTabs /><Loading /></>;
 
-  const records = rows.reduce((t, r) => t + r.families, 0);
-  const poor = poorOf(total);
-  const job = total.job ?? 0;
-  const ration = RATIONS.filter((r) => r !== 'none').map((r) => ({ r, n: total.ration?.[r] ?? 0 })).sort((a, b) => b.n - a.n);
-  const noCard = total.ration?.none ?? 0;
-  const rationMax = Math.max(1, noCard, ...ration.map((x) => x.n));
   const kutcha = (total.house?.kutcha ?? 0) + (total.house?.pmay ?? 0);
   const has = [
     ...(['power', 'toilet', 'lpg'] as Facility[]).map((k) => ({ k, label: facilityText(k, L), n: total.has?.[k] ?? 0 })),
@@ -96,46 +158,10 @@ function Village() {
         <button className="btn btn-outline btn-sm" onClick={csv} data-csv><Download />CSV</button>
       </div>
 
-      <section className="grid g-2 d-g-4" style={{ marginBottom: 20 }} id="dv-stats">
-        <div className="card stat">
-          <div className="label"><ClipboardCheck />{L('सर्वे हो चुका', 'Surveyed')}</div>
-          <div className="num" data-v={fam}>{num(fam)} <span className="small muted">/ {num(records)}</span></div>
-          <div className="progress" style={{ marginTop: 8 }} role="progressbar" aria-valuenow={pct(fam, records)} aria-valuemin={0} aria-valuemax={100}><i style={{ width: `${Math.min(100, pct(fam, records))}%` }} /></div>
-          <div className="delta">{L(`${pct(fam, records)}% परिवार`, `${pct(fam, records)}% of families`)}{added != null && L(` · पिछले 7 दिन +${num(added)}`, ` · +${num(added)} in 7 days`)}</div>
-        </div>
-        <div className="card stat">
-          <div className="label"><UsersRound />{L('दर्ज लोग', 'People recorded')}</div>
-          <div className="num" data-v={total.ppl ?? 0}>{num(total.ppl ?? 0)}</div>
-          <div className="delta">{L(`पुरुष ${num(total.male ?? 0)} · महिला ${num(total.female ?? 0)}`, `Men ${num(total.male ?? 0)} · women ${num(total.female ?? 0)}`)}</div>
-        </div>
-        <div className="card stat">
-          <div className="label"><Wheat />{L('BPL / AAY / राज्य BPL', 'BPL / AAY / State BPL')}</div>
-          <div className="num" data-v={poor}>{num(poor)}</div>
-          <div className="delta">{L(`सर्वे हुए परिवारों का ${pct(poor, fam)}%`, `${pct(poor, fam)}% of surveyed families`)}</div>
-        </div>
-        <div className="card stat">
-          <div className="label"><IdCard />{L('मनरेगा जॉब कार्ड', 'MGNREGA job cards')}</div>
-          <div className="num" data-v={job}>{num(job)}</div>
-          <div className="delta">{L(`${pct(job, fam)}% परिवार`, `${pct(job, fam)}% of families`)}{job ? L(` · औसत ${Math.round((total.jobDays ?? 0) / job)} दिन काम`, ` · ${Math.round((total.jobDays ?? 0) / job)} days of work on average`) : ''}</div>
-        </div>
-      </section>
+      <VillageTiles v={v} />
 
       <section className="vd2">
-        <div className="card" id="dv-ration">
-          <div className="row-between" style={{ marginBottom: 10 }}><div className="bold">{L('राशन कार्ड — श्रेणी अनुसार', 'Ration cards by category')}</div><span className="subtle">{L('परिवार', 'families')}</span></div>
-          {ration.map(({ r, n }) => (
-            <div key={r} className="meter-row" data-r={r} title={`${rationText(r, L)}: ${n}`}>
-              <span className="l">{rationText(r, L)}</span>
-              <div className="progress"><i style={{ width: `${(n / rationMax) * 100}%` }} /></div>
-              <span className="v">{num(n)}</span>
-            </div>
-          ))}
-          <div className="meter-row" data-r="none" title={`${rationText('none', L)}: ${noCard}`}>
-            <Link className="l semi" style={{ color: 'var(--terracotta-600)' }} to="/staff/dashboard/gaps?gap=card">{L('कोई कार्ड नहीं →', 'No card →')}</Link>
-            <div className="progress"><i style={{ width: `${(noCard / rationMax) * 100}%`, background: 'var(--terracotta-600)' }} /></div>
-            <span className="v" style={{ color: 'var(--terracotta-600)' }}>{num(noCard)}</span>
-          </div>
-        </div>
+        <RationCard v={v} />
         <div className="card" id="dv-has">
           <div className="row-between" style={{ marginBottom: 10 }}><div className="bold">{L('सुविधाएं — कितने परिवारों के पास', 'Facilities: families that have them')}</div><span className="subtle">{L('परिवार · %', 'families · %')}</span></div>
           {has.map((h) => (

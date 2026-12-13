@@ -24,8 +24,10 @@ Stored per member as `members/{uid}.perms`, a map of `permission → true`. The 
 | `works.manage` | Development works: add and update works (stage, progress, photos, contractor, linked complaints), add payments, show or hide a work from villagers. Removing a payment or a work stays with the Pradhan. |
 | `budget.manage` | Panchayat budget: add money received and other spending (honorarium, power bill, repairs, office), MGNREGA person-days, show or hide the year's budget. Removing an entry stays with the Pradhan. |
 | `polls.manage` | Create, open and close polls |
-| `reports.view` | Dashboard statistics and Gram Sabha report export |
+| `reports.view` | Complaints dashboard (counts incl. anonymous complaints, without their details) and Gram Sabha report export |
 | `families.manage` | Village register: ward details, add and edit families (survey). Panchayat only: villagers never see it. Deleting a family stays with the Pradhan. |
+
+**Dashboards.** Each tab opens for the members who hold its permission: complaints for `reports.view`; works & budget for `works.manage` or `budget.manage` (monthly other spending only with `budget.manage`); village & families and scheme gaps for `families.manage`. The summary tab shows only the numbers and charts of the tabs the member can open. Members with none of these have no dashboard.
 
 **Never grantable (Pradhan only):**
 - delete anything (complaints, notices, content, media, members)
@@ -59,7 +61,7 @@ Stored per member as `members/{uid}.perms`, a map of `permission → true`. The 
 | Edit **own** team card: photo, address, show/hide number and address, meeting hours, message | ✅ | ✅ | ✅ | ❌ |
 | Edit anyone's team card (incl. name, designation, ward, mobile) | ✅ | ❌ | ❌ | ❌ |
 | Manage polls | ✅ | 🔸 `polls.manage` | 🔸 `polls.manage` | Vote |
-| Dashboard & reports | ✅ | 🔸 `reports.view` | 🔸 `reports.view` | ❌ |
+| Dashboard & reports | ✅ | 🔸 per dashboard | 🔸 per dashboard | ❌ |
 | Manage members & permissions | ✅ | ❌ | ❌ | ❌ |
 | Activity log | ✅ | ❌ | ❌ | ❌ |
 | Delete anything | ✅ | ❌ | ❌ | ❌ |

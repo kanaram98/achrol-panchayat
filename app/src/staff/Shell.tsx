@@ -9,7 +9,7 @@ import {
 import { setLang, useLang } from '../lib/i18n';
 import { useBox } from '../lib/data';
 import { Sheet } from '../components/ui';
-import { can, isPradhan, logout, useStaffState } from './auth';
+import { can, canSummary, isPradhan, logout, useStaffState } from './auth';
 import { useAssigned, useComplaints } from './data';
 import { useL, type LFn } from './l';
 import { Avatar, Loading, roleText } from './ui';
@@ -21,8 +21,7 @@ function menuFor(me: Member, L: LFn, counts: { fresh: number; mine: number; boxO
   const p = isPradhan(me);
   const has = (perm: Perm) => can(me, perm);
   const items: Item[] = [];
-  if (p || has('complaints.assign')) items.push({ to: '/staff/dashboard', icon: <LayoutDashboard />, label: L('डैशबोर्ड', 'Dashboard'), short: L('डैशबोर्ड', 'Home') });
-  else if (has('families.manage')) items.push({ to: '/staff/dashboard/village', icon: <LayoutDashboard />, label: L('डैशबोर्ड', 'Dashboard'), short: L('डैशबोर्ड', 'Home') });
+  if (canSummary(me)) items.push({ to: '/staff/dashboard', icon: <LayoutDashboard />, label: L('डैशबोर्ड', 'Dashboard'), short: L('डैशबोर्ड', 'Home') });
   if (!p) items.push({ to: '/staff/mine', icon: <ClipboardList />, label: L('मुझे सौंपी गईं', 'Assigned to me'), short: L('सौंपी गईं', 'Assigned'), count: counts.mine || undefined });
   items.push({ to: '/staff/complaints', icon: <Inbox />, label: L('शिकायतें', 'Complaints'), short: L('शिकायतें', 'Complaints'), count: (p || has('complaints.assign')) ? counts.fresh || undefined : undefined });
   if (has('box.control')) items.push({ to: '/staff/box', icon: <Archive />, label: L('शिकायत पेटी', 'Complaint box'), short: L('पेटी', 'Box'), open: counts.boxOpen });

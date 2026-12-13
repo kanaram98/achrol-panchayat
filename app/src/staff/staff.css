@@ -324,3 +324,7 @@
   .wk-pay:last-child { border-bottom: 0; }
   .money-big .u { font-size: 14px; color: var(--ink-3); font-weight: 600; }
 }
+/* dashboards: "needs attention" rows; the sources table on phones (short names, no bar) */
+.att-list > .att:not(:first-child) { border-top: 1px solid var(--line-2); padding-top: 14px; }
+@media (max-width: 767px) { #dw-sources .pg { min-width: 0; } #dw-sources .pg .progress, #dw-sources .src-note, #dw-sources .src-long { display: none; } }
+@media (min-width: 768px) { #dw-sources .src-short { display: none; } }
