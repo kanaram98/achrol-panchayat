@@ -58,6 +58,7 @@ export const routes: RouteObject[] = [
           { path: 'profile', lazy: page(() => import('./staff/pages/Profile')) },
           { path: 'content', lazy: page(() => import('./staff/pages/Content')) },
           { path: 'polls', lazy: page(() => import('./staff/pages/StaffPolls')) },
+          { path: 'report', lazy: page(() => import('./staff/pages/Report')) },
           { path: 'content/:section', lazy: page(() => import('./staff/pages/ContentEdit')) },
           { path: 'content/:section/new', lazy: page(() => import('./staff/pages/ContentEdit')) },
           { path: 'content/:section/:id', lazy: page(() => import('./staff/pages/ContentEdit')) },

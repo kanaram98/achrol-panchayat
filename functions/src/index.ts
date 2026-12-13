@@ -12,3 +12,4 @@ export {
   onPollsWritten, onServicesWritten, onLinksWritten, onBudgetsWritten,
 } from './triggers.js';
 export { dailyCleanup } from './cleanup.js';
+export { complaintReport } from './reports.js';
