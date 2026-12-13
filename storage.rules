@@ -1,0 +1,72 @@
+rules_version = '2';
+// Storage rules for e-Panchayat Achrol. Explained in docs/04-security-rules.md.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function memberPath() { return /databases/(default)/documents/members/$(request.auth.uid); }
+    function m() { return firestore.get(memberPath()).data; }
+    function isMember() {
+      return request.auth != null && firestore.exists(memberPath()) && m().active == true;
+    }
+    function isPradhan() { return isMember() && m().role == 'pradhan'; }
+    function can(p) { return isMember() && (m().role == 'pradhan' || m().perms.get(p, false) == true); }
+    function complaint(n) { return firestore.get(/databases/(default)/documents/complaints/$(n)).data; }
+    function canSeeComplaint(n) {
+      let c = complaint(n);
+      return isMember() && (c.anonymous == false || isPradhan() || c.assigneeUid == request.auth.uid);
+    }
+    function isImage(mb) {
+      return request.resource.contentType.matches('image/(jpeg|png|webp)')
+        && request.resource.size < mb * 1024 * 1024;
+    }
+    function isAudio(mb) {
+      return request.resource.contentType.matches('audio/(webm|mp4|mpeg|ogg|aac)')
+        && request.resource.size < mb * 1024 * 1024;
+    }
+    function isPdf(mb) {
+      return request.resource.contentType == 'application/pdf'
+        && request.resource.size < mb * 1024 * 1024;
+    }
+    // Same people who may edit the team card (see firestore.rules, team block).
+    function canEditTeamPhoto(teamId) {
+      let card = firestore.get(/databases/(default)/documents/team/$(teamId)).data;
+      return isPradhan()
+        || (isMember() && card.memberUid == request.auth.uid)
+        || (can('content.edit') && card.memberUid == null);
+    }
+
+    // Public media
+    match /public/notices/{noticeId}/{file} {
+      allow read: if true;
+      allow create, update: if can('notices.post') && (isImage(2) || isAudio(5) || isPdf(5));
+      allow delete: if isPradhan();
+    }
+    // Profile photos: always a new file name (the app shrinks them to ~50 KB WebP first);
+    // the old file is removed by the onContentWritten trigger.
+    match /public/team/{teamId}/{file} {
+      allow read: if true;
+      allow create: if resource == null        // never overwrite: cached copies must stay correct
+        && canEditTeamPhoto(teamId) && isImage(2);
+      allow delete: if isPradhan();
+    }
+    match /public/{section}/{path=**} {
+      allow read: if true;
+      allow create, update: if section in ['works', 'gallery', 'schemes', 'village']
+        && can('content.edit') && isImage(2);
+      allow delete: if isPradhan();
+    }
+
+    // Complaint media
+    match /complaints/{number}/photos/{file} {
+      allow read: if canSeeComplaint(number);
+      allow write: if false;                 // written by fileComplaint
+    }
+    match /complaints/{number}/resolution/{file} {
+      allow read: if canSeeComplaint(number);
+      allow create: if isMember()
+        && (isPradhan() || complaint(number).assigneeUid == request.auth.uid)
+        && isImage(2);
+      allow delete: if isPradhan();
+    }
+  }
+}

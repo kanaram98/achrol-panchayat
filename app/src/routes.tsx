@@ -1,0 +1,33 @@
+import type { ComponentType } from 'react';
+import type { RouteObject } from 'react-router';
+import Layout from './components/Layout';
+import Home from './pages/Home';
+
+// Home ships in the main bundle; every other page is its own chunk, fetched on first visit
+// (the service worker precaches all chunks in the background, so they still work offline).
+const page = (load: () => Promise<{ default: ComponentType }>) => async () => ({ Component: (await load()).default });
+
+export const routes: RouteObject[] = [
+  {
+    element: <Layout />,
+    HydrateFallback: () => null,
+    children: [
+      { path: '/', element: <Home /> },
+      { path: '/notices', lazy: page(() => import('./pages/Notices')) },
+      { path: '/notices/:id', lazy: page(() => import('./pages/NoticeDetail')) },
+      { path: '/schemes', lazy: page(() => import('./pages/Schemes')) },
+      { path: '/schemes/:id', lazy: page(() => import('./pages/SchemeDetail')) },
+      { path: '/complaint', lazy: page(() => import('./pages/Complaint')) },
+      { path: '/contacts', lazy: page(() => import('./pages/Contacts')) },
+      { path: '/team', lazy: page(() => import('./pages/Team')) },
+      { path: '/works', lazy: page(() => import('./pages/Works')) },
+      { path: '/gallery', lazy: page(() => import('./pages/Gallery')) },
+      { path: '/about', lazy: page(() => import('./pages/About')) },
+      { path: '/polls', lazy: page(() => import('./pages/Polls')) },
+      { path: '/services', lazy: page(() => import('./pages/Services')) },
+      { path: '/more', lazy: page(() => import('./pages/More')) },
+      { path: '/staff/login', lazy: page(() => import('./pages/StaffLogin')) },
+      { path: '*', lazy: page(() => import('./pages/NotFound')) },
+    ],
+  },
+];

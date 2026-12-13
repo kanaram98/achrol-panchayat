@@ -1,0 +1,16 @@
+{
+  "name": "achrol-panchayat",
+  "private": true,
+  "description": "e-Panchayat Achrol: PWA for Gram Panchayat Achrol (root scripts; app/ and functions/ have their own packages)",
+  "scripts": {
+    "setup": "npm install && cd app && npm install && cd ../functions && npm install",
+    "emulators": "npm --prefix functions run build && firebase emulators:start --project demo-achrol-panchayat",
+    "seed": "npm --prefix functions run seed",
+    "dev": "npm --prefix app run dev",
+    "build": "npm --prefix functions run build && npm --prefix app run build",
+    "typecheck": "npm --prefix app run typecheck && npm --prefix functions run typecheck"
+  },
+  "devDependencies": {
+    "firebase-tools": "^15.39.0"
+  }
+}

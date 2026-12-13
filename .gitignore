@@ -6,3 +6,12 @@ Thumbs.db
 *.log
 design/screenshots/_overview-*.html
 pitch/
+private/
+
+# app / firebase
+app/dist/
+app/dev-dist/
+functions/lib/
+.emulator-data/
+.firebase/
+*.local
