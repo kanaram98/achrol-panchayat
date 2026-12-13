@@ -147,6 +147,12 @@ Villager: subscribes the token to `all` and `ward-{n}` (unsubscribes from the pr
 | `addComplaintNote` | assignee or pradhan | `{ number, text }` | Adds note `note` |
 | `deleteComplaint` | pradhan | `{ number, reason }` | Deletes complaint, notes, photos; activity keeps number + reason |
 
+### Reports
+
+| Function | Auth | Input | Effect |
+|---|---|---|---|
+| `complaintReport` | perm:`reports.view` | `{ from: ms, to: ms }` (at most 400 days) | Read-only. Every complaint created in the period, anonymous ones included, as `{ number, ward, category, status, createdAt, resolvedAt, rejectReason }`: no description, name, phone, photo or location. Up to 5,000 rows (`truncated` if more). No activity entry. |
+
 ### Members
 
 | Function | Auth | Input | Effect |
@@ -156,7 +162,7 @@ Villager: subscribes the token to `all` and `ward-{n}` (unsubscribes from the pr
 | `deleteMember` | pradhan | `{ uid }` | Refused while they have open assigned complaints. Also deletes their `team` card and photo. |
 | `transferPradhan` | pradhan, signed in within the last 5 min | `{ toUid, oldRole: 'staff' \| 'inactive' }` | New member becomes `pradhan`; old Pradhan becomes staff without permissions or inactive. The `head` team card moves to the new Pradhan. |
 
-Every staff callable writes one `activity` entry.
+Every staff callable that changes something writes one `activity` entry.
 
 ---
 
@@ -199,6 +205,6 @@ Direct Firestore reads. Lists use `limit()` and pagination (`startAfter`).
 | Members picker | `members` where `active == true` |
 | My profile | `team` where `memberUid == me` (one card); save with `updateDoc` of the self-editable fields; photo: crop square, resize to ≈ 512 px WebP in the browser, `uploadBytes` to `public/team/{id}/{Date.now()}.webp`, then set `photoPath` |
 | Activity (Pradhan) | `activity` order by `at` desc, limit 50 |
-| Gram Sabha report | Complaints in a date range → CSV/PDF generated in the browser |
+| Gram Sabha report | `complaintReport` rows for the period (so anonymous complaints are counted for any member with `reports.view`), plus `team`, `works` of the period's financial year and `polls`; the page is printed / saved as PDF and the CSV built in the browser |
 
 **Content edits** (`notices`, `schemes`, `contacts`, `team`, `works`, `gallery`, `polls`) are plain `setDoc`/`updateDoc` calls with `updatedBy: uid` and `updatedAt: serverTimestamp()`; rules validate them. A member may also update their own `team` card (self-editable fields only).

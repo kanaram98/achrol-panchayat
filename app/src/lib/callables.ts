@@ -49,6 +49,9 @@ export const setMemberActive = fn<{ uid: string; active: boolean }, Ok>('setMemb
 export const deleteMember = fn<{ uid: string }, Ok>('deleteMember');
 export const transferPradhan = fn<{ toUid: string; oldRole: 'staff' | 'inactive' }, Ok>('transferPradhan');
 
+export interface ReportRow { number: string; ward: number; category: ComplaintCategory; status: 'new' | 'assigned' | 'in_progress' | 'resolved' | 'rejected'; createdAt: number; resolvedAt: number | null; rejectReason: string | null }
+export const complaintReport = fn<{ from: number; to: number }, { rows: ReportRow[]; truncated: boolean }>('complaintReport', 60_000);
+
 /** The `reason` a function failed with (docs/05-api.md#conventions); "network" when it never answered. */
 export function reasonOf(e: unknown): string {
   const err = e as { details?: { reason?: string }; code?: string } | null;
