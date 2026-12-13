@@ -305,21 +305,21 @@ const wardStreets = ['मंदिर वाली गली', 'स्कूल 
   'नई आबादी', 'गौशाला रोड', 'पानी की टंकी के पास', 'खेल मैदान के पास', 'ढाणी रोड'];
 const office = 'ग्राम पंचायत भवन, अचरोल (कार्यालय)';
 const team = [
-  person('head', 'श्रीमती सुनीता देवी', ['सरपंच', 'Sarpanch'], '+919000000001', 'मकान नं. 12, मुख्य बाज़ार, वार्ड 3, अचरोल', {
+  person('head', 'श्रीमती सुनीता देवी', ['सरपंच', 'Sarpanch'], '+919123123101', 'मकान नं. 12, मुख्य बाज़ार, वार्ड 3, अचरोल', {
     message: hi('हमारा लक्ष्य है कि अचरोल का हर परिवार हर योजना का लाभ उठाए और कोई भी शिकायत बिना जवाब के न रहे।',
       'Our goal is that every family in Achrol benefits from every scheme and no complaint goes unanswered.'),
     hours: hi('सोम–शुक्र, सुबह 11 से 1', 'Mon–Fri, 11 AM to 1 PM'),
   }),
-  person('office', 'मोहनलाल', ['उप-सरपंच', 'Up-Sarpanch'], '+919000000002', 'वार्ड 7, स्कूल वाली गली, अचरोल'),
-  person('office', 'रमेश कुमार', ['ग्राम विकास अधिकारी', 'Village Development Officer'], '+919000000003', office, {
+  person('office', 'मोहनलाल', ['उप-सरपंच', 'Up-Sarpanch'], '+919123123102', 'वार्ड 7, स्कूल वाली गली, अचरोल'),
+  person('office', 'रमेश कुमार', ['ग्राम विकास अधिकारी', 'Village Development Officer'], '+919123123103', office, {
     hours: hi('सोम–शनि, सुबह 10 से शाम 5', 'Mon–Sat, 10 AM to 5 PM'),
   }),
-  person('office', 'विकास यादव', ['रोज़गार सहायक (मनरेगा)', 'MGNREGA assistant'], '+919000000004', office),
-  person('office', 'अनिल शर्मा', ['पटवारी', 'Patwari'], '+919000000005', 'पटवार भवन, अचरोल'),
+  person('office', 'विकास यादव', ['रोज़गार सहायक (मनरेगा)', 'MGNREGA assistant'], '+919123123104', office),
+  person('office', 'अनिल शर्मा', ['पटवारी', 'Patwari'], '+919123123105', 'पटवार भवन, अचरोल'),
   // Has turned "show my address" off: the popup shows the number but not the address.
-  person('office', 'कमला देवी', ['आशा सहयोगिनी', 'ASHA worker'], '+919000000006', 'वार्ड 2, अचरोल', { showAddress: false }),
-  person('office', 'गीता शर्मा', ['आंगनवाड़ी कार्यकर्ता', 'Anganwadi worker'], '+919000000007', 'आंगनवाड़ी केंद्र, वार्ड 4, अचरोल'),
-  ...wardNames.map((n, i) => person('ward', n, ['वार्ड पंच', 'Ward member'], `+9190000001${String(i + 1).padStart(2, '0')}`,
+  person('office', 'कमला देवी', ['आशा सहयोगिनी', 'ASHA worker'], '+919123123106', 'वार्ड 2, अचरोल', { showAddress: false }),
+  person('office', 'गीता शर्मा', ['आंगनवाड़ी कार्यकर्ता', 'Anganwadi worker'], '+919123123107', 'आंगनवाड़ी केंद्र, वार्ड 4, अचरोल'),
+  ...wardNames.map((n, i) => person('ward', n, ['वार्ड पंच', 'Ward member'], `+9191231231${i + 11}`,
     `वार्ड ${i + 1}, ${wardStreets[i]}, अचरोल`,
     // Ward 11 shares neither number nor address: the popup says contact details aren't public.
     i === 10 ? { ward: i + 1, showPhone: false, showAddress: false } : { ward: i + 1 })),
