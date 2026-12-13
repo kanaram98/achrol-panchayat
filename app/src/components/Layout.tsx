@@ -66,8 +66,8 @@ export default function Layout() {
                 <Link className={on('notices')} to="/notices">{t('nav.notices')}</Link>
                 <Link className={on('schemes')} to="/schemes">{t('nav.schemes')}</Link>
                 <Link className={on('complaint')} to="/complaint">{t('nav.complaint')}</Link>
-                <Link className={`opt${on('works')}`} to="/works">{t('nav.works')}</Link>
-                <Link className={`opt${on('contacts')}`} to="/contacts">{t('nav.contacts')}</Link>
+                <Link className={`nav-opt${on('works')}`} to="/works">{t('nav.works')}</Link>
+                <Link className={`nav-opt${on('contacts')}`} to="/contacts">{t('nav.contacts')}</Link>
                 <Link className={on('more')} to="/more">{t('nav.more')}</Link>
               </nav>
               <div className="spacer" />

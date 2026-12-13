@@ -153,13 +153,13 @@ main { padding: 16px 0 104px; }
   .has-back .back-title { display: none; }
   .logo { width: 46px; height: 46px; font-size: 25px; }
   .brand-name { font-size: 19px; }
-  .topnav { display: flex; gap: 2px; margin-left: 16px; }
-  .topnav a { padding: 8px 12px; border-radius: 10px; font-weight: 600; font-size: 15px; color: var(--ink-2); white-space: nowrap; }
+  .topnav { display: flex; align-items: center; gap: 2px; margin-left: 16px; }
+  .topnav a { display: inline-flex; align-items: center; padding: 8px 12px; border-radius: 10px; font-weight: 600; font-size: 15px; line-height: 1.4; color: var(--ink-2); white-space: nowrap; }
   .topnav a:hover { background: var(--green-50); color: var(--green-700); }
   .topnav a.on { background: var(--green-100); color: var(--green-800); }
 }
 @media (min-width: 768px) and (max-width: 1250px) {
-  .topnav a.opt { display: none; }
+  .topnav a.nav-opt { display: none; }
 }
 
 /* ---------- bottom nav (mobile) ---------- */
