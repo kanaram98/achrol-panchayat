@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>सूचना चालू करें · ई-पंचायत अचरोल</title>
+<meta name="theme-color" content="#12613f">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-layout="overlay">
+<!-- Offered once on the second visit, and from More → सूचना सेटिंग. The browser's own
+     permission prompt appears only after "हां, सूचना चाहिए" is tapped. -->
+<iframe class="bg-page" src="index.html" tabindex="-1" aria-hidden="true"></iframe>
+<a class="scrim" href="index.html" aria-label="बंद करें"></a>
+<div class="sheet-p wide" role="dialog" aria-label="सूचना चालू करें">
+  <a class="sheet-x" href="index.html" aria-label="बंद करें"><i data-lucide="x"></i></a>
+  <span class="ico lg gold"><i data-lucide="bell-ring"></i></span>
+  <h2 style="font-size:22px;margin-top:12px">पंचायत की सूचना सीधे फ़ोन पर</h2>
+  <p class="subtle" style="margin-top:4px">ऐप बंद होने पर भी सूचना आएगी — मोबाइल नंबर नहीं मांगा जाता।</p>
+
+  <ul class="checklist" style="margin-top:16px">
+    <li><i data-lucide="archive"></i><span><b>शिकायत पेटी खुलने पर</b> — ताकि आप समय पर शिकायत दर्ज कर सकें</span></li>
+    <li><i data-lucide="triangle-alert"></i><span><b>ज़रूरी सूचना</b> — पानी या बिजली बंद, मौसम चेतावनी</span></li>
+    <li><i data-lucide="landmark"></i><span><b>ग्राम सभा और शिविर</b> की तारीख</span></li>
+  </ul>
+
+  <div class="bold" style="margin:20px 0 4px">आपका वार्ड <span class="subtle" style="font-weight:500">(वैकल्पिक)</span></div>
+  <p class="xs muted" style="margin-bottom:10px">वार्ड चुनने पर आपके वार्ड की सूचनाएं भी मिलेंगी</p>
+  <div class="ward-grid">
+    <span class="chip">सभी</span><span class="chip">1</span><span class="chip">2</span><span class="chip">3</span>
+    <span class="chip">4</span><span class="chip on">5</span><span class="chip">6</span><span class="chip">7</span>
+    <span class="chip">8</span><span class="chip">9</span><span class="chip">10</span><span class="chip">11</span>
+  </div>
+
+  <a class="btn btn-primary btn-block" style="margin-top:20px;min-height:52px" href="index.html"><i data-lucide="bell"></i>हां, सूचना चाहिए</a>
+  <a class="btn btn-block" style="margin-top:8px;color:var(--ink-2)" href="index.html">अभी नहीं</a>
+  <p class="xs muted" style="text-align:center;margin-top:6px">कभी भी बंद कर सकते हैं — "और" मेनू में "सूचना सेटिंग" से</p>
+</div>
+<script src="vendor/lucide.min.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>

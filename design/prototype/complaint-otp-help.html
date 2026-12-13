@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>कोड नहीं मिला · शिकायत · ई-पंचायत अचरोल</title>
+<meta name="theme-color" content="#12613f">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .opt { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 1.5px solid var(--line); border-radius: var(--radius); background: #fff; }
+  .opt + .opt { margin-top: 10px; }
+  .opt .go { margin-left: auto; align-self: center; color: var(--ink-3); }
+</style>
+</head>
+<body data-page="complaint-otp-help" data-title="शिकायत दर्ज करें" data-back="complaint.html">
+<main><div class="container">
+  <div class="page-head">
+    <div class="crumbs"><a href="index.html">होम</a> / <a href="complaint.html">शिकायत दर्ज करें</a> / कोड</div>
+    <h1>शिकायत दर्ज करें</h1>
+    <p>शिकायत पेटी अभी खुली है · आज शाम 5 बजे तक</p>
+  </div>
+
+  <div class="split">
+    <form class="card card-l" onsubmit="return false">
+      <ol class="stepper">
+        <li class="done"><span class="n"><i data-lucide="check"></i></span>मोबाइल नंबर</li>
+        <li class="on"><span class="n">2</span>कोड</li>
+        <li><span class="n">3</span>शिकायत</li>
+      </ol>
+
+      <h2 style="font-size:22px">WhatsApp पर आया कोड डालें</h2>
+      <p class="subtle" style="margin-top:4px"><b style="color:var(--ink)">+91 90000 00012</b> पर कोड भेजा गया था।</p>
+
+      <div class="field" style="margin-top:16px">
+        <div class="otp"><span class="f"></span><span></span><span></span><span></span><span></span><span></span></div>
+      </div>
+
+      <div class="bold" style="margin:22px 0 10px">कोड नहीं मिला?</div>
+
+      <a class="opt" href="complaint-otp.html">
+        <span class="ico sm" style="background:#dcf5e5;color:var(--wa)"><i data-lucide="rotate-cw"></i></span>
+        <div><div class="semi">कोड दोबारा भेजें</div><div class="xs muted">आज इस नंबर पर 4 बार और भेजा जा सकता है</div></div>
+        <i data-lucide="chevron-right" class="go"></i>
+      </a>
+      <a class="opt" href="complaint.html">
+        <span class="ico sm"><i data-lucide="smartphone"></i></span>
+        <div><div class="semi">नंबर बदलें</div><div class="xs muted">जिस फ़ोन में WhatsApp है, उसका नंबर डालें</div></div>
+        <i data-lucide="chevron-right" class="go"></i>
+      </a>
+      <a class="opt" href="complaint-form.html" style="border-style:dashed">
+        <span class="ico sm gold"><i data-lucide="phone-off"></i></span>
+        <div><div class="semi">WhatsApp नहीं है? बिना कोड के दर्ज करें</div>
+          <div class="xs muted" style="line-height:1.6">शिकायत पर <span class="badge st-pending" style="font-size:11px;padding:1px 6px"><i data-lucide="circle-alert"></i>सत्यापित नहीं</span> लिखा होगा। काम शुरू करने से पहले पंचायत इस नंबर पर कॉल करके पुष्टि करेगी।</div></div>
+        <i data-lucide="chevron-right" class="go"></i>
+      </a>
+      <p class="xs muted" style="margin-top:10px;line-height:1.6"><i data-lucide="eye-off" style="width:14px;height:14px;vertical-align:-2px"></i> गुप्त शिकायत के लिए कोड ज़रूरी है — बिना कोड का विकल्प केवल नाम वाली शिकायत के लिए है।</p>
+    </form>
+
+    <aside class="stack-l sticky" style="margin-top:24px">
+      <div class="card">
+        <div class="bold" style="margin-bottom:10px">कोड न आने के आम कारण</div>
+        <ul class="small muted" style="margin:0;padding-left:18px;line-height:1.9">
+          <li>इस नंबर पर WhatsApp नहीं चलता</li>
+          <li>फ़ोन में इंटरनेट बंद है</li>
+          <li>नंबर गलत लिखा गया</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="row" style="margin-bottom:8px"><span class="ico sm"><i data-lucide="building-2"></i></span><div class="bold">मदद चाहिए?</div></div>
+        <p class="subtle">पंचायत कार्यालय से पूछें · सोम–शनि, सुबह 10 से शाम 5</p>
+        <a class="btn btn-outline btn-sm" style="margin-top:10px" href="tel:+919000000000"><i data-lucide="phone"></i>90000 00000</a>
+      </div>
+    </aside>
+  </div>
+</div></main>
+<script src="vendor/lucide.min.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>

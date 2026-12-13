@@ -13,7 +13,7 @@
   <div class="page-head">
     <div class="crumbs"><a href="index.html">होम</a> / शिकायत दर्ज करें</div>
     <h1>शिकायत दर्ज करें</h1>
-    <p>अपनी समस्या बताएं — शिकायत भेजने पर आपको एक शिकायत नंबर मिलेगा</p>
+    <p>तीन आसान चरण — नंबर, कोड और शिकायत। अंत में आपको शिकायत नंबर मिलेगा।</p>
   </div>
 
   <div class="card row" style="background:var(--green-50);border-color:var(--green-200);margin-bottom:20px;align-items:flex-start">
@@ -22,6 +22,7 @@
       <div class="row wrap" style="gap:4px 10px"><span class="bold">शिकायत पेटी अभी खुली है</span><span class="badge st-done"><i data-lucide="clock"></i>आज शाम 5 बजे तक</span></div>
       <ul class="small muted" style="margin:6px 0 0;padding-left:18px;line-height:1.8">
         <li>इस बार <b>एक मोबाइल नंबर से एक ही शिकायत</b> ली जाएगी।</li>
+        <li>नंबर की पुष्टि <b>WhatsApp पर आए कोड</b> से होगी।</li>
         <li>शिकायत भेजने के लिए <b>इंटरनेट ज़रूरी</b> है।</li>
       </ul>
     </div>
@@ -29,65 +30,47 @@
 
   <div class="split">
     <form class="card card-l" onsubmit="return false">
-      <div class="bold" style="font-size:18px;margin-bottom:14px">आपकी जानकारी</div>
-      <div class="grid d-g-3" style="gap:16px">
-        <label class="field" style="margin:0"><span class="lbl">पूरा नाम <span class="req">*</span></span><div class="input">सुरेश कुमार</div></label>
-        <label class="field" style="margin:0"><span class="lbl">मोबाइल नंबर <span class="req">*</span></span>
-          <div class="input row-between"><span>90000 00012</span><i data-lucide="circle-check" style="color:var(--green-600)"></i></div>
-          <div class="hint" style="color:var(--green-700)">इस बार कोई शिकायत दर्ज नहीं — आगे बढ़ें</div></label>
-        <label class="field" style="margin:0"><span class="lbl">वार्ड नंबर <span class="req">*</span></span>
-          <div class="input row-between"><span>वार्ड 5</span><i data-lucide="chevron-down"></i></div></label>
+      <ol class="stepper">
+        <li class="on"><span class="n">1</span>मोबाइल नंबर</li>
+        <li><span class="n">2</span>कोड</li>
+        <li><span class="n">3</span>शिकायत</li>
+      </ol>
+
+      <label class="field"><span class="lbl">आपका मोबाइल नंबर <span class="req">*</span></span>
+        <div class="input with-ic"><i data-lucide="smartphone"></i><span style="color:var(--ink-3)">+91</span><span style="color:var(--ink);font-weight:600;letter-spacing:.5px">90000 00012</span></div>
+        <div class="hint">इसी नंबर पर WhatsApp से 6 अंकों का कोड आएगा</div></label>
+
+      <div class="switch-row" style="margin-top:18px">
+        <span class="ico sm" style="background:var(--line-2);color:var(--ink-2)"><i data-lucide="eye-off"></i></span>
+        <div style="flex:1">
+          <div class="semi">अपना नाम गुप्त रखें</div>
+          <div class="xs muted" style="line-height:1.6">नाम और नंबर किसी को नहीं दिखेगा। शिकायत पहले केवल प्रधान देखेंगे। कोड फिर भी ज़रूरी है।</div>
+        </div>
+        <span class="toggle"></span>
+      </div>
+
+      <a class="btn btn-wa btn-block" style="margin-top:20px;min-height:54px;font-size:17px" href="complaint-otp.html"><i data-lucide="message-circle"></i>WhatsApp पर कोड भेजें</a>
+
+      <div class="row xs muted" style="margin-top:14px;align-items:flex-start;gap:8px;line-height:1.6">
+        <i data-lucide="shield-check" style="width:16px;height:16px;flex:none;margin-top:2px;color:var(--green-700)"></i>
+        <span>आपका मोबाइल नंबर केवल सत्यापन और शिकायत से जुड़े संपर्क के लिए उपयोग होगा। गुप्त शिकायत में आपका नाम और नंबर सहेजा नहीं जाता।</span>
       </div>
 
       <div class="divider" style="margin:22px 0"></div>
-      <div class="bold" style="font-size:18px;margin-bottom:14px">शिकायत</div>
-
-      <div class="field">
-        <span class="lbl">समस्या किस बारे में है? <span class="req">*</span></span>
-        <div class="cat-grid">
-          <div class="cat on"><span class="ico sm"><i data-lucide="droplets"></i></span>पानी / हैंडपंप</div>
-          <div class="cat"><span class="ico sm gold"><i data-lucide="lamp"></i></span>स्ट्रीट लाइट</div>
-          <div class="cat"><span class="ico sm"><i data-lucide="trash-2"></i></span>नाली / सफाई</div>
-          <div class="cat"><span class="ico sm red"><i data-lucide="construction"></i></span>सड़क</div>
-          <div class="cat"><span class="ico sm gold"><i data-lucide="zap"></i></span>बिजली</div>
-          <div class="cat"><span class="ico sm blue"><i data-lucide="package"></i></span>राशन</div>
-          <div class="cat"><span class="ico sm red"><i data-lucide="heart-pulse"></i></span>स्वास्थ्य</div>
-          <div class="cat"><span class="ico sm blue"><i data-lucide="ellipsis"></i></span>अन्य</div>
-        </div>
+      <div class="escalate">
+        <span class="ico sm gold"><i data-lucide="landmark"></i></span>
+        <div style="flex:1" class="small">प्रधान या पंचायत के बारे में शिकायत?<br><span class="muted">राजस्थान संपर्क हेल्पलाइन (राज्य सरकार)</span></div>
+        <a class="btn btn-outline btn-sm" href="tel:181"><i data-lucide="phone"></i>181</a>
       </div>
-
-      <label class="field" style="margin-top:18px"><span class="lbl">जगह / पहचान <span class="req">*</span></span>
-        <div class="input row-between"><span>हनुमान मंदिर के पास</span><i data-lucide="locate-fixed" style="color:var(--green-700)"></i></div>
-        <div class="hint">आइकन दबाकर अपनी लोकेशन जोड़ें</div></label>
-
-      <label class="field" style="margin-top:18px"><span class="lbl">समस्या का विवरण <span class="req">*</span></span>
-        <div style="position:relative">
-          <div class="input" style="min-height:120px;line-height:1.6;padding-bottom:52px">मंदिर के पास वाला हैंडपंप पिछले 5 दिन से खराब है। पानी नहीं आ रहा, आसपास के 20 परिवार परेशान हैं।</div>
-          <span class="btn btn-sm" style="position:absolute;right:10px;bottom:10px;background:var(--green-100);color:var(--green-800)"><i data-lucide="mic"></i>बोलकर लिखें</span>
-        </div></label>
-
-      <div class="field" style="margin-top:18px"><span class="lbl">फोटो जोड़ें <span class="subtle">(वैकल्पिक, अधिकतम 3)</span></span>
-        <div class="upload"><span class="ico" style="background:#fff"><i data-lucide="camera"></i></span>
-          <div><div class="semi">फोटो खींचें या गैलरी से चुनें</div><div class="xs" style="opacity:.8">फोटो अपने आप छोटी हो जाएगी — कम डेटा खर्च</div></div></div>
-        <div class="thumbs">
-          <div class="thumb ph ph2"><i data-lucide="image"></i><span class="x"><i data-lucide="x"></i></span></div>
-          <div class="thumb ph ph6"><i data-lucide="image"></i><span class="x"><i data-lucide="x"></i></span></div>
-        </div>
-      </div>
-
-      <div class="row" style="margin-top:20px;align-items:flex-start"><span class="cbox on"></span><span class="small muted">मैं पुष्टि करता/करती हूं कि दी गई जानकारी सही है। मेरा नंबर केवल इस शिकायत के लिए उपयोग होगा।</span></div>
-
-      <a class="btn btn-primary btn-block" style="margin-top:20px;min-height:54px;font-size:17px" href="complaint-done.html"><i data-lucide="send"></i>शिकायत भेजें</a>
-      <p class="xs muted" style="text-align:center;margin-top:8px"><i data-lucide="wifi" style="width:14px;height:14px;vertical-align:-2px"></i> भेजते समय इंटरनेट चालू रखें</p>
     </form>
 
     <aside class="stack-l sticky" style="margin-top:24px">
       <div class="card">
-        <div class="bold" style="margin-bottom:14px">शिकायत के बाद क्या होगा?</div>
+        <div class="bold" style="margin-bottom:14px">शिकायत कैसे दर्ज होगी?</div>
         <ol class="numsteps">
-          <li><div><div class="semi">आपको शिकायत नंबर मिलेगा</div><div class="subtle">जैसे ACH-2026-0061 — इसे संभाल कर रखें</div></div></li>
-          <li><div><div class="semi">प्रधान काम सौंपेंगे</div><div class="subtle">संबंधित वार्ड पंच या कर्मचारी को</div></div></li>
-          <li><div><div class="semi">पंचायत कार्यवाही करेगी</div><div class="subtle">परिणाम ग्राम सभा / सूचना पट्ट पर बताए जाएंगे</div></div></li>
+          <li><div><div class="semi">मोबाइल नंबर डालें</div><div class="subtle">उसी फ़ोन का नंबर जिसमें WhatsApp है</div></div></li>
+          <li><div><div class="semi">WhatsApp पर आया कोड डालें</div><div class="subtle">इससे पता चलता है कि नंबर आपका है</div></div></li>
+          <li><div><div class="semi">समस्या लिखें और भेजें</div><div class="subtle">आपको शिकायत नंबर मिलेगा, जैसे ACH-2026-0061</div></div></li>
         </ol>
         <div class="alert info" style="margin-top:16px"><div class="ico" style="width:32px;height:32px"><i data-lucide="info"></i></div>
           <div class="xs">शिकायत की स्थिति ऐप में नहीं दिखेगी। जानकारी के लिए शिकायत नंबर के साथ पंचायत कार्यालय से संपर्क करें।</div></div>

@@ -32,14 +32,19 @@
     home: 'home', notices: 'notices', 'notice-detail': 'notices',
     schemes: 'schemes', 'scheme-detail': 'schemes',
     complaint: 'complaint', 'complaint-done': 'complaint', 'complaint-limit': 'complaint', 'complaint-closed': 'complaint',
+    'complaint-otp': 'complaint', 'complaint-otp-help': 'complaint', 'complaint-form': 'complaint', 'complaint-anon': 'complaint',
     works: 'works', contacts: 'contacts', team: 'more', about: 'more',
     services: 'more', gallery: 'more', polls: 'more', more: 'more'
   }[page] || 'more';
   const on = (g) => (g === group ? ' on' : '');
   const strip = `<div class="proto-strip">${T.strip}</div>`;
 
+  /* ---------------- popup over another page ----------------
+     The page behind is an <iframe class="bg-page"> with its own header, so nothing is added here. */
+  if (b.dataset.layout === 'overlay') { /* nothing to inject */ }
+
   /* ---------------- standalone (login) ---------------- */
-  if (b.dataset.layout === 'none') {
+  else if (b.dataset.layout === 'none') {
     b.insertAdjacentHTML('afterbegin', strip);
   }
 

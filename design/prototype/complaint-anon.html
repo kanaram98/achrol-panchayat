@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>गुप्त शिकायत · ई-पंचायत अचरोल</title>
+<meta name="theme-color" content="#12613f">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="complaint-anon" data-title="शिकायत दर्ज करें" data-back="complaint-otp.html">
+<main><div class="container">
+  <div class="page-head">
+    <div class="crumbs"><a href="index.html">होम</a> / <a href="complaint.html">शिकायत दर्ज करें</a> / शिकायत</div>
+    <h1>शिकायत दर्ज करें</h1>
+    <p>शिकायत पेटी अभी खुली है · आज शाम 5 बजे तक</p>
+  </div>
+
+  <div class="split">
+    <form class="card card-l" onsubmit="return false">
+      <ol class="stepper">
+        <li class="done"><span class="n"><i data-lucide="check"></i></span>मोबाइल नंबर</li>
+        <li class="done"><span class="n"><i data-lucide="check"></i></span>कोड</li>
+        <li class="on"><span class="n">3</span>शिकायत</li>
+      </ol>
+      <div class="switch-row on">
+        <span class="ico sm" style="background:var(--green-700);color:#fff"><i data-lucide="eye-off"></i></span>
+        <div style="flex:1">
+          <div class="row wrap" style="gap:4px 10px"><span class="semi">गुप्त शिकायत</span><span class="verified"><i data-lucide="badge-check"></i>नंबर सत्यापित</span></div>
+          <div class="xs muted" style="line-height:1.6">आपका नाम और मोबाइल नंबर सहेजा नहीं जाएगा। शिकायत पहले केवल प्रधान देखेंगे।</div>
+        </div>
+        <span class="toggle on"></span>
+      </div>
+      <label class="field" style="margin-top:18px"><span class="lbl">वार्ड नंबर <span class="req">*</span></span>
+        <div class="input row-between" style="max-width:320px"><span>वार्ड 5</span><i data-lucide="chevron-down"></i></div>
+        <div class="hint">समस्या किस वार्ड में है</div></label>
+
+      <div class="divider" style="margin:22px 0"></div>
+      <div class="bold" style="font-size:18px;margin-bottom:14px">शिकायत</div>
+
+      <div class="field">
+        <span class="lbl">समस्या किस बारे में है? <span class="req">*</span></span>
+        <div class="cat-grid">
+          <div class="cat on"><span class="ico sm"><i data-lucide="droplets"></i></span>पानी / हैंडपंप</div>
+          <div class="cat"><span class="ico sm gold"><i data-lucide="lamp"></i></span>स्ट्रीट लाइट</div>
+          <div class="cat"><span class="ico sm"><i data-lucide="trash-2"></i></span>नाली / सफाई</div>
+          <div class="cat"><span class="ico sm red"><i data-lucide="construction"></i></span>सड़क</div>
+          <div class="cat"><span class="ico sm gold"><i data-lucide="zap"></i></span>बिजली</div>
+          <div class="cat"><span class="ico sm blue"><i data-lucide="package"></i></span>राशन</div>
+          <div class="cat"><span class="ico sm red"><i data-lucide="heart-pulse"></i></span>स्वास्थ्य</div>
+          <div class="cat"><span class="ico sm blue"><i data-lucide="ellipsis"></i></span>अन्य</div>
+        </div>
+      </div>
+
+      <label class="field" style="margin-top:18px"><span class="lbl">जगह / पहचान <span class="req">*</span></span>
+        <div class="input"><span>हनुमान मंदिर के पास, स्कूल वाली गली</span></div>
+        <div class="hint">गुप्त शिकायत में लोकेशन बटन नहीं है — जगह शब्दों में लिखें</div></label>
+
+      <label class="field" style="margin-top:18px"><span class="lbl">समस्या का विवरण <span class="req">*</span></span>
+        <div class="alert" style="padding:10px 12px;margin-bottom:8px;align-items:center"><i data-lucide="info" style="width:18px;height:18px;flex:none"></i><div class="xs"><b>पूरी जानकारी लिखें</b> — आपसे संपर्क नहीं हो पाएगा।</div></div>
+        <div style="position:relative">
+          <div class="input" style="min-height:120px;line-height:1.6;padding-bottom:52px">मंदिर के पास वाला हैंडपंप पिछले 5 दिन से खराब है। पानी बिल्कुल नहीं आ रहा, आसपास के लगभग 20 परिवार परेशान हैं। हत्था टूटा हुआ है।</div>
+          <span class="btn btn-sm" style="position:absolute;right:10px;bottom:10px;background:var(--green-100);color:var(--green-800)"><i data-lucide="mic"></i>बोलकर लिखें</span>
+        </div></label>
+
+      <div class="field" style="margin-top:18px"><span class="lbl">फोटो जोड़ें <span class="subtle">(वैकल्पिक, अधिकतम 3)</span></span>
+        <div class="upload"><span class="ico" style="background:#fff"><i data-lucide="camera"></i></span>
+          <div><div class="semi">फोटो खींचें या गैलरी से चुनें</div><div class="xs" style="opacity:.8">फोटो से लोकेशन व छिपी जानकारी अपने-आप हटा दी जाती है</div></div></div>
+        <div class="thumbs">
+          <div class="thumb ph ph2"><i data-lucide="image"></i><span class="x"><i data-lucide="x"></i></span></div>
+          <div class="thumb ph ph6"><i data-lucide="image"></i><span class="x"><i data-lucide="x"></i></span></div>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:20px;align-items:flex-start"><span class="cbox on"></span><span class="small muted">मैं पुष्टि करता/करती हूं कि दी गई जानकारी सही है।</span></div>
+
+      <a class="btn btn-primary btn-block" style="margin-top:20px;min-height:54px;font-size:17px" href="complaint-done.html"><i data-lucide="send"></i>गुप्त शिकायत भेजें</a>
+      <p class="xs muted" style="text-align:center;margin-top:8px"><i data-lucide="wifi" style="width:14px;height:14px;vertical-align:-2px"></i> भेजते समय इंटरनेट चालू रखें</p>
+      <p class="xs muted" style="text-align:center;margin-top:14px">प्रधान या पंचायत के बारे में शिकायत? राजस्थान संपर्क हेल्पलाइन <a href="tel:181" class="semi" style="color:var(--green-700)">181</a></p>
+    </form>
+
+    <aside class="stack-l sticky" style="margin-top:24px">
+      <div class="card">
+        <div class="bold" style="margin-bottom:14px">गुप्त शिकायत में क्या होता है?</div>
+        <ul class="checklist">
+          <li><i data-lucide="eye-off"></i><span>नाम और नंबर <b>सहेजा नहीं जाता</b> — किसी सूची या नोटिफिकेशन में नहीं दिखता</span></li>
+          <li><i data-lucide="user-check"></i><span>शिकायत पहले <b>केवल प्रधान</b> देखेंगे, फिर जिसे काम सौंपा जाए</span></li>
+          <li><i data-lucide="phone-off"></i><span>पंचायत आपसे संपर्क नहीं कर पाएगी — इसलिए जगह और समस्या साफ़ लिखें</span></li>
+          <li><i data-lucide="hash"></i><span>आपको शिकायत नंबर मिलेगा; एक नंबर से एक शिकायत का नियम यहां भी लागू है</span></li>
+        </ul>
+        <div class="alert info" style="margin-top:16px"><div class="ico" style="width:32px;height:32px"><i data-lucide="info"></i></div>
+          <div class="xs">शिकायत की स्थिति ऐप में नहीं दिखेगी। जानकारी के लिए शिकायत नंबर के साथ पंचायत कार्यालय से संपर्क करें।</div></div>
+      </div>
+      <div class="card">
+        <div class="row" style="margin-bottom:10px"><span class="ico sm red"><i data-lucide="siren"></i></span><div class="bold">आपात स्थिति?</div></div>
+        <p class="subtle">आपात स्थिति में शिकायत पेटी का इंतज़ार न करें — सीधे कॉल करें।</p>
+        <div class="grid" style="gap:10px;grid-template-columns:repeat(3,1fr);margin-top:12px">
+          <a class="btn btn-danger btn-sm" href="tel:112">112</a><a class="btn btn-outline btn-sm" href="tel:108">108</a><a class="btn btn-outline btn-sm" href="tel:101">101</a>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div></main>
+<script src="vendor/lucide.min.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>

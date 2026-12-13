@@ -26,29 +26,36 @@ The same responsive page produces both layouts:
 | 05 | **सूचना विवरण** | Notice detail (audio + share) | [mobile](screenshots/mobile/05-notice-detail.png) | [desktop](screenshots/desktop/05-notice-detail.png) | [HTML](prototype/notice-detail.html) |
 | 06 | **सरकारी योजनाएं** | Government schemes (offline state) | [mobile](screenshots/mobile/06-schemes.png) | [desktop](screenshots/desktop/06-schemes.png) | [HTML](prototype/schemes.html) |
 | 07 | **योजना विवरण** | Scheme detail | [mobile](screenshots/mobile/07-scheme-detail.png) | [desktop](screenshots/desktop/07-scheme-detail.png) | [HTML](prototype/scheme-detail.html) |
-| 08 | **शिकायत दर्ज करें** | File a complaint (box open) | [mobile](screenshots/mobile/08-complaint-form.png) | [desktop](screenshots/desktop/08-complaint-form.png) | [HTML](prototype/complaint.html) |
-| 09 | **शिकायत प्राप्त हुई** | Complaint received (number only) | [mobile](screenshots/mobile/09-complaint-received.png) | [desktop](screenshots/desktop/09-complaint-received.png) | [HTML](prototype/complaint-done.html) |
-| 10 | **शिकायत पहले से दर्ज** | One complaint per number reached | [mobile](screenshots/mobile/10-complaint-already-filed.png) | [desktop](screenshots/desktop/10-complaint-already-filed.png) | [HTML](prototype/complaint-limit.html) |
-| 11 | **शिकायत पेटी बंद** | Complaint box closed | [mobile](screenshots/mobile/11-complaint-box-closed.png) | [desktop](screenshots/desktop/11-complaint-box-closed.png) | [HTML](prototype/complaint-closed.html) |
-| 12 | **पंचायत टीम** | Panchayat team | [mobile](screenshots/mobile/12-panchayat-team.png) | [desktop](screenshots/desktop/12-panchayat-team.png) | [HTML](prototype/team.html) |
-| 13 | **आपातकालीन व हेल्पलाइन** | Emergency & helplines | [mobile](screenshots/mobile/13-emergency-contacts.png) | [desktop](screenshots/desktop/13-emergency-contacts.png) | [HTML](prototype/contacts.html) |
-| 14 | **अचरोल के बारे में** | About Achrol | [mobile](screenshots/mobile/14-about-village.png) | [desktop](screenshots/desktop/14-about-village.png) | [HTML](prototype/about.html) |
-| 15 | **कार्यालय सेवाएं** | Office services & links | [mobile](screenshots/mobile/15-office-services.png) | [desktop](screenshots/desktop/15-office-services.png) | [HTML](prototype/services.html) |
-| 16 | **विकास कार्य व बजट** | Development works & budget | [mobile](screenshots/mobile/16-development-works.png) | [desktop](screenshots/desktop/16-development-works.png) | [HTML](prototype/works.html) |
-| 17 | **फोटो गैलरी** | Photo gallery | [mobile](screenshots/mobile/17-gallery.png) | [desktop](screenshots/desktop/17-gallery.png) | [HTML](prototype/gallery.html) |
-| 18 | **मतदान व सुझाव** | Polls & suggestions | [mobile](screenshots/mobile/18-polls-suggestions.png) | [desktop](screenshots/desktop/18-polls-suggestions.png) | [HTML](prototype/polls.html) |
+| 08 | **शिकायत: मोबाइल नंबर** | Complaint step 1: mobile number, anonymous switch, 181 | [mobile](screenshots/mobile/08-complaint-mobile.png) | [desktop](screenshots/desktop/08-complaint-mobile.png) | [HTML](prototype/complaint.html) |
+| 09 | **शिकायत: WhatsApp कोड** | Complaint step 2: WhatsApp code | [mobile](screenshots/mobile/09-complaint-code.png) | [desktop](screenshots/desktop/09-complaint-code.png) | [HTML](prototype/complaint-otp.html) |
+| 10 | **कोड नहीं मिला** | Code not received: resend, change number, no-WhatsApp option | [mobile](screenshots/mobile/10-complaint-code-help.png) | [desktop](screenshots/desktop/10-complaint-code-help.png) | [HTML](prototype/complaint-otp-help.html) |
+| 11 | **शिकायत: विवरण** | Complaint step 3: details (named, verified) | [mobile](screenshots/mobile/11-complaint-form.png) | [desktop](screenshots/desktop/11-complaint-form.png) | [HTML](prototype/complaint-form.html) |
+| 12 | **गुप्त शिकायत** | Complaint step 3: anonymous | [mobile](screenshots/mobile/12-complaint-anonymous.png) | [desktop](screenshots/desktop/12-complaint-anonymous.png) | [HTML](prototype/complaint-anon.html) |
+| 13 | **शिकायत प्राप्त हुई** | Complaint received (number only) | [mobile](screenshots/mobile/13-complaint-received.png) | [desktop](screenshots/desktop/13-complaint-received.png) | [HTML](prototype/complaint-done.html) |
+| 14 | **शिकायत पहले से दर्ज** | One complaint per number reached | [mobile](screenshots/mobile/14-complaint-already-filed.png) | [desktop](screenshots/desktop/14-complaint-already-filed.png) | [HTML](prototype/complaint-limit.html) |
+| 15 | **शिकायत पेटी बंद** | Complaint box closed | [mobile](screenshots/mobile/15-complaint-box-closed.png) | [desktop](screenshots/desktop/15-complaint-box-closed.png) | [HTML](prototype/complaint-closed.html) |
+| 16 | **पंचायत टीम** | Panchayat team | [mobile](screenshots/mobile/16-panchayat-team.png) | [desktop](screenshots/desktop/16-panchayat-team.png) | [HTML](prototype/team.html) |
+| 17 | **सदस्य की जानकारी** | Team member details (popup) | [mobile](screenshots/mobile/17-team-member-details.png) | [desktop](screenshots/desktop/17-team-member-details.png) | [HTML](prototype/team-detail.html) |
+| 18 | **आपातकालीन व हेल्पलाइन** | Emergency & helplines | [mobile](screenshots/mobile/18-emergency-contacts.png) | [desktop](screenshots/desktop/18-emergency-contacts.png) | [HTML](prototype/contacts.html) |
+| 19 | **अचरोल के बारे में** | About Achrol | [mobile](screenshots/mobile/19-about-village.png) | [desktop](screenshots/desktop/19-about-village.png) | [HTML](prototype/about.html) |
+| 20 | **कार्यालय सेवाएं** | Office services & links | [mobile](screenshots/mobile/20-office-services.png) | [desktop](screenshots/desktop/20-office-services.png) | [HTML](prototype/services.html) |
+| 21 | **विकास कार्य व बजट** | Development works & budget | [mobile](screenshots/mobile/21-development-works.png) | [desktop](screenshots/desktop/21-development-works.png) | [HTML](prototype/works.html) |
+| 22 | **फोटो गैलरी** | Photo gallery | [mobile](screenshots/mobile/22-gallery.png) | [desktop](screenshots/desktop/22-gallery.png) | [HTML](prototype/gallery.html) |
+| 23 | **फोटो देखें** | Full-screen photo viewer | [mobile](screenshots/mobile/23-gallery-viewer.png) | [desktop](screenshots/desktop/23-gallery-viewer.png) | [HTML](prototype/gallery-view.html) |
+| 24 | **मतदान व सुझाव** | Polls & suggestions | [mobile](screenshots/mobile/24-polls-suggestions.png) | [desktop](screenshots/desktop/24-polls-suggestions.png) | [HTML](prototype/polls.html) |
+| 25 | **सूचना चालू करें** | Turn on notifications (choose ward) | [mobile](screenshots/mobile/25-notifications.png) | [desktop](screenshots/desktop/25-notifications.png) | [HTML](prototype/notify.html) |
 
 ### Staff panel (role-based)
 
 | # | Screen | English | Mobile | Desktop | Prototype |
 |---|---|---|---|---|---|
-| 19 | **स्टाफ लॉगिन (OTP)** | Staff login (mobile + OTP) | [mobile](screenshots/mobile/19-staff-login-otp.png) | [desktop](screenshots/desktop/19-staff-login-otp.png) | [HTML](prototype/admin-login.html) |
-| 20 | **डैशबोर्ड (प्रधान)** | Dashboard — Pradhan | [mobile](screenshots/mobile/20-pradhan-dashboard.png) | [desktop](screenshots/desktop/20-pradhan-dashboard.png) | [HTML](prototype/admin-dashboard.html) |
-| 21 | **शिकायत प्रबंधन (प्रधान)** | Complaint management — Pradhan | [mobile](screenshots/mobile/21-pradhan-complaints.png) | [desktop](screenshots/desktop/21-pradhan-complaints.png) | [HTML](prototype/admin-complaints.html) |
-| 22 | **शिकायत पेटी नियंत्रण** | Complaint box open/close & rules | [mobile](screenshots/mobile/22-complaint-box-control.png) | [desktop](screenshots/desktop/22-complaint-box-control.png) | [HTML](prototype/admin-box.html) |
-| 23 | **सदस्य व अनुमतियां** | Members & permissions — Pradhan only | [mobile](screenshots/mobile/23-members-permissions.png) | [desktop](screenshots/desktop/23-members-permissions.png) | [HTML](prototype/admin-users.html) |
-| 24 | **वार्ड पंच — मेरी शिकायतें** | Ward member: assigned complaints | [mobile](screenshots/mobile/24-ward-member-view.png) | [desktop](screenshots/desktop/24-ward-member-view.png) | [HTML](prototype/admin-ward.html) |
-| 25 | **नई सूचना (स्टाफ)** | Post notice — permitted staff | [mobile](screenshots/mobile/25-staff-post-notice.png) | [desktop](screenshots/desktop/25-staff-post-notice.png) | [HTML](prototype/admin-notice.html) |
+| 26 | **स्टाफ लॉगिन (WhatsApp कोड)** | Staff login (mobile + WhatsApp code) | [mobile](screenshots/mobile/26-staff-login-otp.png) | [desktop](screenshots/desktop/26-staff-login-otp.png) | [HTML](prototype/admin-login.html) |
+| 27 | **डैशबोर्ड (प्रधान)** | Dashboard — Pradhan | [mobile](screenshots/mobile/27-pradhan-dashboard.png) | [desktop](screenshots/desktop/27-pradhan-dashboard.png) | [HTML](prototype/admin-dashboard.html) |
+| 28 | **शिकायत प्रबंधन (प्रधान)** | Complaint management — Pradhan | [mobile](screenshots/mobile/28-pradhan-complaints.png) | [desktop](screenshots/desktop/28-pradhan-complaints.png) | [HTML](prototype/admin-complaints.html) |
+| 29 | **शिकायत पेटी नियंत्रण** | Complaint box open/close & rules | [mobile](screenshots/mobile/29-complaint-box-control.png) | [desktop](screenshots/desktop/29-complaint-box-control.png) | [HTML](prototype/admin-box.html) |
+| 30 | **सदस्य व अनुमतियां** | Members & permissions — Pradhan only | [mobile](screenshots/mobile/30-members-permissions.png) | [desktop](screenshots/desktop/30-members-permissions.png) | [HTML](prototype/admin-users.html) |
+| 31 | **वार्ड पंच — मेरी शिकायतें** | Ward member: assigned complaints | [mobile](screenshots/mobile/31-ward-member-view.png) | [desktop](screenshots/desktop/31-ward-member-view.png) | [HTML](prototype/admin-ward.html) |
+| 32 | **नई सूचना (स्टाफ)** | Post notice — permitted staff | [mobile](screenshots/mobile/32-staff-post-notice.png) | [desktop](screenshots/desktop/32-staff-post-notice.png) | [HTML](prototype/admin-notice.html) |
 
 ## Roles and permissions
 
@@ -59,15 +66,18 @@ The same responsive page produces both layouts:
 | **Ward member** | Ward panch | See **all** complaints and who each is assigned to; update only the complaints assigned to them |
 | **Villager** | Everyone, no login | Read information; **file a complaint only while the box is open**. They get a complaint number, with no tracking in the app. |
 
-Staff log in with **mobile number + OTP**. Only numbers the Pradhan has added can log in. Every change is recorded in an activity log.
+Staff log in with **mobile number + WhatsApp code**. Only numbers the Pradhan has added can log in. Every change is recorded in an activity log.
 
 ### Complaint box (शिकायत पेटी)
 
-- The Pradhan or an authorised person **opens and closes the box by hand**, e.g. weekly or every two weeks (screen 22).
-- When the box opens, villagers get a push notification. When it's closed, villagers see screen 11, with emergency numbers.
-- Filing needs **name, mobile number and ward**, plus an **internet connection** (no offline queue).
-- **One complaint per mobile number** each time the box opens. A second attempt shows screen 10.
-- An extra free check allows **one complaint per phone/browser** too, so nobody can bypass the limit by typing different numbers. Verifying villagers' numbers by OTP is a possible later step; it would cost one SMS per complaint.
+- The Pradhan or an authorised person **opens and closes the box by hand**, e.g. weekly or every two weeks (screen 29).
+- When the box opens, villagers who turned on notifications (screen 25) get a push notification. When it's closed, villagers see screen 15, with emergency numbers.
+- Filing takes three steps (screens 08–12): **mobile number → WhatsApp code → complaint**. A named complaint needs name and ward; it also needs an **internet connection** (no offline queue).
+- **Anonymous ("अपना नाम गुप्त रखें"):** still verified by the WhatsApp code, but name and number are not saved. Only the Pradhan sees it until it is assigned. The location button is hidden and the form asks for full details, because nobody can call back.
+- **No WhatsApp?** After a minute without a code, a named complaint can be filed without one. It is marked "सत्यापित नहीं" (not verified) and the panchayat calls to confirm before acting. Anonymous complaints always need the code.
+- Every complaint page points to the **Rajasthan Sampark helpline 181** for complaints about the Pradhan or the panchayat itself, and shows the privacy notice for the mobile number.
+- **One complaint per mobile number** each time the box opens. A second attempt shows screen 14.
+- An extra free check allows **one complaint per phone/browser** too, so nobody can bypass the limit by typing different numbers.
 - Notes on a complaint are **internal**: only the panchayat team sees them.
 
 ## Design decisions
@@ -85,7 +95,7 @@ Staff log in with **mobile number + OTP**. Only numbers the Pradhan has added ca
   - अन्य विभाग (sent to another department): red, cross
 - **Works offline.** Screen 06 shows the offline banner. Emergency numbers and schemes are cached on the phone.
 - **WhatsApp sharing** for notices and scheme pages. Complaints go only through the box, so WhatsApp can't be used to get around the limits.
-- **Audio notices** for residents who can't read. Staff record a voice note when posting a notice (screen 25).
+- **Audio notices** for residents who can't read. Staff record a voice note when posting a notice (screen 32).
 - **No official emblems.** The app uses its own "अ" logo, so it can't be mistaken for an official government site.
 
 ### Colours

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>स्वच्छता अभियान · फोटो गैलरी · ई-पंचायत अचरोल</title>
+<meta name="theme-color" content="#0d1210">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-layout="overlay">
+<!-- Opened by tapping a photo in the gallery. Swipe (phone) or arrows / keyboard (desktop);
+     Back or ✕ returns to the gallery. -->
+<div class="viewer" role="dialog" aria-label="फोटो">
+  <div class="vbar">
+    <a class="vbtn" href="gallery.html" aria-label="बंद करें"><i data-lucide="x"></i></a>
+    <div style="flex:1;min-width:0">
+      <div class="semi" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">स्वच्छता अभियान</div>
+      <div class="xs" style="color:#a9b8b0">3 / 24</div>
+    </div>
+    <a class="vbtn" href="#" aria-label="शेयर करें"><i data-lucide="share-2"></i></a>
+    <a class="vbtn" href="#" aria-label="डाउनलोड"><i data-lucide="download"></i></a>
+  </div>
+
+  <div class="stage">
+    <div class="ph ph1 photo"><span class="ph-note">फोटो</span><i data-lucide="image" style="width:56px;height:56px"></i></div>
+    <a class="vbtn nav prev" href="#" aria-label="पिछली फोटो"><i data-lucide="chevron-left"></i></a>
+    <a class="vbtn nav next" href="#" aria-label="अगली फोटो"><i data-lucide="chevron-right"></i></a>
+  </div>
+
+  <div class="caption">
+    <div class="semi" style="font-size:17px">मुख्य बाज़ार में सफाई अभियान — 40 स्वयंसेवक शामिल हुए</div>
+    <div class="small" style="color:#a9b8b0;margin-top:4px">विकास कार्य · 6 दिसंबर 2026</div>
+    <div class="dots"><span></span><span></span><span class="on"></span><span></span><span></span><span></span></div>
+    <div class="strip">
+      <div class="ph ph2"><i data-lucide="image"></i></div>
+      <div class="ph ph3"><i data-lucide="image"></i></div>
+      <div class="ph ph1 on"><i data-lucide="image"></i></div>
+      <div class="ph ph6"><i data-lucide="image"></i></div>
+      <div class="ph ph5"><i data-lucide="image"></i></div>
+      <div class="ph ph4"><i data-lucide="image"></i></div>
+    </div>
+  </div>
+</div>
+<script src="vendor/lucide.min.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>
