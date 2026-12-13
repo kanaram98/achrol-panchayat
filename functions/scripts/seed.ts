@@ -346,7 +346,8 @@ async function uploadPhotos(): Promise<number> {
     const bucket = getStorage().bucket();
     await bucket.deleteFiles({ prefix: 'public/team/' });
     for (const [id, svg] of Object.entries(photos)) {
-      const path = `public/team/${id}/seed.svg`;
+      // A new name each run: clearing the old cards fires the photo-cleanup trigger, which must not hit the new file.
+      const path = `public/team/${id}/seed-${now.getTime()}.svg`;
       await bucket.file(path).save(Buffer.from(svg), { contentType: 'image/svg+xml', resumable: false });
       const p = team.find((t) => t.id === id);
       if (p) p.photoPath = path;
@@ -563,8 +564,10 @@ if (curSession) {
 
 const complaints = c.map((x) => {
   const number = `ACH-${thisYear}-${String(x.seq).padStart(4, '0')}`;
-  const assigned = x.to ? new Timestamp(x.created.seconds + 3 * 3600, 0) : null;
-  const done = x.resolve || x.reject ? new Timestamp(x.created.seconds + 30 * 3600, 0) : null;
+  // 3 h / 30 h after filing, but never later than now (this morning's complaints).
+  const later = (h: number) => new Timestamp(Math.min(x.created.seconds + h * 3600, Math.floor(now.getTime() / 1000) - 60), 0);
+  const assigned = x.to ? later(3) : null;
+  const done = x.resolve || x.reject ? later(30) : null;
   const notes = [
     ...(x.to && !(x.notes ?? []).some((n) => n[1] === 'assign')
       ? [[P, 'assign', '', assigned!] as [string, 'assign', string, Timestamp]] : []),
@@ -624,7 +627,7 @@ const activity = [
   }))),
   ...(curSession ? [{ at: at(0, 10), actor: actorOf(P), action: 'box.open', target: { type: 'box', id: curSession }, summary: 'शिकायत पेटी खोली · सबको सूचना भेजी' }] : []),
   { at: at(-1, 16, 5), actor: actorOf(P), action: 'member.update', target: { type: 'member', id: 'u-ramesh' }, summary: 'रमेश कुमार की अनुमतियां बदलीं — सामग्री संपादन: बंद → चालू' },
-  { at: at(-1, 11), actor: actorOf('u-vikas'), action: 'content.create', target: { type: 'gallery', id: 'g1' }, summary: 'गैलरी फोटो "स्वच्छता अभियान" जोड़ा' },
+  { at: at(-1, 11), actor: actorOf('u-vikas'), action: 'content.create', target: { type: 'gallery', id: 'g1' }, summary: 'गैलरी फोटो "स्वच्छता अभियान" जोड़ी' },
   { at: at(0, 9, 30), actor: actorOf('u-ramesh'), action: 'notice.create', target: { type: 'notice', id: 'n1' }, summary: 'नई सूचना बनाई — "पानी की आपूर्ति बंद रहेगी" · वार्ड 3, 4, 5, 6' },
   { at: at(0, 11, 30), actor: actorOf('u-ward-5'), action: 'content.update', target: { type: 'team', id: 't12' }, summary: 'अपनी टीम प्रोफ़ाइल बदली — पता, मिलने का समय' },
 ];

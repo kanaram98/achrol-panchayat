@@ -204,7 +204,7 @@ Direct Firestore reads. Lists use `limit()` and pagination (`startAfter`).
 | Dashboard counts | `getCountFromServer()` on `complaints` by status / ward / category (1 read per 1,000 matched) |
 | Members picker | `members` where `active == true` |
 | My profile | `team` where `memberUid == me` (one card); save with `updateDoc` of the self-editable fields; photo: crop square, resize to ≈ 512 px WebP in the browser, `uploadBytes` to `public/team/{id}/{Date.now()}.webp`, then set `photoPath` |
-| Activity (Pradhan) | `activity` order by `at` desc, limit 50 |
+| Activity (Pradhan) | `activity` [where `target.type` in (kind) ] [where `actor.uid` == (member, `null` for villagers/system) ] where `at` >= (period start) order by `at` desc, limit 50, "see older" raises the limit by 50 (indexes in `firestore.indexes.json`) |
 | Gram Sabha report | `complaintReport` rows for the period (so anonymous complaints are counted for any member with `reports.view`), plus `team`, `works` of the period's financial year and `polls`; the page is printed / saved as PDF and the CSV built in the browser |
 
 **Content edits** (`notices`, `schemes`, `contacts`, `team`, `works`, `gallery`, `polls`) are plain `setDoc`/`updateDoc` calls with `updatedBy: uid` and `updatedAt: serverTimestamp()`; rules validate them. A member may also update their own `team` card (self-editable fields only).
