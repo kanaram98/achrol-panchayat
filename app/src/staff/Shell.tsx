@@ -22,6 +22,7 @@ function menuFor(me: Member, L: LFn, counts: { fresh: number; mine: number; boxO
   const has = (perm: Perm) => can(me, perm);
   const items: Item[] = [];
   if (p || has('complaints.assign')) items.push({ to: '/staff/dashboard', icon: <LayoutDashboard />, label: L('डैशबोर्ड', 'Dashboard'), short: L('डैशबोर्ड', 'Home') });
+  else if (has('families.manage')) items.push({ to: '/staff/dashboard/village', icon: <LayoutDashboard />, label: L('डैशबोर्ड', 'Dashboard'), short: L('डैशबोर्ड', 'Home') });
   if (!p) items.push({ to: '/staff/mine', icon: <ClipboardList />, label: L('मुझे सौंपी गईं', 'Assigned to me'), short: L('सौंपी गईं', 'Assigned'), count: counts.mine || undefined });
   items.push({ to: '/staff/complaints', icon: <Inbox />, label: L('शिकायतें', 'Complaints'), short: L('शिकायतें', 'Complaints'), count: (p || has('complaints.assign')) ? counts.fresh || undefined : undefined });
   if (has('box.control')) items.push({ to: '/staff/box', icon: <Archive />, label: L('शिकायत पेटी', 'Complaint box'), short: L('पेटी', 'Box'), open: counts.boxOpen });
@@ -110,7 +111,7 @@ function SignedIn({ me }: { me: Member }) {
   const items = menuFor(me, L, counts);
   const isOn = (to: string) => pathname === to || pathname.startsWith(`${to}/`);
   const depth = pathname.split('/').filter(Boolean).length;
-  const showBack = depth > 2;
+  const showBack = depth > 2 && !pathname.startsWith('/staff/dashboard');
   const pradhan = isPradhan(me);
 
   // Phones: up to four main items, then "more" with everything.

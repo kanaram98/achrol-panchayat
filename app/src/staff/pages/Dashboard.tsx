@@ -14,6 +14,7 @@ import { can, isPradhan, useMe } from '../auth';
 import { useActivity, useComplaints, useSession } from '../data';
 import { useL } from '../l';
 import { Loading, StatusBadge } from '../ui';
+import DashTabs from '../DashTabs';
 import type { Complaint } from '../types';
 
 const CATS = ['water', 'streetlight', 'drain', 'sanitation', 'road', 'electricity', 'other'] as const;
@@ -55,7 +56,7 @@ export default function Dashboard() {
     return complaints.data.filter((c) => (c.createdAt?.toMillis() ?? Date.now()) >= from);
   }, [complaints.data, months]);
 
-  if (complaints.loading && !complaints.data.length) return <Loading />;
+  if (complaints.loading && !complaints.data.length) return <><DashTabs /><Loading /></>;
 
   const latest = complaints.data.filter((c) => c.status === 'new').slice(0, 5);
   const shownLatest = latest.length ? latest : complaints.data.slice(0, 5);
@@ -63,6 +64,7 @@ export default function Dashboard() {
 
   return (
     <>
+      <DashTabs />
       <div className="row-between wrap" style={{ marginBottom: 20, gap: 12 }}>
         <div>
           <div className="bold" style={{ fontSize: 20 }}>{L(`नमस्ते, ${firstName} जी 🙏`, `Namaste, ${firstName} ji 🙏`)}</div>

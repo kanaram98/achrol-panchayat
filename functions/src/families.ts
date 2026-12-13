@@ -3,14 +3,14 @@
 // village counts in stats/village stay in step. Clients can read only the summary docs
 // (families/{id}) and stats/village; the private detail (members, last-4 numbers, mobile) is
 // returned only by getFamily, which logs the view.
-import { FieldValue, type Timestamp } from 'firebase-admin/firestore';
+import { FieldValue, type DocumentReference, type Timestamp } from 'firebase-admin/firestore';
 import { onCall } from 'firebase-functions/v2/https';
 import { callableOptions, db, fail, isId, isStr } from './lib/app.js';
 import { logActivity } from './lib/activity.js';
-import { actorOf, requirePerm, requirePradhan } from './lib/guard.js';
+import { actorOf, requirePerm, requirePradhan, type Caller } from './lib/guard.js';
 import {
-  changeText, cleanFamily, detailOf, summarise, tallyDelta,
-  type FamilyDetail, type FamilyInput, type FamilySummary,
+  changeText, cleanFamily, detailOf, followChangeText, summarise, tallyDelta, withFollow, FOLLOW, GAP_KEYS,
+  type FamilyDetail, type FamilyInput, type FamilySummary, type Follow, type GapKey,
 } from './lib/family.js';
 
 const STATS = 'stats/village';
@@ -56,15 +56,28 @@ export const saveFamily = onCall<{ id?: string; family: unknown }>(callableOptio
   if (same.docs.some((x) => x.id !== id)) fail('already-exists', 'family-exists');
 
   const ref = id ? db.collection('families').doc(id) : db.collection('families').doc();
+  await writeFamily(caller, ref, !!id, (before) => ({ input, text: changeText(before, input) }));
+  return { id: ref.id };
+});
+
+/**
+ * Saves a family in one transaction: summary, private detail with history, village counts and
+ * the activity entry. make() gets what is saved now (null for a new family) and returns the new
+ * data; it may fail() to stop.
+ */
+async function writeFamily(
+  caller: Caller, ref: DocumentReference, mustExist: boolean,
+  make: (before: FamilyInput | null) => { input: FamilyInput; text: string },
+): Promise<void> {
   const detailRef = ref.collection('private').doc('detail');
   const actor = actorOf(caller);
-  const summary = summarise(input);
   await db.runTransaction(async (tx) => {
     const [old, oldDetail] = await Promise.all([tx.get(ref), tx.get(detailRef)]);
-    if (id && !old.exists) fail('not-found', 'not-found');
+    if (mustExist && !old.exists) fail('not-found', 'not-found');
     const before = old.exists ? old.data() as FamilySummary : null;
     const beforeInput = before && oldDetail.exists ? inputOf(before, oldDetail.data() as FamilyDetail) : null;
-    const text = changeText(beforeInput, input);
+    const { input, text } = make(beforeInput);
+    const summary = summarise(input);
     const history = ((oldDetail.get('history') as HistoryEntry[] | undefined) ?? []);
     const now = FieldValue.serverTimestamp();
     const stamp = { updatedAt: now, updatedBy: { uid: caller.uid, name: caller.m.name } };
@@ -83,7 +96,24 @@ export const saveFamily = onCall<{ id?: string; family: unknown }>(callableOptio
     if (Object.keys(delta).length) tx.set(db.doc(STATS), { ...incrementsOf(delta), updatedAt: now }, { merge: true });
     logActivity(actor, old.exists ? 'family.update' : 'family.create', { type: 'family', id: ref.id }, `${label(summary)} — ${text}`, tx);
   });
-  return { id: ref.id };
+}
+
+/** One gap's follow-up from the scheme-gaps list (pid for a person's pension gap). */
+export const setFollowUp = onCall<{ id: string; kind: string; pid?: string | null; follow: string }>(callableOptions, async (req) => {
+  const caller = await requirePerm(req, 'families.manage');
+  const { id, kind, follow } = req.data ?? ({} as { id: string; kind: string; follow: string });
+  const pid = req.data?.pid ?? null;
+  if (!isId(id) || !(GAP_KEYS as string[]).includes(kind) || !(FOLLOW as readonly string[]).includes(follow)) fail('invalid-argument', 'invalid-input');
+  if (pid != null && !(typeof pid === 'string' && /^[a-z0-9]{4,12}$/.test(pid))) fail('invalid-argument', 'invalid-input');
+  const ref = db.collection('families').doc(id);
+  await writeFamily(caller, ref, true, (before) => {
+    if (!before) fail('not-found', 'not-found');
+    const input = withFollow(before, kind as GapKey, pid, follow as Follow);
+    if (!input) fail('failed-precondition', 'gap-closed');
+    const name = pid ? before.members.find((m) => m.id === pid)?.name ?? null : null;
+    return { input, text: followChangeText(kind as GapKey, name, follow as Follow) };
+  });
+  return { ok: true };
 });
 
 export const getFamily = onCall<{ id: string }>(callableOptions, async (req) => {

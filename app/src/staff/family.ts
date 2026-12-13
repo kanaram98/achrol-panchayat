@@ -1,7 +1,7 @@
 // Village register on the staff side (docs/03-database-schema.md#familiesid): types that mirror
 // functions/src/lib/family.ts, Hindi/English labels and the live queries.
-import { useMemo } from 'react';
-import { collection, doc, query, where, type Timestamp } from 'firebase/firestore';
+import { useEffect, useMemo, useState } from 'react';
+import { collection, doc, getCountFromServer, query, Timestamp, where } from 'firebase/firestore';
 import { db } from '../lib/firebase';
 import { useDocData, useQueryData } from '../lib/data';
 import type { LFn } from './l';
@@ -152,3 +152,57 @@ export const WARD_FACILITY_KINDS = ['handpump', 'streetlight', 'tank', 'anganwad
 export const masked = (last4: string | null, groups = 2) => (last4 ? `${'XXXX '.repeat(groups)}${last4}` : '—');
 export const maskPhone = (p: string | null) => (p ? `+91 ${p.slice(0, 5)} •••${p.slice(-2)}` : '—');
 export const pct = (n: number, d: number) => (d ? Math.round((n / d) * 100) : 0);
+
+// ---------- scheme gaps (dashboard) ----------
+export const GAP_ORDER: GapKey[] = ['pension.old', 'pension.widow', 'pension.disabled', 'card', 'tap', 'house', 'lpg', 'toilet', 'jobcard', 'power'];
+export const isPersonGap = (k: GapKey) => k.startsWith('pension.');
+export const isGapKey = (k: string | null): k is GapKey => !!k && (GAP_ORDER as string[]).includes(k);
+/** Follow-up steps a gap can take: job card and facilities only "applied" or not. */
+export const followSteps = (k: GapKey): Follow[] => (isPersonGap(k) || k === 'card' || k === 'house' ? ['none', 'applied', 'sanctioned'] : ['none', 'applied']);
+export const followClass = (f: Follow) => (f === 'sanctioned' ? 'y' : f === 'applied' ? 'w' : 'na');
+
+/** "people · old-age pension" under a gap tile. */
+export function gapScheme(k: GapKey, L: LFn): string {
+  const unit = isPersonGap(k) ? L('लोग', 'people') : L('परिवार', 'families');
+  const scheme = {
+    'pension.old': L('वृद्धावस्था पेंशन', 'old-age pension'), 'pension.widow': L('विधवा पेंशन', 'widow pension'),
+    'pension.disabled': L('दिव्यांग पेंशन', 'disability pension'), card: L('खाद्य सुरक्षा', 'food security'),
+    tap: L('जल जीवन मिशन', 'Jal Jeevan Mission'), house: L('PM आवास', 'PM Awas'), lpg: L('उज्ज्वला', 'Ujjwala'),
+    toilet: L('स्वच्छ भारत', 'Swachh Bharat'), jobcard: L('मनरेगा', 'MGNREGA'), power: L('सौभाग्य', 'Saubhagya'),
+  }[k];
+  return `${unit} · ${scheme}`;
+}
+
+/** How a gap is counted, in one line. */
+export function gapRule(k: GapKey, L: LFn): string {
+  return {
+    'pension.old': L('उम्र 60 या ज़्यादा, और पेंशन "कोई नहीं" दर्ज (विधवा या दिव्यांग अपनी सूची में)', 'Aged 60 or more with pension "none" (widows and disabled people are in their own lists)'),
+    'pension.widow': L('विधवा, उम्र 18 या ज़्यादा, और पेंशन "कोई नहीं" दर्ज', 'Widow aged 18 or more with pension "none"'),
+    'pension.disabled': L('दिव्यांग, और पेंशन "कोई नहीं" दर्ज', 'Disabled with pension "none"'),
+    card: L('परिवार का राशन कार्ड "कार्ड नहीं" दर्ज', 'Family ration card recorded as "no card"'),
+    house: L('मकान कच्चा, और PM आवास स्वीकृत नहीं', 'Kutcha house without PM Awas sanction'),
+    jobcard: L('BPL, AAY या राज्य BPL कार्ड, पर जॉब कार्ड नहीं', 'BPL, AAY or State BPL card but no job card'),
+    toilet: L('शौचालय "नहीं" या "आवेदन किया"', 'Toilet "no" or "applied"'),
+    tap: L('नल कनेक्शन "नहीं" या "आवेदन किया"', 'Tap connection "no" or "applied"'),
+    lpg: L('गैस कनेक्शन "नहीं" या "आवेदन किया"', 'Gas connection "no" or "applied"'),
+    power: L('बिजली "नहीं" या "आवेदन किया"', 'Electricity "no" or "applied"'),
+  }[k];
+}
+
+export const useFamiliesWithGap = (k: GapKey | null) =>
+  useQueryData<Family>(k ? query(collection(db, 'families'), where('gaps', 'array-contains', k)) : null, [k]);
+
+/** Families added in the last `days` days (a server count, re-run when `total` changes). */
+export function useAddedSince(days: number, total: number | undefined): number | null {
+  const [n, setN] = useState<number | null>(null);
+  useEffect(() => {
+    if (total == null) return;
+    let live = true;
+    const since = Timestamp.fromMillis(Date.now() - days * 86_400_000);
+    getCountFromServer(query(collection(db, 'families'), where('createdAt', '>=', since)))
+      .then((r) => { if (live) setN(r.data().count); })
+      .catch(() => { if (live) setN(null); });
+    return () => { live = false; };
+  }, [days, total]);
+  return n;
+}
