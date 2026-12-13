@@ -25,7 +25,11 @@ async function activeMemberByPhone(phone: string): Promise<{ id: string; m: Memb
 /** Sends the code. Returns the WhatsApp message id when one was sent. */
 async function deliver(phone: string, code: string, lang: 'hi' | 'en'): Promise<string | null> {
   const mode = OTP_SENDER.value();
-  if (mode === 'fixed') return null;
+  if (mode === 'fixed') {
+    // Test setups: no message; the emulator still prints it so scripted checks can read it.
+    if (isEmulator) logger.info(`[otp] ${phone}: ${code} (fixed)`);
+    return null;
+  }
   if (mode === 'log') {
     if (!isEmulator) {
       logger.error('OTP_SENDER=log only works in the emulator; set fixed or whatsapp for this project');
