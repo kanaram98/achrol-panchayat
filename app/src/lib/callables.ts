@@ -53,6 +53,8 @@ export const transferPradhan = fn<{ toUid: string; oldRole: 'staff' | 'inactive'
 export function reasonOf(e: unknown): string {
   const err = e as { details?: { reason?: string }; code?: string } | null;
   if (err?.details?.reason) return err.details.reason;
+  // Direct Firestore/Storage writes refused by the security rules
+  if (err?.code === 'permission-denied' || err?.code === 'storage/unauthorized') return 'permission-denied';
   if (!navigator.onLine || err?.code === 'functions/unavailable' || err?.code === 'functions/deadline-exceeded') return 'network';
   return 'unknown';
 }

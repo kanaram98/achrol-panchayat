@@ -30,8 +30,31 @@ export const routes: RouteObject[] = [
       { path: '/polls', lazy: page(() => import('./pages/Polls')) },
       { path: '/services', lazy: page(() => import('./pages/Services')) },
       { path: '/more', lazy: page(() => import('./pages/More')) },
-      { path: '/staff/login', lazy: page(() => import('./pages/StaffLogin')) },
       { path: '*', lazy: page(() => import('./pages/NotFound')) },
+    ],
+  },
+  {
+    // Staff panel: its own chunk, layout and sign-in state (villagers never load it).
+    path: '/staff',
+    lazy: page(() => import('./staff/Root')),
+    HydrateFallback: () => null,
+    children: [
+      { path: 'login', lazy: page(() => import('./staff/pages/Login')) },
+      {
+        lazy: page(() => import('./staff/Shell')),
+        children: [
+          { index: true, lazy: page(() => import('./staff/pages/Index')) },
+          { path: 'dashboard', lazy: page(() => import('./staff/pages/Dashboard')) },
+          { path: 'complaints', lazy: page(() => import('./staff/pages/Complaints')) },
+          { path: 'complaints/:number', lazy: page(() => import('./staff/pages/ComplaintDetail')) },
+          { path: 'mine', lazy: page(() => import('./staff/pages/Mine')) },
+          { path: 'box', lazy: page(() => import('./staff/pages/Box')) },
+          { path: 'notices', lazy: page(() => import('./staff/pages/Notices')) },
+          { path: 'notices/new', lazy: page(() => import('./staff/pages/NoticeEdit')) },
+          { path: 'notices/:id', lazy: page(() => import('./staff/pages/NoticeEdit')) },
+          { path: '*', lazy: page(() => import('./pages/NotFound')) },
+        ],
+      },
     ],
   },
 ];

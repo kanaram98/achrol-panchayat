@@ -550,6 +550,19 @@
     "invalid-input": "Some details are missing or wrong, please check and send again",
     "whatsapp-failed": "The code could not be sent, please try again",
     "network": "No internet — check the connection and try again",
-    "unknown": "Something went wrong, please try again"
+    "unknown": "Something went wrong, please try again",
+    "assignee-inactive": "This member is inactive, choose someone else",
+    "box-open": "The complaint box is already open",
+    "has-open-complaints": "This member has open complaints — assign them to someone else first",
+    "not-found": "This record was not found",
+    "not-signed-in": "Please log in again",
+    "not-yourself": "You cannot make this change for yourself",
+    "note-required": "Describe how it was resolved",
+    "phone-taken": "This number already belongs to a member",
+    "recent-login-required": "For safety, verify your number again first",
+    "wrong-status": "The complaint status has changed, reopen the page",
+    "already-voted": "You have already voted",
+    "poll-closed": "Voting has closed",
+    "permission-denied": "You don't have permission for this"
   }
 }

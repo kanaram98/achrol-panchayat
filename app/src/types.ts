@@ -66,6 +66,9 @@ export interface Notice extends Doc {
   expiresAt: Timestamp | null;
   event: { at: Timestamp; endAt: Timestamp | null; place: I18n; chair: I18n | null } | null;
   source: I18n | null;
+  createdBy?: string;
+  createdAt?: Timestamp;
+  updatedAt?: Timestamp;
 }
 
 export type SchemeCategory =

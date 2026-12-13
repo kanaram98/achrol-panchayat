@@ -170,13 +170,14 @@ main { padding: 16px 0 104px; }
   padding: 6px 6px calc(8px + env(safe-area-inset-bottom));
   box-shadow: 0 -4px 16px rgba(28, 36, 32, .06);
 }
-.bottomnav a {
+.bottomnav a, .bottomnav button {
   display: flex; flex-direction: column; align-items: center; gap: 2px;
   font-size: 12px; font-weight: 600; color: var(--ink-3); padding: 4px 0;
+  background: none; border: 0; font-family: inherit; cursor: pointer; text-align: center; line-height: 1.3;
 }
-.bottomnav a .ic { width: 52px; height: 30px; border-radius: 999px; display: grid; place-items: center; }
-.bottomnav a.on { color: var(--green-800); }
-.bottomnav a.on .ic { background: var(--green-100); }
+.bottomnav a .ic, .bottomnav button .ic { width: 52px; height: 30px; border-radius: 999px; display: grid; place-items: center; }
+.bottomnav a.on, .bottomnav button.on { color: var(--green-800); }
+.bottomnav a.on .ic, .bottomnav button.on .ic { background: var(--green-100); }
 .bottomnav a.cta .ic { background: var(--terracotta-600); color: #fff; }
 @media (min-width: 768px) { .bottomnav { display: none; } }
 
