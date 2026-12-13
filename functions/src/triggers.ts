@@ -88,6 +88,9 @@ function contentTrigger(col: string) {
       if (old && old !== after?.photoPath) await bucket().file(old).delete().catch((err) => logger.warn(`delete ${old}`, err));
     }
 
+    // A save that changed nothing (or only the stamp) is not worth a log line.
+    if (before && after && Object.keys({ ...before, ...after }).every((k) => ['updatedAt', 'updatedBy'].includes(k)
+      || JSON.stringify(before[k]) === JSON.stringify(after[k]))) return;
     const actor = await writer(e);
     if (!actor) return;
     const own = col === 'team' && (after ?? before)?.memberUid === actor.uid;
