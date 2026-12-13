@@ -8,10 +8,12 @@
 import { initializeApp } from 'firebase-admin/app';
 import { getFirestore, Timestamp, type WriteBatch } from 'firebase-admin/firestore';
 import { getStorage } from 'firebase-admin/storage';
+import { getAuth } from 'firebase-admin/auth';
 
 const PROJECT = 'demo-achrol-panchayat';
 process.env.FIRESTORE_EMULATOR_HOST ??= '127.0.0.1:8080';
 process.env.FIREBASE_STORAGE_EMULATOR_HOST ??= '127.0.0.1:9199';
+process.env.FIREBASE_AUTH_EMULATOR_HOST ??= '127.0.0.1:9099';
 process.env.GCLOUD_PROJECT = PROJECT;
 if (!PROJECT.startsWith('demo-')) throw new Error('Seed only runs against a demo-* emulator project');
 
@@ -19,11 +21,13 @@ initializeApp({ projectId: PROJECT, storageBucket: `${PROJECT}.appspot.com` });
 const db = getFirestore();
 
 const boxClosed = process.argv.includes('--box=closed');
-const SEED_UID = 'seed-pradhan';
+const SEED_UID = 'u-pradhan';
 
 // ---------- time helpers (local time) ----------
 const now = new Date();
+// "Today" times are placed relative to now (13:00 = now), so nothing seeded today lies in the future.
 function at(dayOffset: number, hour = 10, minute = 0): Timestamp {
+  if (dayOffset === 0) return Timestamp.fromMillis(now.getTime() - ((13 - hour) * 60 - minute) * 60_000);
   const d = new Date(now);
   d.setDate(d.getDate() + dayOffset);
   d.setHours(hour, minute, 0, 0);
@@ -31,7 +35,8 @@ function at(dayOffset: number, hour = 10, minute = 0): Timestamp {
 }
 const nowTs = Timestamp.fromDate(now);
 const hi = (text: string, en?: string) => (en ? { hi: text, en } : { hi: text });
-const stamp = { updatedAt: nowTs, updatedBy: SEED_UID };
+// Seeded records are stamped "seed", so the emulator's activity triggers don't log them as someone's edit.
+const stamp = { updatedAt: nowTs, updatedBy: 'seed' };
 
 // ---------- settings ----------
 const closesAt = new Date(now.getTime() + 5 * 3600_000);
@@ -84,7 +89,7 @@ const village = {
 type NoticeSeed = Record<string, unknown> & { id: string };
 const notice = (n: NoticeSeed) => ({
   wards: [], audioPath: null, attachments: [], pinned: false, status: 'published', notify: true,
-  expiresAt: null, event: null, source: null, createdBy: SEED_UID, createdAt: n.publishedAt, updatedAt: n.publishedAt, ...n,
+  expiresAt: null, event: null, source: null, createdBy: 'seed', createdAt: n.publishedAt, updatedAt: n.publishedAt, ...n,
 });
 const notices = [
   notice({
@@ -293,7 +298,7 @@ const contacts = [
 order = 0;
 const person = (group: 'head' | 'office' | 'ward', name: string, designation: [string, string], phone: string, address: string | null, extra: Record<string, unknown> = {}) => ({
   id: `t${++order}`, group, name: hi(name), designation: hi(...designation), ward: null, phone, showPhone: true,
-  address, showAddress: true, photoPath: null as string | null, message: null, hours: null, memberUid: null, order, ...stamp, ...extra,
+  address, showAddress: true, photoPath: null as string | null, message: null, hours: null, memberUid: null as string | null, order, ...stamp, ...extra,
 });
 const wardNames = ['सुरेश चंद', 'सीता देवी', 'भंवरलाल', 'राधा कुमारी', 'रामेश्वर प्रसाद', 'मंजू देवी', 'हरिराम', 'पूजा कुमारी', 'कैलाश चंद', 'संतोष देवी', 'महेश कुमार'];
 const wardStreets = ['मंदिर वाली गली', 'स्कूल वाली गली', 'मुख्य बाज़ार', 'तालाब के पास', 'बस स्टैंड के पास', 'पुराना कुआं',
@@ -475,16 +480,181 @@ const polls = [
   },
 ];
 
+// ---------- members (people who log in) ----------
+// Each member's id is their Auth uid; their Team card links back with memberUid.
+type Perm = 'notices.post' | 'box.control' | 'complaints.assign' | 'content.edit' | 'polls.manage' | 'reports.view';
+interface SeedMember { uid: string; teamId: string; role: 'pradhan' | 'staff' | 'ward'; perms: Perm[] }
+const seedMembers: SeedMember[] = [
+  { uid: 'u-pradhan', teamId: 't1', role: 'pradhan', perms: [] },
+  { uid: 'u-ramesh', teamId: 't3', role: 'staff', perms: ['notices.post', 'box.control', 'content.edit'] },
+  { uid: 'u-vikas', teamId: 't4', role: 'staff', perms: ['content.edit'] },
+  ...wardNames.map((_, i) => ({ uid: `u-ward-${i + 1}`, teamId: `t${8 + i}`, role: 'ward' as const, perms: [] as Perm[] })),
+];
+const members = seedMembers.map((s) => {
+  const card = team.find((t) => t.id === s.teamId)!;
+  card.memberUid = s.uid;
+  return {
+    id: s.uid,
+    name: card.name.hi.replace(/^श्रीमती /, ''),
+    phone: card.phone,
+    role: s.role,
+    ward: card.ward,
+    designation: card.designation,
+    perms: Object.fromEntries(s.perms.map((p) => [p, true])),
+    active: true,
+    lastLoginAt: null,
+    createdAt: at(-60), createdBy: SEED_UID, updatedAt: at(-30), updatedBy: SEED_UID,
+  };
+});
+const memberName = (uid: string) => members.find((m) => m.id === uid)!.name;
+const actorOf = (uid: string) => {
+  const m = members.find((x) => x.id === uid)!;
+  return { uid, name: m.name, role: m.role };
+};
+
+// ---------- box sessions & complaints ----------
+const thisYear = Number(new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(now).slice(0, 4));
+const prevSession = `S-${new Date(now.getTime() - 8 * 86400_000).toISOString().slice(0, 10)}-seed`;
+const curSession = boxClosed ? null : (box.sessionId as string);
+
+type Cat = 'water' | 'electricity' | 'road' | 'drain' | 'sanitation' | 'streetlight' | 'other';
+interface SeedComplaint {
+  seq: number; session: string; cat: Cat; ward: number; text: string; landmark?: string;
+  who?: [string, string] | null;            // [name, phone]; null = anonymous
+  verified?: boolean;
+  status: 'new' | 'assigned' | 'in_progress' | 'resolved' | 'rejected';
+  priority?: 'normal' | 'urgent';
+  to?: string;                              // assignee uid
+  created: Timestamp;
+  notes?: [string, 'note' | 'status' | 'assign' | 'reject', string, Timestamp][];   // [by uid, type, text, at]
+  resolve?: string;
+  reject?: string;
+}
+const P = 'u-pradhan';
+const c: SeedComplaint[] = [
+  { seq: 31, session: prevSession, cat: 'water', ward: 5, text: 'बस स्टैंड के पास वाले हैंडपंप से गंदा पानी आ रहा है।', who: ['रामलाल जाट', '+919000000201'], status: 'resolved', to: 'u-ward-5', created: at(-8, 10, 40), resolve: 'हैंडपंप की सफ़ाई करवाई, अब साफ़ पानी आ रहा है।' },
+  { seq: 32, session: prevSession, cat: 'streetlight', ward: 9, text: 'पानी की टंकी के पास 3 लाइटें एक हफ़्ते से बंद हैं।', who: ['सुरेश सैनी', '+919000000202'], status: 'resolved', to: 'u-ward-9', created: at(-8, 11, 5), resolve: 'तीनों लाइटें बदल दी गईं।' },
+  { seq: 33, session: prevSession, cat: 'drain', ward: 2, text: 'स्कूल वाली गली में नाली टूटी है, पानी घरों के सामने भरता है।', landmark: 'राजकीय विद्यालय के पीछे', who: ['कमलेश देवी', '+919000000203'], status: 'resolved', to: 'u-ward-2', created: at(-8, 12, 20), resolve: 'नाली की मरम्मत पूरी।' },
+  { seq: 34, session: prevSession, cat: 'road', ward: 4, text: 'मंदिर से स्कूल तक सड़क पर बड़े गड्ढे हैं, बच्चे गिर जाते हैं।', who: ['मोहन सिंह', '+919000000204'], status: 'in_progress', to: 'u-ward-4', created: at(-8, 13, 0),
+    notes: [['u-ward-4', 'status', 'सीसी सड़क का काम स्वीकृत है, उसी में ठीक होगा।', at(-6, 11)]] },
+  { seq: 35, session: prevSession, cat: 'sanitation', ward: 6, text: 'तालाब के पास कचरा जमा है, बदबू आती है।', who: ['गीता शर्मा', '+919000000205'], status: 'resolved', to: 'u-ward-6', created: at(-8, 15, 30), resolve: 'कचरा उठवा दिया, सफ़ाई कर्मचारी हर सोमवार आएगा।' },
+  { seq: 36, session: prevSession, cat: 'water', ward: 1, text: 'पाइपलाइन लीक है, सुबह पानी कम आता है।', who: ['हनुमान प्रसाद', '+919000000206'], status: 'resolved', to: 'u-ward-1', created: at(-8, 16, 10), resolve: 'PHED से लीक ठीक करवाई।' },
+  { seq: 37, session: prevSession, cat: 'water', ward: 7, text: 'नई आबादी में दो दिन से पानी नहीं आया।', who: null, status: 'assigned', to: 'u-ward-7', created: at(-7, 9, 50) },
+  { seq: 38, session: prevSession, cat: 'other', ward: 3, text: 'आंगनवाड़ी केंद्र का दरवाज़ा टूटा है।', who: ['सीमा कंवर', '+919000000207'], status: 'resolved', to: 'u-ward-3', created: at(-7, 10, 15), resolve: 'नया दरवाज़ा लगवाया।' },
+  { seq: 39, session: prevSession, cat: 'electricity', ward: 8, text: 'गौशाला रोड पर ट्रांसफॉर्मर से चिंगारी निकलती है।', who: ['अर्जुन लाल', '+919000000208'], status: 'rejected', created: at(-7, 11, 0), reject: 'बिजली विभाग का मामला — 1912 पर शिकायत करें' },
+  { seq: 40, session: prevSession, cat: 'drain', ward: 9, text: 'मुख्य नाली जाम है।', who: ['रेखा देवी', '+919000000209'], status: 'resolved', to: 'u-ward-9', created: at(-7, 12, 40), resolve: 'नाली साफ़ करवाई।' },
+  { seq: 41, session: prevSession, cat: 'road', ward: 10, text: 'खेल मैदान वाले रास्ते पर पानी भरा रहता है।', who: ['विनोद कुमार', '+919000000210'], status: 'assigned', to: 'u-ward-10', created: at(-7, 14, 5) },
+  { seq: 42, session: prevSession, cat: 'water', ward: 5, text: 'पुराने कुएं के पास वाला हैंडपंप खराब है, हत्था ढीला है।', landmark: 'पुराना कुआं', who: ['बजरंग लाल', '+919000000211'], status: 'in_progress', to: 'u-ward-5', created: at(-7, 11, 42),
+    notes: [[P, 'assign', 'मिस्त्री से बात करके जल्दी ठीक करवाएं।', at(-7, 14, 15)], ['u-ward-5', 'note', 'मिस्त्री ने देखा, हत्था और वॉशर बदलना है। पुर्ज़े मंगवाए हैं।', at(-6, 10, 5)], ['u-ward-5', 'status', 'पुर्ज़े आने का इंतज़ार', at(-5, 11, 5)]] },
+];
+if (curSession) {
+  c.push(
+    { seq: 43, session: curSession, cat: 'water', ward: 3, text: 'वार्ड 3 में तीन दिन से नल में पानी नहीं आया।', who: ['भागचंद', '+919000000212'], status: 'assigned', priority: 'urgent', to: 'u-ward-3', created: at(0, 10, 5) },
+    { seq: 44, session: curSession, cat: 'streetlight', ward: 9, text: 'खेल मैदान के पास लाइट रात भर जलती है, दिन में भी बंद नहीं होती।', who: ['पवन शर्मा', '+919000000213'], status: 'assigned', to: 'u-ward-9', created: at(0, 10, 8) },
+    { seq: 45, session: curSession, cat: 'sanitation', ward: 6, text: 'गली में सफ़ाई कर्मचारी दो हफ़्ते से नहीं आया।', who: ['सरोज देवी', '+919000000214'], status: 'new', created: at(0, 10, 10) },
+    { seq: 46, session: curSession, cat: 'road', ward: 10, text: 'ढाणी रोड पर पुलिया टूट गई है।', who: ['रतन लाल', '+919000000215'], status: 'new', created: at(0, 10, 11) },
+    { seq: 47, session: curSession, cat: 'drain', ward: 4, text: 'मेरे घर के सामने नाली का पानी भरता है, पड़ोसी कचरा डालते हैं।', who: null, status: 'new', created: at(0, 10, 12) },
+    { seq: 48, session: curSession, cat: 'road', ward: 2, text: 'स्कूल वाली गली में सड़क में बड़ा गड्ढा है।', who: ['दिनेश कुमार', '+919000000216'], status: 'new', created: at(0, 10, 14) },
+    { seq: 49, session: curSession, cat: 'streetlight', ward: 9, text: 'स्कूल के सामने लाइट बंद है, शाम को अंधेरा रहता है।', who: ['सुनील मीणा', '+919000000217'], status: 'new', created: at(0, 10, 16) },
+    { seq: 50, session: curSession, cat: 'drain', ward: 4, text: 'पुराने कुएं के पास की नाली 3 दिन से जाम है। गंदा पानी सड़क पर भर गया है, बच्चों को स्कूल जाने में दिक्कत हो रही है।', landmark: 'पुराने कुएं के पास', who: ['गोपाल शर्मा', '+919000000231'], verified: false, status: 'new', created: at(0, 10, 20) },
+    { seq: 51, session: curSession, cat: 'other', ward: 7, text: 'वार्ड में शराब की अवैध बिक्री होती है, शाम को झगड़े होते हैं।', who: null, status: 'new', created: at(0, 12, 40) },
+  );
+}
+
+const complaints = c.map((x) => {
+  const number = `ACH-${thisYear}-${String(x.seq).padStart(4, '0')}`;
+  const assigned = x.to ? new Timestamp(x.created.seconds + 3 * 3600, 0) : null;
+  const done = x.resolve || x.reject ? new Timestamp(x.created.seconds + 30 * 3600, 0) : null;
+  const notes = [
+    ...(x.to && !(x.notes ?? []).some((n) => n[1] === 'assign')
+      ? [[P, 'assign', '', assigned!] as [string, 'assign', string, Timestamp]] : []),
+    ...(x.notes ?? []),
+    ...(x.resolve ? [[x.to!, 'status', x.resolve, done!] as [string, 'status', string, Timestamp]] : []),
+    ...(x.reject ? [[P, 'reject', x.reject, done!] as [string, 'reject', string, Timestamp]] : []),
+  ].map(([by, type, text, when]) => ({
+    type, text,
+    from: type === 'assign' ? null : type === 'reject' ? 'new' : null,
+    to: type === 'assign' ? memberName(x.to!) : type === 'reject' ? 'rejected' : type === 'status' ? (x.resolve && text === x.resolve ? 'resolved' : 'in_progress') : null,
+    by: actorOf(by), at: when,
+  }));
+  return {
+    id: number,
+    notes,
+    doc: {
+      number, year: thisYear, seq: x.seq, boxSessionId: x.session,
+      category: x.cat, description: x.text, ward: x.ward, landmark: x.landmark ?? null, location: null, photos: [],
+      anonymous: x.who === null, verified: x.verified ?? true,
+      complainant: x.who ? { name: x.who[0], phone: x.who[1] } : null,
+      status: x.status, priority: x.priority ?? 'normal',
+      assigneeUid: x.to ?? null, assigneeName: x.to ? memberName(x.to) : null,
+      assignedAt: assigned, assignedBy: x.to ? P : null,
+      resolution: x.resolve ? { note: x.resolve, photos: [], at: done, by: x.to } : null,
+      rejection: x.reject ? { reason: x.reject, at: done, by: P } : null,
+      createdAt: x.created, updatedAt: done ?? notes.at(-1)?.at ?? assigned ?? x.created,
+    },
+  };
+});
+
+const countFor = (s: string) => {
+  const list = c.filter((x) => x.session === s);
+  return { total: list.length, anonymous: list.filter((x) => x.who === null).length, unverified: list.filter((x) => x.verified === false).length };
+};
+const sessions = [
+  { id: prevSession, openedAt: at(-8, 10), openedBy: { uid: P, name: memberName(P) }, closedAt: at(-7, 17), closedBy: { uid: P, name: memberName(P) },
+    autoClosed: false, closesAt: null, reminderSent: false, counts: countFor(prevSession), noticeId: null },
+  ...(curSession ? [{ id: curSession, openedAt: at(0, 10), openedBy: { uid: P, name: memberName(P) }, closedAt: null, closedBy: null,
+    autoClosed: false, closesAt: box.closesAt, reminderSent: false, counts: countFor(curSession), noticeId: null }] : []),
+];
+
+// ---------- activity log ----------
+const CAT_HI: Record<Cat, string> = { water: 'पानी / हैंडपंप', electricity: 'बिजली', road: 'सड़क', drain: 'नाली', sanitation: 'सफ़ाई', streetlight: 'स्ट्रीट लाइट', other: 'अन्य' };
+const villager = { uid: null, name: 'ग्रामवासी', role: 'villager' };
+const activity = [
+  { at: at(-8, 10), actor: actorOf(P), action: 'box.open', target: { type: 'box', id: prevSession }, summary: 'शिकायत पेटी खोली · सबको सूचना भेजी' },
+  { at: at(-7, 17), actor: actorOf(P), action: 'box.close', target: { type: 'box', id: prevSession }, summary: `शिकायत पेटी बंद हुई — इस बार ${countFor(prevSession).total} शिकायतें` },
+  ...complaints.map((x) => ({
+    at: x.doc.createdAt, actor: villager, action: 'complaint.file', target: { type: 'complaint', id: x.id },
+    summary: `नई शिकायत ${x.id} · ${CAT_HI[x.doc.category as Cat]} · वार्ड ${x.doc.ward}${x.doc.anonymous ? ' · गुप्त' : ''}${x.doc.verified ? '' : ' · सत्यापित नहीं'}`,
+  })),
+  ...complaints.flatMap((x) => x.notes.map((n) => ({
+    at: n.at, actor: n.by, action: n.type === 'assign' ? 'complaint.assign' : n.type === 'reject' ? 'complaint.reject' : n.type === 'note' ? 'complaint.note' : 'complaint.status',
+    target: { type: 'complaint', id: x.id },
+    summary: n.type === 'assign' ? `शिकायत ${x.id} ${n.to} को सौंपी` : n.type === 'reject' ? `शिकायत ${x.id} अस्वीकार की — ${n.text}`
+      : n.type === 'note' ? `${x.id} पर नोट — ${n.text}` : `${x.id} को "${n.to === 'resolved' ? 'हल' : 'प्रगति पर'}" किया — ${n.text}`,
+  }))),
+  ...(curSession ? [{ at: at(0, 10), actor: actorOf(P), action: 'box.open', target: { type: 'box', id: curSession }, summary: 'शिकायत पेटी खोली · सबको सूचना भेजी' }] : []),
+  { at: at(-1, 16, 5), actor: actorOf(P), action: 'member.update', target: { type: 'member', id: 'u-ramesh' }, summary: 'रमेश कुमार की अनुमतियां बदलीं — सामग्री संपादन: बंद → चालू' },
+  { at: at(-1, 11), actor: actorOf('u-vikas'), action: 'content.create', target: { type: 'gallery', id: 'g1' }, summary: 'गैलरी फोटो "स्वच्छता अभियान" जोड़ा' },
+  { at: at(0, 9, 30), actor: actorOf('u-ramesh'), action: 'notice.create', target: { type: 'notice', id: 'n1' }, summary: 'नई सूचना बनाई — "पानी की आपूर्ति बंद रहेगी" · वार्ड 3, 4, 5, 6' },
+  { at: at(0, 11, 30), actor: actorOf('u-ward-5'), action: 'content.update', target: { type: 'team', id: 't12' }, summary: 'अपनी टीम प्रोफ़ाइल बदला — पता, मिलने का समय' },
+];
+
 // ---------- write ----------
 async function clear(path: string) {
   const snap = await db.collection(path).get();
   await Promise.all(snap.docs.map((d) => db.recursiveDelete(d.ref)));
 }
 
+/** Staff logins in the Auth emulator: uid = members/{uid}, phone = their number. */
+async function seedAuthUsers(): Promise<number> {
+  const auth = getAuth();
+  try {
+    const existing = await auth.listUsers(1000);
+    if (existing.users.length) await auth.deleteUsers(existing.users.map((u) => u.uid));
+    for (const m of members) await auth.createUser({ uid: m.id, phoneNumber: m.phone, displayName: m.name });
+    return members.length;
+  } catch (e) {
+    console.warn(`Auth emulator not reachable, staff logins skipped: ${(e as Error).message}`);
+    return 0;
+  }
+}
+
 async function main() {
-  for (const c of ['settings', 'notices', 'schemes', 'contacts', 'team', 'works', 'budgets', 'gallery', 'services', 'links', 'polls']) {
+  for (const c of ['settings', 'notices', 'schemes', 'contacts', 'team', 'works', 'budgets', 'gallery', 'services', 'links', 'polls',
+    'members', 'complaints', 'boxSessions', 'activity', 'counters', 'otp', 'otpDevices']) {
     await clear(c);
   }
+  const userCount = await seedAuthUsers();
   const photoCount = await uploadPhotos();
   const batches: WriteBatch[] = [db.batch()];
   let n = 0;
@@ -511,8 +681,17 @@ async function main() {
     put(`polls/${id}/results/summary`, { ...results, updatedAt: nowTs });
   }
 
+  withId('members', members);
+  for (const x of complaints) {
+    put(`complaints/${x.id}`, x.doc);
+    x.notes.forEach((nt, i) => put(`complaints/${x.id}/notes/n${String(i + 1).padStart(2, '0')}`, nt));
+  }
+  withId('boxSessions', sessions);
+  put(`counters/complaints-${thisYear}`, { seq: Math.max(...c.map((x) => x.seq)) });
+  activity.forEach((a, i) => put(`activity/a${String(i + 1).padStart(3, '0')}`, a));
+
   for (const b of batches) await b.commit();
-  console.log(`Seeded ${n} documents and ${photoCount} photos into ${PROJECT} (box ${boxClosed ? 'closed' : 'open'}).`);
+  console.log(`Seeded ${n} documents, ${userCount} staff logins and ${photoCount} photos into ${PROJECT} (box ${boxClosed ? 'closed' : 'open'}).`);
 }
 
 main().catch((e) => {

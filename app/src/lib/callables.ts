@@ -1,0 +1,60 @@
+// Typed wrappers for the Cloud Functions (docs/05-api.md) and their error reasons.
+import { httpsCallable } from 'firebase/functions';
+import { functions } from './firebase';
+
+function fn<I, O>(name: string, timeout = 30_000) {
+  return (data: I) => httpsCallable<I, O>(functions, name, { timeout })(data).then((r) => r.data);
+}
+
+export type OtpPurpose = 'complaint' | 'staff';
+export const requestOtp = fn<
+  { phone: string; purpose: OtpPurpose; deviceKey: string; lang: 'hi' | 'en' },
+  { sent: true; resendAfterSec: number; expiresInSec: number; testMode: boolean }
+>('requestOtp');
+export const verifyOtp = fn<{ phone: string; code: string; purpose: OtpPurpose }, { ticket?: string; expiresInMin?: number; customToken?: string }>('verifyOtp');
+
+export type ComplaintCategory = 'water' | 'electricity' | 'road' | 'drain' | 'sanitation' | 'streetlight' | 'other';
+export interface FileComplaintInput {
+  ticket: string | null;
+  anonymous: boolean;
+  name: string | null;
+  phone: string | null;
+  ward: number;
+  category: ComplaintCategory;
+  description: string;
+  landmark: string | null;
+  location: { lat: number; lng: number } | null;
+  photos: string[];
+  deviceKey: string;
+}
+export const fileComplaint = fn<FileComplaintInput, { number: string }>('fileComplaint', 90_000);
+export const votePoll = fn<{ pollId: string; optionId: string; deviceKey: string }, { counts: Record<string, number>; total: number }>('votePoll');
+export const registerDevice = fn<{ token: string; ward: number | null; previousWard?: number | null; platform?: string }, { topics: string[] }>('registerDevice');
+
+// ---------- staff ----------
+type Ok = { ok: true };
+export const openBox = fn<{ closesAt: string | null; message: { hi: string; en?: string } | null; notify: boolean }, { sessionId: string }>('openBox');
+export const closeBox = fn<{ nextOpening: { hi: string; en?: string } | null }, Ok>('closeBox');
+export const assignComplaint = fn<{ number: string; assigneeUid: string; note?: string; priority?: 'normal' | 'urgent' }, Ok>('assignComplaint');
+export const updateComplaint = fn<{ number: string; status: 'in_progress' | 'resolved'; note?: string; resolutionPhotos?: string[] }, Ok>('updateComplaint');
+export const rejectComplaint = fn<{ number: string; reason: string }, Ok>('rejectComplaint');
+export const reopenComplaint = fn<{ number: string; assigneeUid?: string; note: string }, Ok>('reopenComplaint');
+export const addComplaintNote = fn<{ number: string; text: string }, Ok>('addComplaintNote');
+export const deleteComplaint = fn<{ number: string; reason: string }, Ok>('deleteComplaint');
+export const upsertMember = fn<{
+  uid?: string; name: string; phone: string; role: 'staff' | 'ward'; ward: number | null;
+  designation: { hi: string; en?: string }; perms: Record<string, boolean>;
+}, { uid: string }>('upsertMember');
+export const setMemberActive = fn<{ uid: string; active: boolean }, Ok>('setMemberActive');
+export const deleteMember = fn<{ uid: string }, Ok>('deleteMember');
+export const transferPradhan = fn<{ toUid: string; oldRole: 'staff' | 'inactive' }, Ok>('transferPradhan');
+
+/** The `reason` a function failed with (docs/05-api.md#conventions); "network" when it never answered. */
+export function reasonOf(e: unknown): string {
+  const err = e as { details?: { reason?: string }; code?: string } | null;
+  if (err?.details?.reason) return err.details.reason;
+  if (!navigator.onLine || err?.code === 'functions/unavailable' || err?.code === 'functions/deadline-exceeded') return 'network';
+  return 'unknown';
+}
+/** Seconds to wait, for "resend-too-soon". */
+export const waitOf = (e: unknown): number => Number((e as { details?: { seconds?: number } })?.details?.seconds ?? 30);
