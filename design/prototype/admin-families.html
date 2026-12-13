@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>परिवार रजिस्टर · स्टाफ पैनल · ई-पंचायत अचरोल</title>
+<meta name="theme-color" content="#0b3d2c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .fl-filters { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 768px) { .fl-filters { grid-template-columns: minmax(0, 1fr) 170px 190px; } }
+  .gapcount { color: var(--terracotta-600); font-weight: 700; white-space: nowrap; }
+</style>
+</head>
+<body data-layout="admin" data-role="pradhan" data-page="families" data-title="परिवार रजिस्टर">
+<main>
+  <div class="row-between wrap" style="gap:12px;margin-bottom:16px">
+    <div class="internal" style="flex:1;min-width:260px"><i data-lucide="lock"></i>केवल पंचायत के लिए · आधार के केवल आख़िरी 4 अंक · हर परिवार को खोलना गतिविधि लॉग में दर्ज होता है</div>
+    <div class="row" style="gap:8px">
+      <a class="btn btn-outline btn-sm hide-m" href="#"><i data-lucide="download"></i>CSV</a>
+      <a class="btn btn-primary" href="admin-family-edit.html"><i data-lucide="house-plus"></i>परिवार जोड़ें</a>
+    </div>
+  </div>
+
+  <div class="fl-filters" style="margin-bottom:12px">
+    <div class="search" style="min-height:48px"><i data-lucide="search"></i><span class="small">मुखिया का नाम, मकान नंबर, मोबाइल या जन आधार के आख़िरी अंक…</span></div>
+    <div class="input row-between" style="min-height:48px"><span>वार्ड 5</span><i data-lucide="chevron-down"></i></div>
+    <div class="input row-between" style="min-height:48px"><span>हाल में बदले पहले</span><i data-lucide="arrow-up-down"></i></div>
+  </div>
+  <div class="chips" style="flex-wrap:wrap;margin-bottom:16px">
+    <span class="chip on">सभी 112</span><span class="chip">AAY 9</span><span class="chip">BPL 24</span><span class="chip">राज्य BPL 6</span><span class="chip">NFSA 31</span><span class="chip">APL 37</span>
+    <span class="chip" style="border-color:#f0c4b6;color:var(--terracotta-600)"><i data-lucide="circle-x"></i>राशन कार्ड नहीं 5</span>
+    <span class="chip"><i data-lucide="id-card"></i>जॉब कार्ड 61</span>
+    <span class="chip" style="border-color:#f0c4b6;color:var(--terracotta-600)"><i data-lucide="search-check"></i>योजना गैप वाले 11</span>
+  </div>
+
+  <div class="table-wrap hide-m">
+    <table class="table">
+      <thead><tr><th>मकान</th><th>मुखिया</th><th>सदस्य</th><th>राशन कार्ड</th><th>जॉब कार्ड</th><th>सुविधाएं</th><th>गैप</th><th>अपडेट</th></tr></thead>
+      <tbody>
+        <tr><td class="semi">5/112</td><td><a class="semi" style="color:var(--green-700)" href="admin-family.html">रामकिशन</a><div class="xs muted">जन आधार ••••••3826</div></td><td>6</td><td><span class="tag gold">BPL</span></td><td><span class="yn y"><i data-lucide="check"></i>38 दिन</span></td>
+          <td><span class="yn n"><i data-lucide="x"></i>नल</span></td><td class="gapcount">2</td><td class="xs muted">2 दिसं · रमेश</td></tr>
+        <tr><td class="semi">5/108</td><td><a class="semi" style="color:var(--green-700)" href="admin-family.html">शांति देवी</a><div class="xs muted">जन आधार ••••••1904</div></td><td>3</td><td><span class="tag gold">AAY</span></td><td><span class="yn na">नहीं</span></td>
+          <td><span class="yn y"><i data-lucide="check"></i>सब</span></td><td class="muted">–</td><td class="xs muted">2 दिसं · रमेश</td></tr>
+        <tr><td class="semi">5/097</td><td><a class="semi" style="color:var(--green-700)" href="admin-family.html">मुकेश कुमार</a><div class="xs muted">जन आधार ••••••7741</div></td><td>5</td><td><span class="tag red">कार्ड नहीं</span></td><td><span class="yn y"><i data-lucide="check"></i>12 दिन</span></td>
+          <td><span class="yn n"><i data-lucide="x"></i>LPG</span></td><td class="gapcount">2</td><td class="xs muted">1 दिसं · विकास</td></tr>
+        <tr><td class="semi">5/090</td><td><a class="semi" style="color:var(--green-700)" href="admin-family.html">अब्दुल रशीद</a><div class="xs muted">जन आधार ••••••5520</div></td><td>7</td><td><span class="tag grey">APL</span></td><td><span class="yn y"><i data-lucide="check"></i>64 दिन</span></td>
+          <td><span class="yn y"><i data-lucide="check"></i>सब</span></td><td class="muted">–</td><td class="xs muted">30 नवं · रमेश</td></tr>
+        <tr><td class="semi">5/084</td><td><a class="semi" style="color:var(--green-700)" href="admin-family.html">गीता कंवर</a><div class="xs muted">जन आधार ••••••0317</div></td><td>4</td><td><span class="tag blue-tag">NFSA</span></td><td><span class="yn na">नहीं</span></td>
+          <td><span class="yn n"><i data-lucide="x"></i>कच्चा मकान</span></td><td class="gapcount">1</td><td class="xs muted">30 नवं · रमेश</td></tr>
+        <tr><td class="semi">5/071</td><td><a class="semi" style="color:var(--green-700)" href="admin-family.html">हरिओम</a><div class="xs muted">जन आधार ••••••6658</div></td><td>2</td><td><span class="tag gold">राज्य BPL</span></td><td><span class="yn y"><i data-lucide="check"></i>100 दिन</span></td>
+          <td><span class="yn y"><i data-lucide="check"></i>सब</span></td><td class="muted">–</td><td class="xs muted">28 नवं · विकास</td></tr>
+        <tr><td class="semi">5/063</td><td><a class="semi" style="color:var(--green-700)" href="admin-family.html">सरोज देवी</a><div class="xs muted">जन आधार ••••••2289</div></td><td>4</td><td><span class="tag blue-tag">NFSA</span></td><td><span class="yn y"><i data-lucide="check"></i>21 दिन</span></td>
+          <td><span class="yn y"><i data-lucide="check"></i>सब</span></td><td class="gapcount">1</td><td class="xs muted">28 नवं · विकास</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="list only-m">
+    <a class="li" href="admin-family.html"><span class="tag" style="min-width:52px;justify-content:center">5/112</span>
+      <div style="flex:1;min-width:0"><div class="title">रामकिशन <span class="xs muted">· 6 सदस्य</span></div><div class="meta"><span class="tag gold" style="font-size:11.5px">BPL</span><span>जॉब कार्ड</span><span class="gapcount">2 गैप</span></div></div><i class="chev" data-lucide="chevron-right"></i></a>
+    <a class="li" href="admin-family.html"><span class="tag" style="min-width:52px;justify-content:center">5/108</span>
+      <div style="flex:1;min-width:0"><div class="title">शांति देवी <span class="xs muted">· 3 सदस्य</span></div><div class="meta"><span class="tag gold" style="font-size:11.5px">AAY</span><span>सब सुविधाएं</span></div></div><i class="chev" data-lucide="chevron-right"></i></a>
+    <a class="li" href="admin-family.html"><span class="tag" style="min-width:52px;justify-content:center">5/097</span>
+      <div style="flex:1;min-width:0"><div class="title">मुकेश कुमार <span class="xs muted">· 5 सदस्य</span></div><div class="meta"><span class="tag red" style="font-size:11.5px">कार्ड नहीं</span><span class="gapcount">2 गैप</span></div></div><i class="chev" data-lucide="chevron-right"></i></a>
+    <a class="li" href="admin-family.html"><span class="tag" style="min-width:52px;justify-content:center">5/090</span>
+      <div style="flex:1;min-width:0"><div class="title">अब्दुल रशीद <span class="xs muted">· 7 सदस्य</span></div><div class="meta"><span class="tag grey" style="font-size:11.5px">APL</span><span>जॉब कार्ड</span></div></div><i class="chev" data-lucide="chevron-right"></i></a>
+    <a class="li" href="admin-family.html"><span class="tag" style="min-width:52px;justify-content:center">5/084</span>
+      <div style="flex:1;min-width:0"><div class="title">गीता कंवर <span class="xs muted">· 4 सदस्य</span></div><div class="meta"><span class="tag blue-tag" style="font-size:11.5px">NFSA</span><span class="gapcount">1 गैप</span></div></div><i class="chev" data-lucide="chevron-right"></i></a>
+  </div>
+  <a class="btn btn-outline btn-block" style="margin-top:14px" href="#">और परिवार देखें (105)</a>
+</main>
+<script src="vendor/lucide.min.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>

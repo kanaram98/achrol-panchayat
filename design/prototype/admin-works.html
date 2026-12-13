@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>विकास कार्य · स्टाफ पैनल · ई-पंचायत अचरोल</title>
+<meta name="theme-color" content="#0b3d2c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .wk-filters { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 768px) { .wk-filters { grid-template-columns: minmax(0, 1fr) 150px 190px; } }
+  .pg { display: flex; align-items: center; gap: 8px; min-width: 120px; }
+  .pg .progress { flex: 1; }
+  .late { color: var(--terracotta-600); font-weight: 700; }
+</style>
+</head>
+<body data-layout="admin" data-role="pradhan" data-page="works" data-title="विकास कार्य">
+<main>
+  <div class="row-between wrap" style="gap:12px;margin-bottom:16px">
+    <div class="chips"><span class="chip on">2026-27</span><span class="chip">2025-26</span><span class="chip">2024-25</span></div>
+    <div class="row" style="gap:8px">
+      <a class="btn btn-outline btn-sm hide-m" href="admin-dash-works.html"><i data-lucide="chart-column"></i>डैशबोर्ड</a>
+      <a class="btn btn-primary" href="admin-work-update.html"><i data-lucide="plus"></i>नया कार्य</a>
+    </div>
+  </div>
+
+  <section class="grid g-2 d-g-4" style="margin-bottom:20px">
+    <div class="card stat"><div class="label"><i data-lucide="file-check"></i>स्वीकृत राशि</div><div class="num">₹46.2 <span class="small muted">लाख</span></div><div class="delta">14 कार्य</div></div>
+    <div class="card stat"><div class="label"><i data-lucide="wallet"></i>भुगतान हुआ</div><div class="num">₹26.9 <span class="small muted">लाख</span></div><div class="delta">स्वीकृत का 58%</div></div>
+    <div class="card stat"><div class="label"><i data-lucide="loader" style="color:var(--st-progress)"></i>चालू</div><div class="num">5</div><div class="delta">1 देरी से</div></div>
+    <div class="card stat"><div class="label"><i data-lucide="circle-check" style="color:var(--st-done)"></i>पूर्ण</div><div class="num">6</div><div class="delta">2 की "बाद" फोटो बाकी</div></div>
+  </section>
+
+  <div class="wk-filters" style="margin-bottom:12px">
+    <div class="search" style="min-height:48px"><i data-lucide="search"></i><span class="small">कार्य का नाम या स्वीकृति नंबर…</span></div>
+    <div class="input row-between" style="min-height:48px"><span>सभी वार्ड</span><i data-lucide="chevron-down"></i></div>
+    <div class="input row-between" style="min-height:48px"><span>सभी फंड</span><i data-lucide="chevron-down"></i></div>
+  </div>
+  <div class="chips" style="flex-wrap:wrap;margin-bottom:16px">
+    <span class="chip on">सभी 14</span><span class="chip">प्रस्ताव 0</span><span class="chip">स्वीकृत 3</span><span class="chip">प्रगति पर 5</span><span class="chip">पूर्ण 6</span>
+    <span class="chip" style="border-color:#f0c4b6;color:var(--terracotta-600)"><i data-lucide="calendar-clock"></i>देरी से 1</span>
+  </div>
+
+  <div class="table-wrap hide-m">
+    <table class="table">
+      <thead><tr><th>कार्य</th><th>वार्ड</th><th>फंड</th><th class="num">स्वीकृत</th><th class="num">भुगतान</th><th>प्रगति</th><th>स्थिति</th><th>अपडेट</th></tr></thead>
+      <tbody>
+        <tr><td><a class="semi" style="color:var(--green-700)" href="admin-work.html">सीसी सड़क — मंदिर से स्कूल तक</a><div class="xs muted">स्वीकृति 112/2026</div></td><td>4</td><td>15वां वित्त</td><td class="num">8.50</td><td class="num">5.60</td><td><div class="pg"><div class="progress"><i style="width:70%"></i></div><span class="xs semi">70%</span></div></td><td><span class="badge st-progress"><i data-lucide="loader"></i>प्रगति पर</span></td><td class="xs muted">5 दिसं</td></tr>
+        <tr><td><a class="semi" style="color:var(--green-700)" href="admin-work.html">तालाब गहरीकरण</a><div class="xs muted">मनरेगा · 1,860 मानव दिवस</div></td><td>6</td><td>मनरेगा</td><td class="num">9.80</td><td class="num">5.10</td><td><div class="pg"><div class="progress"><i style="width:55%"></i></div><span class="xs semi">55%</span></div></td><td><span class="badge st-progress"><i data-lucide="loader"></i>प्रगति पर</span></td><td class="xs muted">3 दिसं</td></tr>
+        <tr><td><a class="semi" style="color:var(--green-700)" href="admin-work.html">पक्की नाली — मुख्य बाज़ार</a><div class="xs late">31 दिसं तक पूरा होना था</div></td><td>2</td><td>राज्य वित्त</td><td class="num">4.20</td><td class="num">1.30</td><td><div class="pg"><div class="progress"><i style="width:35%;background:var(--terracotta-600)"></i></div><span class="xs semi">35%</span></div></td><td><span class="badge st-progress"><i data-lucide="loader"></i>प्रगति पर</span></td><td class="xs late">22 नवं</td></tr>
+        <tr><td><a class="semi" style="color:var(--green-700)" href="admin-work.html">नाली ढकना — कुम्हार मोहल्ला</a><div class="xs muted">स्वीकृति 131/2026</div></td><td>5</td><td>राज्य वित्त</td><td class="num">1.80</td><td class="num">0.60</td><td><div class="pg"><div class="progress"><i style="width:40%"></i></div><span class="xs semi">40%</span></div></td><td><span class="badge st-progress"><i data-lucide="loader"></i>प्रगति पर</span></td><td class="xs muted">1 दिसं</td></tr>
+        <tr><td><a class="semi" style="color:var(--green-700)" href="admin-work.html">LED स्ट्रीट लाइट (40)</a><div class="xs muted">स्वीकृत 45 दिन पहले</div></td><td>सभी</td><td>15वां वित्त</td><td class="num">2.60</td><td class="num">0.00</td><td><div class="pg"><div class="progress"><i style="width:0%"></i></div><span class="xs semi">0%</span></div></td><td><span class="badge st-pending"><i data-lucide="clock"></i>स्वीकृत</span></td><td class="xs muted">28 अक्टू</td></tr>
+        <tr><td><a class="semi" style="color:var(--green-700)" href="admin-work.html">सामुदायिक भवन मरम्मत</a><div class="xs muted">पूर्ण 20 नवं</div></td><td>1</td><td>15वां वित्त</td><td class="num">3.10</td><td class="num">3.05</td><td><div class="pg"><div class="progress"><i style="width:100%"></i></div><span class="xs semi">100%</span></div></td><td><span class="badge st-done"><i data-lucide="circle-check"></i>पूर्ण</span></td><td class="xs muted">20 नवं</td></tr>
+        <tr><td><a class="semi" style="color:var(--green-700)" href="admin-work.html">नए हैंडपंप (3 स्थान)</a><div class="xs muted">पूर्ण 2 नवं · "बाद" फोटो नहीं</div></td><td>7, 9, 10</td><td>राज्य वित्त</td><td class="num">2.40</td><td class="num">2.38</td><td><div class="pg"><div class="progress"><i style="width:100%"></i></div><span class="xs semi">100%</span></div></td><td><span class="badge st-done"><i data-lucide="circle-check"></i>पूर्ण</span></td><td class="xs muted">2 नवं</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="grid only-m">
+    <a class="card work" href="admin-work.html"><div class="row-between"><span class="tag">वार्ड 4</span><span class="badge st-progress"><i data-lucide="loader"></i>प्रगति पर</span></div>
+      <div class="bold" style="margin-top:8px">सीसी सड़क — मंदिर से स्कूल तक</div><div class="meta2"><span>₹5.60 / 8.50 लाख</span><span>15वां वित्त</span></div>
+      <div class="pg" style="margin-top:10px"><div class="progress"><i style="width:70%"></i></div><span class="small bold">70%</span></div></a>
+    <a class="card work" href="admin-work.html"><div class="row-between"><span class="tag">वार्ड 2</span><span class="badge st-progress"><i data-lucide="loader"></i>प्रगति पर</span></div>
+      <div class="bold" style="margin-top:8px">पक्की नाली — मुख्य बाज़ार</div><div class="meta2"><span>₹1.30 / 4.20 लाख</span><span class="late">देरी से</span></div>
+      <div class="pg" style="margin-top:10px"><div class="progress"><i style="width:35%;background:var(--terracotta-600)"></i></div><span class="small bold">35%</span></div></a>
+    <a class="card work" href="admin-work.html"><div class="row-between"><span class="tag">सभी वार्ड</span><span class="badge st-pending"><i data-lucide="clock"></i>स्वीकृत</span></div>
+      <div class="bold" style="margin-top:8px">LED स्ट्रीट लाइट (40)</div><div class="meta2"><span>₹2.60 लाख</span><span>15वां वित्त</span></div></a>
+  </div>
+  <div class="row-between" style="margin-top:10px"><span class="subtle xs">7 / 14 दिख रहे हैं · राशि ₹ लाख में</span><span class="btn btn-outline btn-sm">और दिखाएं</span></div>
+</main>
+<script src="vendor/lucide.min.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>
