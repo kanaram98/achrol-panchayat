@@ -461,7 +461,7 @@ type Perm = 'notices.post' | 'box.control' | 'complaints.assign' | 'content.edit
 interface SeedMember { uid: string; teamId: string; role: 'pradhan' | 'staff' | 'ward'; perms: Perm[] }
 const seedMembers: SeedMember[] = [
   { uid: 'u-pradhan', teamId: 't1', role: 'pradhan', perms: [] },
-  { uid: 'u-ramesh', teamId: 't3', role: 'staff', perms: ['notices.post', 'box.control', 'content.edit', 'families.manage', 'works.manage', 'budget.manage'] },
+  { uid: 'u-ramesh', teamId: 't3', role: 'staff', perms: ['notices.post', 'box.control', 'content.edit', 'reports.view', 'families.manage', 'works.manage', 'budget.manage'] },
   { uid: 'u-vikas', teamId: 't4', role: 'staff', perms: ['content.edit', 'families.manage', 'works.manage'] },
   ...wardNames.map((_, i) => ({ uid: `u-ward-${i + 1}`, teamId: `t${8 + i}`, role: 'ward' as const, perms: [] as Perm[] })),
 ];
@@ -504,6 +504,7 @@ interface SeedComplaint {
   notes?: [string, 'note' | 'status' | 'assign' | 'reject', string, Timestamp][];   // [by uid, type, text, at]
   resolve?: string;
   reject?: string;
+  days?: number;                            // days to resolve / reject (default 30 h)
 }
 const P = 'u-pradhan';
 const c: SeedComplaint[] = [
@@ -522,6 +523,37 @@ const c: SeedComplaint[] = [
   { seq: 42, session: prevSession, cat: 'water', ward: 5, text: 'पुराने कुएं के पास वाला हैंडपंप खराब है, हत्था ढीला है।', landmark: 'पुराना कुआं', who: ['बजरंग लाल', '+919000000211'], status: 'in_progress', to: 'u-ward-5', created: at(-7, 11, 42),
     notes: [[P, 'assign', 'मिस्त्री से बात करके जल्दी ठीक करवाएं।', at(-7, 14, 15)], ['u-ward-5', 'note', 'मिस्त्री ने देखा, हत्था और वॉशर बदलना है। पुर्ज़े मंगवाए हैं।', at(-6, 10, 5)], ['u-ward-5', 'status', 'पुर्ज़े आने का इंतज़ार', at(-5, 11, 5)]] },
 ];
+// Numbers 1–30: older complaints, July–November, so the complaints dashboard has months to
+// compare. Mostly resolved in 1–6 days; some by the secretary and the VDO, a few rejected.
+const HISTORY: [Cat, string, string][] = [
+  ['water', 'हैंडपंप से पानी नहीं आ रहा।', 'हैंडपंप ठीक करवाया।'],
+  ['streetlight', 'गली की लाइट बंद है।', 'लाइट बदल दी।'],
+  ['drain', 'नाली जाम है, पानी गली में भरता है।', 'नाली साफ़ करवाई।'],
+  ['road', 'रास्ते में गड्ढे हैं।', 'गड्ढे भरवा दिए।'],
+  ['sanitation', 'कचरा कई दिन से नहीं उठा।', 'कचरा उठवाया।'],
+  ['water', 'पाइपलाइन से गंदा पानी आ रहा है।', 'पाइपलाइन की मरम्मत करवाई।'],
+  ['electricity', 'खंभे का तार ढीला लटका है।', 'बिजली विभाग से ठीक करवाया।'],
+  ['other', 'चौपाल की बेंच टूटी है।', 'बेंच की मरम्मत करवाई।'],
+];
+const perMonth = [4, 6, 5, 7, 8];   // five months ago … last month
+let hseq = 1;
+perMonth.forEach((n, mi) => {
+  for (let i = 0; i < n; i++) {
+    const [cat, text, fix] = HISTORY[(hseq * 3 + mi) % HISTORY.length];
+    const ward = ((hseq * 7) % 11) + 1;
+    const d = new Date(now.getFullYear(), now.getMonth() - (5 - mi), 2 + Math.floor((i * 26) / n), 9 + (hseq % 7), (hseq * 13) % 60);
+    const rejected = hseq % 9 === 0;
+    const to = rejected ? undefined : hseq % 3 === 0 ? 'u-ramesh' : hseq % 4 === 0 ? 'u-vikas' : `u-ward-${ward}`;
+    c.push({
+      seq: hseq, session: `S-${d.toISOString().slice(0, 7)}-seed`, cat, ward, text,
+      who: hseq % 7 === 0 ? null : [`ग्रामवासी ${hseq}`, `+91900000${String(300 + hseq).padStart(4, '0')}`],
+      status: rejected ? 'rejected' : 'resolved', to, created: Timestamp.fromDate(d), days: 1 + ((hseq * 5) % 6),
+      ...(rejected ? { reject: 'पंचायत का मामला नहीं — संबंधित विभाग को बताएं' } : { resolve: fix }),
+    });
+    hseq += 1;
+  }
+});
+
 if (curSession) {
   c.push(
     { seq: 43, session: curSession, cat: 'water', ward: 3, text: 'वार्ड 3 में तीन दिन से नल में पानी नहीं आया।', who: ['भागचंद', '+919000000212'], status: 'assigned', priority: 'urgent', to: 'u-ward-3', created: at(0, 10, 5) },
@@ -541,7 +573,7 @@ const complaints = c.map((x) => {
   // 3 h / 30 h after filing, but never later than now (this morning's complaints).
   const later = (h: number) => new Timestamp(Math.min(x.created.seconds + h * 3600, Math.floor(now.getTime() / 1000) - 60), 0);
   const assigned = x.to ? later(3) : null;
-  const done = x.resolve || x.reject ? later(30) : null;
+  const done = x.resolve || x.reject ? later(x.days ? x.days * 24 : 30) : null;
   const notes = [
     ...(x.to && !(x.notes ?? []).some((n) => n[1] === 'assign')
       ? [[P, 'assign', '', assigned!] as [string, 'assign', string, Timestamp]] : []),
@@ -576,7 +608,15 @@ const countFor = (s: string) => {
   const list = c.filter((x) => x.session === s);
   return { total: list.length, anonymous: list.filter((x) => x.who === null).length, unverified: list.filter((x) => x.verified === false).length };
 };
+const oldSessions = [...new Set(c.filter((x) => x.seq < 31).map((x) => x.session))].map((id) => {
+  const list = c.filter((x) => x.session === id).map((x) => x.created.toMillis());
+  const open = Timestamp.fromMillis(Math.min(...list) - 3600_000);
+  const shut = Timestamp.fromMillis(Math.max(...list) + 6 * 3600_000);
+  return { id, openedAt: open, openedBy: { uid: P, name: memberName(P) }, closedAt: shut, closedBy: { uid: P, name: memberName(P) },
+    autoClosed: false, closesAt: null, reminderSent: false, counts: countFor(id), noticeId: null };
+});
 const sessions = [
+  ...oldSessions,
   { id: prevSession, openedAt: at(-8, 10), openedBy: { uid: P, name: memberName(P) }, closedAt: at(-7, 17), closedBy: { uid: P, name: memberName(P) },
     autoClosed: false, closesAt: null, reminderSent: false, counts: countFor(prevSession), noticeId: null },
   ...(curSession ? [{ id: curSession, openedAt: at(0, 10), openedBy: { uid: P, name: memberName(P) }, closedAt: null, closedBy: null,

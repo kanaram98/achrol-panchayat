@@ -17,7 +17,7 @@ Open **http://127.0.0.1:5180/staff/login**, type the mobile number, tap the butt
 
 | Who | Role | Mobile number |
 |---|---|---|
-| सुनीता देवी | **Pradhan** (all rights) | **91231 23101** |
+| सुनीता देवी | **Pradhan** (all rights) | **9123123101** |
 | मोहनलाल | Up-sarpanch (staff, no extra rights) | 91231 23102 |
 | रमेश कुमार | Staff: notices, complaint box, content | **91231 23103** |
 | विकास यादव | Staff: content | 91231 23104 |
