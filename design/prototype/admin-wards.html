@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>वार्ड · स्टाफ पैनल · ई-पंचायत अचरोल</title>
+<meta name="theme-color" content="#0b3d2c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-layout="admin" data-role="pradhan" data-page="wards" data-title="वार्ड">
+<main>
+  <div class="row-between wrap" style="gap:12px;margin-bottom:16px">
+    <div class="internal" style="flex:1;min-width:260px"><i data-lucide="lock"></i>केवल पंचायत के लिए — ग्रामवासी वार्ड या परिवार की जानकारी नहीं देख सकते</div>
+    <a class="btn btn-primary" href="admin-family-edit.html"><i data-lucide="house-plus"></i>परिवार जोड़ें</a>
+  </div>
+
+  <section class="grid g-2 d-g-4" style="margin-bottom:20px">
+    <div class="card stat"><div class="label"><i data-lucide="map"></i>वार्ड</div><div class="num">11</div><div class="delta">सभी में वार्ड पंच नियुक्त</div></div>
+    <div class="card stat"><div class="label"><i data-lucide="house"></i>परिवार</div><div class="num">1,620</div><div class="delta">पंचायत रिकॉर्ड के अनुसार</div></div>
+    <div class="card stat"><div class="label"><i data-lucide="clipboard-check"></i>सर्वे हो चुका</div><div class="num">1,184</div><div class="delta">73% · बाकी 436 परिवार</div></div>
+    <div class="card stat"><div class="label"><i data-lucide="users-round"></i>जनसंख्या</div><div class="num">8,450</div><div class="delta">सर्वे में दर्ज 6,102 लोग</div></div>
+  </section>
+
+  <div class="row-between wrap" style="gap:10px;margin-bottom:14px">
+    <div class="chips"><span class="chip on">सभी वार्ड</span><span class="chip">सर्वे बाकी ज़्यादा</span><span class="chip">खुली शिकायतें</span></div>
+    <div class="search" style="min-height:42px;width:260px;max-width:100%"><i data-lucide="search"></i><span class="small">मोहल्ला या वार्ड पंच खोजें…</span></div>
+  </div>
+
+  <div class="wgrid">
+    <a class="card wcard card-link" href="admin-ward-detail.html">
+      <div class="row" style="gap:12px"><div class="wn">5</div>
+        <div style="flex:1;min-width:0"><div class="bold">वार्ड 5 <span class="xs muted">· रामेश्वर प्रसाद</span></div><div class="xs muted">मुख्य बाज़ार, कुम्हार मोहल्ला, बस स्टैंड</div></div><i data-lucide="chevron-right" style="color:var(--ink-3)"></i></div>
+      <div class="nums"><div><b>158</b><span>परिवार</span></div><div><b>824</b><span>लोग</span></div><div><b>39</b><span>BPL / AAY</span></div></div>
+      <div class="row-between xs" style="margin-top:12px"><span class="semi">सर्वे 112 / 158</span><span class="muted">71%</span></div>
+      <div class="progress" style="margin-top:4px"><i style="width:71%"></i></div>
+      <div class="flags"><span class="tag red"><i data-lucide="inbox"></i>3 खुली शिकायतें</span><span class="tag blue-tag"><i data-lucide="hammer"></i>2 कार्य चालू</span><span class="tag gold"><i data-lucide="search-check"></i>14 योजना गैप</span></div>
+    </a>
+    <a class="card wcard card-link" href="admin-ward-detail.html">
+      <div class="row" style="gap:12px"><div class="wn">4</div>
+        <div style="flex:1;min-width:0"><div class="bold">वार्ड 4 <span class="xs muted">· राधा कुमारी</span></div><div class="xs muted">मंदिर चौक, स्कूल वाली गली</div></div><i data-lucide="chevron-right" style="color:var(--ink-3)"></i></div>
+      <div class="nums"><div><b>176</b><span>परिवार</span></div><div><b>921</b><span>लोग</span></div><div><b>52</b><span>BPL / AAY</span></div></div>
+      <div class="row-between xs" style="margin-top:12px"><span class="semi">सर्वे 149 / 176</span><span class="muted">85%</span></div>
+      <div class="progress" style="margin-top:4px"><i style="width:85%"></i></div>
+      <div class="flags"><span class="tag red"><i data-lucide="inbox"></i>4 खुली शिकायतें</span><span class="tag blue-tag"><i data-lucide="hammer"></i>1 कार्य चालू</span><span class="tag gold"><i data-lucide="search-check"></i>21 योजना गैप</span></div>
+    </a>
+    <a class="card wcard card-link" href="admin-ward-detail.html">
+      <div class="row" style="gap:12px"><div class="wn">9</div>
+        <div style="flex:1;min-width:0"><div class="bold">वार्ड 9 <span class="xs muted">· कैलाश चंद</span></div><div class="xs muted">पुराना कुआं, ढाणी रोड</div></div><i data-lucide="chevron-right" style="color:var(--ink-3)"></i></div>
+      <div class="nums"><div><b>171</b><span>परिवार</span></div><div><b>893</b><span>लोग</span></div><div><b>47</b><span>BPL / AAY</span></div></div>
+      <div class="row-between xs" style="margin-top:12px"><span class="semi">सर्वे 98 / 171</span><span class="muted">57%</span></div>
+      <div class="progress gold" style="margin-top:4px"><i style="width:57%"></i></div>
+      <div class="flags"><span class="tag red"><i data-lucide="inbox"></i>3 खुली शिकायतें</span><span class="tag gold"><i data-lucide="search-check"></i>17 योजना गैप</span></div>
+    </a>
+    <a class="card wcard card-link" href="admin-ward-detail.html">
+      <div class="row" style="gap:12px"><div class="wn">2</div>
+        <div style="flex:1;min-width:0"><div class="bold">वार्ड 2 <span class="xs muted">· सीता देवी</span></div><div class="xs muted">नई बस्ती, पानी की टंकी</div></div><i data-lucide="chevron-right" style="color:var(--ink-3)"></i></div>
+      <div class="nums"><div><b>162</b><span>परिवार</span></div><div><b>842</b><span>लोग</span></div><div><b>41</b><span>BPL / AAY</span></div></div>
+      <div class="row-between xs" style="margin-top:12px"><span class="semi">सर्वे 131 / 162</span><span class="muted">81%</span></div>
+      <div class="progress" style="margin-top:4px"><i style="width:81%"></i></div>
+      <div class="flags"><span class="tag red"><i data-lucide="inbox"></i>1 खुली शिकायत</span><span class="tag blue-tag"><i data-lucide="hammer"></i>1 कार्य चालू</span><span class="tag gold"><i data-lucide="search-check"></i>9 योजना गैप</span></div>
+    </a>
+    <a class="card wcard card-link" href="admin-ward-detail.html">
+      <div class="row" style="gap:12px"><div class="wn">6</div>
+        <div style="flex:1;min-width:0"><div class="bold">वार्ड 6 <span class="xs muted">· मंजू देवी</span></div><div class="xs muted">तालाब के पास, पुरानी चौपाल</div></div><i data-lucide="chevron-right" style="color:var(--ink-3)"></i></div>
+      <div class="nums"><div><b>149</b><span>परिवार</span></div><div><b>779</b><span>लोग</span></div><div><b>44</b><span>BPL / AAY</span></div></div>
+      <div class="row-between xs" style="margin-top:12px"><span class="semi">सर्वे 104 / 149</span><span class="muted">70%</span></div>
+      <div class="progress" style="margin-top:4px"><i style="width:70%"></i></div>
+      <div class="flags"><span class="tag red"><i data-lucide="inbox"></i>1 खुली शिकायत</span><span class="tag blue-tag"><i data-lucide="hammer"></i>1 कार्य चालू</span><span class="tag gold"><i data-lucide="search-check"></i>12 योजना गैप</span></div>
+    </a>
+    <a class="card wcard card-link" href="admin-ward-detail.html">
+      <div class="row" style="gap:12px"><div class="wn">11</div>
+        <div style="flex:1;min-width:0"><div class="bold">वार्ड 11 <span class="xs muted">· महेश कुमार</span></div><div class="xs muted">श्मशान घाट रोड, खेड़ा</div></div><i data-lucide="chevron-right" style="color:var(--ink-3)"></i></div>
+      <div class="nums"><div><b>137</b><span>परिवार</span></div><div><b>716</b><span>लोग</span></div><div><b>33</b><span>BPL / AAY</span></div></div>
+      <div class="row-between xs" style="margin-top:12px"><span class="semi">सर्वे 61 / 137</span><span class="muted">45%</span></div>
+      <div class="progress gold" style="margin-top:4px"><i style="width:45%"></i></div>
+      <div class="flags"><span class="tag grey"><i data-lucide="circle-check"></i>कोई खुली शिकायत नहीं</span><span class="tag gold"><i data-lucide="search-check"></i>6 योजना गैप</span></div>
+    </a>
+  </div>
+  <a class="btn btn-outline btn-block" style="margin-top:16px" href="#">बाकी 5 वार्ड देखें</a>
+</main>
+<script src="vendor/lucide.min.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>

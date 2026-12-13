@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>वार्ड 5 · स्टाफ पैनल · ई-पंचायत अचरोल</title>
+<meta name="theme-color" content="#0b3d2c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .wd { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 1180px) { .wd { grid-template-columns: minmax(0, 1fr) 360px; align-items: start; } }
+  .fac { display: flex; align-items: center; gap: 12px; padding: 11px 0; border-bottom: 1px solid var(--line-2); }
+  .fac:last-child { border-bottom: 0; }
+</style>
+</head>
+<body data-layout="admin" data-role="pradhan" data-page="wards" data-title="वार्ड 5">
+<main>
+  <a class="row small semi hide-m" href="admin-wards.html" style="gap:6px;color:var(--green-700);margin-bottom:14px"><i data-lucide="arrow-left" style="width:18px"></i>सभी वार्ड</a>
+
+  <div class="card card-l" style="margin-bottom:20px">
+    <div class="row wrap" style="gap:16px;align-items:flex-start">
+      <div class="wcard"><div class="wn" style="width:60px;height:60px;font-size:26px;border-radius:18px">5</div></div>
+      <div style="flex:1;min-width:220px">
+        <div class="bold" style="font-size:20px">वार्ड 5</div>
+        <div class="subtle">मुख्य बाज़ार · कुम्हार मोहल्ला · बस स्टैंड के पास · सरकारी अस्पताल रोड</div>
+        <div class="row" style="gap:10px;margin-top:10px">
+          <div class="avatar av6" style="width:36px;height:36px;font-size:13px">रा</div>
+          <div><div class="semi small">रामेश्वर प्रसाद <span class="tag blue-tag" style="font-size:11.5px">वार्ड पंच</span></div><div class="xs muted">+91 91231 23115</div></div>
+        </div>
+      </div>
+      <div class="row" style="gap:8px">
+        <a class="btn btn-outline btn-sm" href="#"><i data-lucide="square-pen"></i>वार्ड जानकारी बदलें</a>
+        <a class="btn btn-primary btn-sm" href="admin-family-edit.html"><i data-lucide="house-plus"></i>परिवार जोड़ें</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="wd">
+    <div class="stack-l">
+      <section class="grid g-2 d-g-4">
+        <div class="card stat"><div class="label"><i data-lucide="house"></i>परिवार</div><div class="num">158</div><div class="delta">सर्वे 112 · बाकी 46</div></div>
+        <div class="card stat"><div class="label"><i data-lucide="users-round"></i>लोग (सर्वे में)</div><div class="num">571</div><div class="delta">पुरुष 296 · महिला 275</div></div>
+        <div class="card stat"><div class="label"><i data-lucide="id-card"></i>जॉब कार्ड</div><div class="num">61</div><div class="delta">इस साल औसत 42 दिन काम</div></div>
+        <div class="card stat"><div class="label"><i data-lucide="search-check"></i>योजना गैप</div><div class="num" style="color:var(--terracotta-600)">14</div><div class="delta">लोग/परिवार जिन्हें लाभ नहीं मिल रहा</div></div>
+      </section>
+
+      <div class="card">
+        <div class="row-between" style="margin-bottom:4px"><div class="bold">राशन कार्ड — श्रेणी अनुसार</div><span class="xs muted">सर्वे हुए 112 परिवार</span></div>
+        <div class="bars wide" style="margin-top:10px">
+          <div class="meter-row"><span class="l">APL</span><div class="progress"><i style="width:100%"></i></div><span class="v">37</span></div>
+          <div class="meter-row"><span class="l">NFSA (अन्य प्राथमिक)</span><div class="progress"><i style="width:84%"></i></div><span class="v">31</span></div>
+          <div class="meter-row"><span class="l">BPL</span><div class="progress"><i style="width:65%"></i></div><span class="v">24</span></div>
+          <div class="meter-row"><span class="l">अंत्योदय (AAY)</span><div class="progress"><i style="width:24%"></i></div><span class="v">9</span></div>
+          <div class="meter-row"><span class="l">राज्य BPL</span><div class="progress"><i style="width:16%"></i></div><span class="v">6</span></div>
+          <div class="meter-row"><span class="l" style="color:var(--terracotta-600);font-weight:700">कोई कार्ड नहीं</span><div class="progress"><i style="width:14%;background:var(--terracotta-600)"></i></div><span class="v" style="color:var(--terracotta-600)">5</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row-between" style="margin-bottom:10px"><div class="bold">सुविधाएं — कितने परिवारों के पास</div><span class="xs muted">सर्वे हुए 112 में से</span></div>
+        <div class="meter-row"><span class="l">पक्का मकान</span><div class="progress"><i style="width:88%"></i></div><span class="v">99 · 88%</span></div>
+        <div class="meter-row"><span class="l">शौचालय</span><div class="progress"><i style="width:96%"></i></div><span class="v">108 · 96%</span></div>
+        <div class="meter-row"><span class="l">नल कनेक्शन</span><div class="progress gold"><i style="width:79%"></i></div><span class="v">88 · 79%</span></div>
+        <div class="meter-row"><span class="l">गैस (LPG)</span><div class="progress"><i style="width:94%"></i></div><span class="v">105 · 94%</span></div>
+        <div class="meter-row"><span class="l">बिजली</span><div class="progress"><i style="width:100%"></i></div><span class="v">112 · 100%</span></div>
+      </div>
+
+      <section>
+        <div class="section-title"><h2 style="font-size:17px">परिवार</h2><a href="admin-families.html">वार्ड 5 के सभी 112 देखें <i data-lucide="chevron-right"></i></a></div>
+        <div class="list">
+          <a class="li" href="admin-family.html"><span class="tag" style="min-width:58px;justify-content:center">5/112</span>
+            <div style="flex:1;min-width:0"><div class="title">रामकिशन <span class="xs muted">· 6 सदस्य</span></div><div class="meta"><span class="tag gold" style="font-size:11.5px">BPL</span><span>जॉब कार्ड</span><span style="color:var(--terracotta-600);font-weight:700">2 गैप</span></div></div><i class="chev" data-lucide="chevron-right"></i></a>
+          <a class="li" href="admin-family.html"><span class="tag" style="min-width:58px;justify-content:center">5/108</span>
+            <div style="flex:1;min-width:0"><div class="title">शांति देवी <span class="xs muted">· 3 सदस्य</span></div><div class="meta"><span class="tag gold" style="font-size:11.5px">AAY</span><span>विधवा पेंशन</span></div></div><i class="chev" data-lucide="chevron-right"></i></a>
+          <a class="li" href="admin-family.html"><span class="tag" style="min-width:58px;justify-content:center">5/097</span>
+            <div style="flex:1;min-width:0"><div class="title">मुकेश कुमार <span class="xs muted">· 5 सदस्य</span></div><div class="meta"><span class="tag red" style="font-size:11.5px">कार्ड नहीं</span><span style="color:var(--terracotta-600);font-weight:700">1 गैप</span></div></div><i class="chev" data-lucide="chevron-right"></i></a>
+          <a class="li" href="admin-family.html"><span class="tag" style="min-width:58px;justify-content:center">5/090</span>
+            <div style="flex:1;min-width:0"><div class="title">अब्दुल रशीद <span class="xs muted">· 7 सदस्य</span></div><div class="meta"><span class="tag grey" style="font-size:11.5px">APL</span><span>जॉब कार्ड</span></div></div><i class="chev" data-lucide="chevron-right"></i></a>
+        </div>
+      </section>
+    </div>
+
+    <aside class="stack-l">
+      <div class="card">
+        <div class="row-between" style="margin-bottom:4px"><div class="bold">वार्ड की सुविधाएं</div><a class="small semi" style="color:var(--green-700)" href="#">बदलें</a></div>
+        <div class="fac"><span class="ico sm"><i data-lucide="droplet"></i></span><div style="flex:1"><div class="small semi">हैंडपंप</div><div class="xs muted">6 · 1 ख़राब (बस स्टैंड)</div></div><span class="yn w"><i data-lucide="triangle-alert"></i>1 ख़राब</span></div>
+        <div class="fac"><span class="ico sm"><i data-lucide="lamp"></i></span><div style="flex:1"><div class="small semi">स्ट्रीट लाइट</div><div class="xs muted">38 · 3 बंद</div></div><span class="yn w"><i data-lucide="triangle-alert"></i>3 बंद</span></div>
+        <div class="fac"><span class="ico sm"><i data-lucide="droplets"></i></span><div style="flex:1"><div class="small semi">पानी की टंकी</div><div class="xs muted">1 · 50,000 लीटर</div></div><span class="yn y"><i data-lucide="circle-check"></i>ठीक</span></div>
+        <div class="fac"><span class="ico sm"><i data-lucide="baby"></i></span><div style="flex:1"><div class="small semi">आंगनवाड़ी केंद्र</div><div class="xs muted">1 · 42 बच्चे</div></div><span class="yn y"><i data-lucide="circle-check"></i>ठीक</span></div>
+        <div class="fac"><span class="ico sm"><i data-lucide="school"></i></span><div style="flex:1"><div class="small semi">राजकीय प्राथमिक विद्यालय</div><div class="xs muted">1</div></div><span class="yn y"><i data-lucide="circle-check"></i>ठीक</span></div>
+      </div>
+
+      <div class="card">
+        <div class="row-between" style="margin-bottom:8px"><div class="bold">खुली शिकायतें</div><a class="small semi" style="color:var(--green-700)" href="admin-complaints.html">सभी</a></div>
+        <div class="stack" style="gap:10px">
+          <div class="small"><b>ACH-2026-0050</b> · नाली जाम <div class="xs muted">5 दिन से · रामेश्वर प्रसाद को सौंपी</div></div>
+          <div class="small"><b>ACH-2026-0042</b> · हैंडपंप ख़राब <div class="xs muted">प्रगति पर · पुर्ज़े आने का इंतज़ार</div></div>
+          <div class="small"><b>ACH-2026-0031</b> · स्ट्रीट लाइट <div class="xs muted">नई · सौंपना बाकी</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="row-between" style="margin-bottom:8px"><div class="bold">विकास कार्य</div><a class="small semi" style="color:var(--green-700)" href="admin-works.html">सभी</a></div>
+        <div class="small semi">नाली ढकना — कुम्हार मोहल्ला</div>
+        <div class="progress" style="margin:6px 0 2px"><i style="width:35%"></i></div><div class="xs muted">35% · ₹4.20 लाख</div>
+        <div class="small semi" style="margin-top:12px">LED स्ट्रीट लाइट (40)</div>
+        <div class="progress gold" style="margin:6px 0 2px"><i style="width:10%"></i></div><div class="xs muted">स्वीकृत · ₹2.60 लाख</div>
+      </div>
+    </aside>
+  </div>
+</main>
+<script src="vendor/lucide.min.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>

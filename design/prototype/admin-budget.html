@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>बजट · स्टाफ पैनल · ई-पंचायत अचरोल</title>
+<meta name="theme-color" content="#0b3d2c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .bd { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 1180px) { .bd { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; } .bd aside { position: sticky; top: 96px; } }
+  .use { display: flex; align-items: center; gap: 8px; min-width: 110px; }
+  .use .progress { flex: 1; }
+  tfoot td { font-weight: 800; background: var(--bg); }
+</style>
+</head>
+<body data-layout="admin" data-role="pradhan" data-page="budget" data-title="बजट">
+<main>
+  <div class="row-between wrap" style="gap:12px;margin-bottom:16px">
+    <div class="chips"><span class="chip on">2026-27</span><span class="chip">2025-26</span><span class="chip">2024-25</span></div>
+    <div class="row" style="gap:8px">
+      <a class="btn btn-outline btn-sm hide-m" href="budget.html"><i data-lucide="eye"></i>ग्रामवासी पेज</a>
+      <a class="btn btn-outline btn-sm" href="#"><i data-lucide="download"></i>CSV</a>
+    </div>
+  </div>
+
+  <section class="grid g-2 d-g-4" style="margin-bottom:20px">
+    <div class="card stat"><div class="label"><i data-lucide="indian-rupee"></i>प्राप्त</div><div class="num">₹62.4 <span class="small muted">लाख</span></div><div class="delta">6 किस्तें · 4 स्रोत</div></div>
+    <div class="card stat"><div class="label"><i data-lucide="hammer"></i>विकास कार्यों पर खर्च</div><div class="num">₹26.9 <span class="small muted">लाख</span></div><div class="delta">कार्यों की किस्तों से अपने-आप</div></div>
+    <div class="card stat"><div class="label"><i data-lucide="receipt"></i>अन्य खर्च</div><div class="num">₹11.8 <span class="small muted">लाख</span></div><div class="delta">मानदेय, बिल, मरम्मत</div></div>
+    <div class="card stat"><div class="label"><i data-lucide="piggy-bank"></i>बाकी</div><div class="num">₹23.7 <span class="small muted">लाख</span></div><div class="progress" style="margin-top:8px"><i style="width:62%"></i></div><div class="delta">62% खर्च हुआ</div></div>
+  </section>
+
+  <div class="bd">
+    <div class="stack-l">
+      <section>
+        <div class="section-title"><h2 style="font-size:18px">स्रोत अनुसार</h2><span class="subtle">₹ लाख</span></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>स्रोत</th><th class="num">प्राप्त</th><th class="num">खर्च</th><th class="num">बाकी</th><th>उपयोग</th></tr></thead>
+            <tbody>
+              <tr><td class="semi">15वां वित्त आयोग<div class="xs muted">अनटाइड + टाइड</div></td><td class="num">28.0</td><td class="num">17.6</td><td class="num">10.4</td><td><div class="use"><div class="progress"><i style="width:63%"></i></div><span class="xs semi">63%</span></div></td></tr>
+              <tr><td class="semi">मनरेगा<div class="xs muted">मज़दूरी + सामग्री</div></td><td class="num">16.2</td><td class="num">11.4</td><td class="num">4.8</td><td><div class="use"><div class="progress"><i style="width:70%"></i></div><span class="xs semi">70%</span></div></td></tr>
+              <tr><td class="semi">राज्य वित्त आयोग</td><td class="num">14.5</td><td class="num">7.9</td><td class="num">6.6</td><td><div class="use"><div class="progress"><i style="width:54%"></i></div><span class="xs semi">54%</span></div></td></tr>
+              <tr><td class="semi">विधायक निधि</td><td class="num">3.7</td><td class="num">1.8</td><td class="num">1.9</td><td><div class="use"><div class="progress"><i style="width:49%"></i></div><span class="xs semi">49%</span></div></td></tr>
+            </tbody>
+            <tfoot><tr><td>कुल</td><td class="num">62.4</td><td class="num">38.7</td><td class="num">23.7</td><td>62%</td></tr></tfoot>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-title"><h2 style="font-size:18px">प्राप्त राशि (किस्तें)</h2><span class="subtle">6</span></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>तारीख़</th><th>स्रोत</th><th>विवरण</th><th class="num">राशि</th></tr></thead>
+            <tbody>
+              <tr><td>10 नवं</td><td>विधायक निधि</td><td class="small">हैंडपंप व सामुदायिक भवन</td><td class="num">₹3.70 लाख</td></tr>
+              <tr><td>22 अक्टू</td><td>राज्य वित्त</td><td class="small">दूसरी किस्त</td><td class="num">₹7.25 लाख</td></tr>
+              <tr><td>18 सित</td><td>15वां वित्त</td><td class="small">टाइड — पानी व स्वच्छता</td><td class="num">₹14.00 लाख</td></tr>
+              <tr><td>1 अग</td><td>मनरेगा</td><td class="small">मज़दूरी व सामग्री (कुल)</td><td class="num">₹16.20 लाख</td></tr>
+              <tr><td>5 जुला</td><td>राज्य वित्त</td><td class="small">पहली किस्त</td><td class="num">₹7.25 लाख</td></tr>
+              <tr><td>12 जून</td><td>15वां वित्त</td><td class="small">अनटाइड</td><td class="num">₹14.00 लाख</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-title"><h2 style="font-size:18px">अन्य खर्च</h2><span class="btn btn-outline btn-sm"><i data-lucide="plus"></i>खर्च जोड़ें</span></div>
+        <div class="card">
+          <div class="meter-row"><span class="l">सफाई कर्मी मानदेय</span><div class="progress"><i style="width:100%"></i></div><span class="v">₹4.8 लाख</span></div>
+          <div class="meter-row"><span class="l">स्ट्रीट लाइट बिजली बिल</span><div class="progress"><i style="width:60%"></i></div><span class="v">₹2.9 लाख</span></div>
+          <div class="meter-row"><span class="l">हैंडपंप मरम्मत</span><div class="progress"><i style="width:44%"></i></div><span class="v">₹2.1 लाख</span></div>
+          <div class="meter-row"><span class="l">कार्यालय व अन्य</span><div class="progress"><i style="width:42%"></i></div><span class="v">₹2.0 लाख</span></div>
+          <div class="xs muted" style="margin-top:8px">विकास कार्यों का खर्च (₹26.9 लाख) <a class="semi" style="color:var(--green-700)" href="admin-works.html">विकास कार्य</a> की किस्तों से गिना जाता है।</div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="stack-l">
+      <form class="card" onsubmit="return false">
+        <div class="bold" style="margin-bottom:12px">राशि प्राप्त हुई — जोड़ें</div>
+        <label class="field"><span class="lbl small">स्रोत</span><div class="input row-between"><span>15वां वित्त आयोग</span><i data-lucide="chevron-down"></i></div></label>
+        <label class="field"><span class="lbl small">राशि (₹)</span><div class="input" style="color:var(--ink-3)">जैसे 7,25,000</div></label>
+        <label class="field"><span class="lbl small">तारीख़</span><div class="input row-between"><span>13 दिसंबर 2026</span><i data-lucide="calendar"></i></div></label>
+        <label class="field"><span class="lbl small">विवरण</span><div class="input" style="color:var(--ink-3)">जैसे दूसरी किस्त</div></label>
+        <a class="btn btn-primary btn-block" style="margin-top:16px" href="#"><i data-lucide="plus"></i>जोड़ें</a>
+      </form>
+      <div class="card">
+        <div class="row-between"><div><div class="small semi">ग्रामवासियों को दिखाएं</div><div class="xs muted">स्रोत, कुल खर्च, काम अनुसार खर्च</div></div><span class="toggle on"></span></div>
+        <div class="xs muted" style="margin-top:10px;padding-top:10px;border-top:1px solid var(--line-2)">किस्तों की तारीख़ें और मानदेय पाने वालों के नाम ग्रामवासियों को नहीं दिखते।</div>
+      </div>
+      <div class="xs muted row" style="gap:4px;padding:0 4px"><i data-lucide="key-round" style="width:14px"></i>"बजट" अनुमति वाले स्टाफ जोड़ सकते हैं · हर बदलाव लॉग में</div>
+    </aside>
+  </div>
+</main>
+<script src="vendor/lucide.min.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>

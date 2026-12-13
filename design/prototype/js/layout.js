@@ -134,8 +134,14 @@ ${strip}
         ${link('box', 'admin-box.html', 'archive', 'शिकायत पेटी', boxDot)}
         ${link('notice-new', 'admin-notice.html', 'megaphone', 'सूचनाएं')}
         ${link('report', 'admin-report.html', 'file-chart-column', 'ग्राम सभा रिपोर्ट')}
+        <div class="navlabel">गांव</div>
+        ${link('wards', 'admin-wards.html', 'map', 'वार्ड')}
+        ${link('families', 'admin-families.html', 'house', 'परिवार रजिस्टर')}
+        <div class="navlabel">विकास</div>
+        ${link('works', 'admin-works.html', 'hammer', 'विकास कार्य')}
+        ${link('budget', 'admin-budget.html', 'indian-rupee', 'बजट')}
         <div class="navlabel">सामग्री</div>
-        ${link('content', 'admin-content.html', 'files', 'योजनाएं, कार्य, गैलरी…')}${link('polls', 'admin-polls.html', 'vote', 'मतदान')}
+        ${link('content', 'admin-content.html', 'files', 'योजनाएं, गैलरी, संपर्क…')}${link('polls', 'admin-polls.html', 'vote', 'मतदान')}
         <div class="navlabel">केवल प्रधान</div>
         ${link('users', 'admin-users.html', 'user-cog', 'सदस्य व अनुमतियां')}
         ${link('activity', 'admin-activity.html', 'history', 'गतिविधि लॉग')}
@@ -145,12 +151,15 @@ ${strip}
       staff: `
         ${link('notice-new', 'admin-notice.html', 'megaphone', 'सूचनाएं')}
         ${link('box', 'admin-box.html', 'archive', 'शिकायत पेटी', boxDot)}
+        <div class="navlabel">गांव</div>
+        ${link('wards', 'admin-wards.html', 'map', 'वार्ड')}
+        ${link('families', 'admin-families.html', 'house', 'परिवार रजिस्टर')}
         <div class="navlabel">सामग्री</div>
-        ${link('content', 'admin-content.html', 'files', 'योजनाएं, कार्य, गैलरी…')}
+        ${link('content', 'admin-content.html', 'files', 'योजनाएं, गैलरी, संपर्क…')}
         <div class="navlabel">आप</div>
         ${link('profile', 'admin-profile.html', 'circle-user-round', 'मेरी प्रोफ़ाइल')}
         <div class="navlabel">आपकी अनुमतियां</div>
-        <div class="xs" style="padding:2px 12px;color:#9fbfae;line-height:1.7">सूचना पोस्ट करना · शिकायत पेटी खोलना/बंद करना · सामग्री संपादन<br>(प्रधान द्वारा दी गई)</div>`,
+        <div class="xs" style="padding:2px 12px;color:#9fbfae;line-height:1.7">सूचना पोस्ट करना · शिकायत पेटी खोलना/बंद करना · सामग्री संपादन · परिवार रजिस्टर<br>(प्रधान द्वारा दी गई)</div>`,
       ward: `
         ${link('ward-mine', 'admin-ward.html', 'clipboard-list', 'मुझे सौंपी गईं', '<span class="count">3</span>')}
         ${link('x', '#', 'inbox', 'सभी शिकायतें')}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>गांव व परिवार · डैशबोर्ड · स्टाफ पैनल · ई-पंचायत अचरोल</title>
+<meta name="theme-color" content="#0b3d2c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .vd2 { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); margin-bottom: 20px; }
+  @media (min-width: 1024px) { .vd2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .cov { display: flex; align-items: center; gap: 8px; min-width: 130px; }
+  .cov .progress { flex: 1; }
+  tfoot td { font-weight: 800; background: var(--bg); }
+</style>
+</head>
+<body data-layout="admin" data-role="pradhan" data-page="dash" data-title="डैशबोर्ड">
+<main>
+  <nav class="dtabs">
+    <a href="admin-dashboard.html"><i data-lucide="layout-grid"></i>सारांश</a>
+    <a href="admin-dash-complaints.html"><i data-lucide="inbox"></i>शिकायतें</a>
+    <a href="admin-dash-works.html"><i data-lucide="hammer"></i>कार्य व बजट</a>
+    <a class="on" href="admin-dash-village.html"><i data-lucide="house"></i>गांव व परिवार</a>
+    <a href="admin-dash-gaps.html"><i data-lucide="search-check"></i>योजना गैप</a>
+  </nav>
+
+  <div class="row-between wrap" style="gap:12px;margin-bottom:16px">
+    <div class="internal" style="flex:1;min-width:260px"><i data-lucide="lock"></i>केवल पंचायत के लिए · आंकड़े सर्वे हो चुके 1,184 परिवारों से</div>
+    <a class="btn btn-outline btn-sm" href="#"><i data-lucide="download"></i>CSV</a>
+  </div>
+
+  <section class="grid g-2 d-g-4" style="margin-bottom:20px">
+    <div class="card stat"><div class="label"><i data-lucide="clipboard-check"></i>सर्वे हो चुका</div><div class="num">1,184 <span class="small muted">/ 1,620</span></div><div class="progress" style="margin-top:8px"><i style="width:73%"></i></div><div class="delta">73% परिवार · इस सप्ताह +64</div></div>
+    <div class="card stat"><div class="label"><i data-lucide="users-round"></i>दर्ज लोग</div><div class="num">6,102</div><div class="delta">पुरुष 3,148 · महिला 2,954</div></div>
+    <div class="card stat"><div class="label"><i data-lucide="wheat"></i>BPL / AAY / राज्य BPL</div><div class="num">415</div><div class="delta">सर्वे हुए परिवारों का 35%</div></div>
+    <div class="card stat"><div class="label"><i data-lucide="id-card"></i>मनरेगा जॉब कार्ड</div><div class="num">642</div><div class="delta">54% परिवार · औसत 41 दिन काम</div></div>
+  </section>
+
+  <section class="vd2">
+    <div class="card">
+      <div class="row-between" style="margin-bottom:10px"><div class="bold">राशन कार्ड — श्रेणी अनुसार</div><span class="subtle">परिवार</span></div>
+      <div class="meter-row"><span class="l">APL</span><div class="progress"><i style="width:100%"></i></div><span class="v">389</span></div>
+      <div class="meter-row"><span class="l">NFSA</span><div class="progress"><i style="width:80.2%"></i></div><span class="v">312</span></div>
+      <div class="meter-row"><span class="l">BPL</span><div class="progress"><i style="width:63.8%"></i></div><span class="v">248</span></div>
+      <div class="meter-row"><span class="l">अंत्योदय (AAY)</span><div class="progress"><i style="width:24.7%"></i></div><span class="v">96</span></div>
+      <div class="meter-row"><span class="l">राज्य BPL</span><div class="progress"><i style="width:18.3%"></i></div><span class="v">71</span></div>
+      <div class="meter-row"><a class="l semi" style="color:var(--terracotta-600)" href="admin-dash-gaps.html">कोई कार्ड नहीं →</a><div class="progress"><i style="width:17.5%;background:var(--terracotta-600)"></i></div><span class="v" style="color:var(--terracotta-600)">68</span></div>
+    </div>
+    <div class="card">
+      <div class="row-between" style="margin-bottom:10px"><div class="bold">सुविधाएं — कितने परिवारों के पास</div><span class="subtle">परिवार · %</span></div>
+      <div class="meter-row"><span class="l">बिजली</span><div class="progress"><i style="width:99%"></i></div><span class="v">1,172 · 99%</span></div>
+      <div class="meter-row"><span class="l">शौचालय</span><div class="progress"><i style="width:95%"></i></div><span class="v">1,130 · 95%</span></div>
+      <div class="meter-row"><span class="l">गैस (LPG)</span><div class="progress"><i style="width:93%"></i></div><span class="v">1,097 · 93%</span></div>
+      <div class="meter-row"><span class="l">पक्का मकान</span><div class="progress"><i style="width:89%"></i></div><span class="v">1,055 · 89%</span></div>
+      <div class="meter-row"><span class="l">नल कनेक्शन</span><div class="progress"><i style="width:82%"></i></div><span class="v">973 · 82%</span></div>
+      <div class="xs muted" style="margin-top:8px">कच्चे मकान 129 में से 41 को PM आवास स्वीकृत</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-title"><h2 style="font-size:18px">वार्ड अनुसार</h2><span class="subtle">कॉलम पर टैप करके क्रम बदलें</span></div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>वार्ड</th><th class="num">परिवार</th><th>सर्वे</th><th class="num">BPL/AAY</th><th class="num">कार्ड नहीं</th><th class="num">जॉब कार्ड</th><th class="num">नल नहीं</th></tr></thead>
+        <tbody>
+          <tr><td><a class="semi" style="color:var(--green-700)" href="admin-ward-detail.html">वार्ड 1</a></td><td class="num">128</td><td><div class="cov"><div class="progress"><i style="width:79%"></i></div><span class="xs semi">79%</span></div></td><td class="num">30</td><td class="num">6</td><td class="num">52</td><td class="num">17</td></tr>
+          <tr><td><a class="semi" style="color:var(--green-700)" href="admin-ward-detail.html">वार्ड 2</a></td><td class="num">162</td><td><div class="cov"><div class="progress"><i style="width:81%"></i></div><span class="xs semi">81%</span></div></td><td class="num">41</td><td class="num">7</td><td class="num">63</td><td class="num">22</td></tr>
+          <tr><td><a class="semi" style="color:var(--green-700)" href="admin-ward-detail.html">वार्ड 3</a></td><td class="num">141</td><td><div class="cov"><div class="progress"><i style="width:79%"></i></div><span class="xs semi">79%</span></div></td><td class="num">34</td><td class="num">5</td><td class="num">55</td><td class="num">19</td></tr>
+          <tr><td><a class="semi" style="color:var(--green-700)" href="admin-ward-detail.html">वार्ड 4</a></td><td class="num">176</td><td><div class="cov"><div class="progress"><i style="width:85%"></i></div><span class="xs semi">85%</span></div></td><td class="num">52</td><td class="num" style="color:var(--terracotta-600);font-weight:800">9</td><td class="num">72</td><td class="num">26</td></tr>
+          <tr><td><a class="semi" style="color:var(--green-700)" href="admin-ward-detail.html">वार्ड 5</a></td><td class="num">158</td><td><div class="cov"><div class="progress"><i style="width:71%"></i></div><span class="xs semi">71%</span></div></td><td class="num">39</td><td class="num">5</td><td class="num">61</td><td class="num">24</td></tr>
+          <tr><td><a class="semi" style="color:var(--green-700)" href="admin-ward-detail.html">वार्ड 6</a></td><td class="num">149</td><td><div class="cov"><div class="progress"><i style="width:70%"></i></div><span class="xs semi">70%</span></div></td><td class="num">44</td><td class="num">6</td><td class="num">58</td><td class="num">18</td></tr>
+          <tr><td><a class="semi" style="color:var(--green-700)" href="admin-ward-detail.html">वार्ड 7</a></td><td class="num">132</td><td><div class="cov"><div class="progress"><i style="width:79%"></i></div><span class="xs semi">79%</span></div></td><td class="num">31</td><td class="num">7</td><td class="num">50</td><td class="num">16</td></tr>
+          <tr><td><a class="semi" style="color:var(--green-700)" href="admin-ward-detail.html">वार्ड 8</a></td><td class="num">139</td><td><div class="cov"><div class="progress"><i style="width:79%"></i></div><span class="xs semi">79%</span></div></td><td class="num">33</td><td class="num">5</td><td class="num">53</td><td class="num">20</td></tr>
+          <tr><td><a class="semi" style="color:var(--green-700)" href="admin-ward-detail.html">वार्ड 9</a></td><td class="num">171</td><td><div class="cov"><div class="progress"><i style="width:57%"></i></div><span class="xs semi">57%</span></div></td><td class="num">47</td><td class="num">8</td><td class="num">69</td><td class="num" style="color:var(--terracotta-600);font-weight:800">27</td></tr>
+          <tr><td><a class="semi" style="color:var(--green-700)" href="admin-ward-detail.html">वार्ड 10</a></td><td class="num">127</td><td><div class="cov"><div class="progress"><i style="width:80%"></i></div><span class="xs semi">80%</span></div></td><td class="num">31</td><td class="num">6</td><td class="num">48</td><td class="num">13</td></tr>
+          <tr><td><a class="semi" style="color:var(--green-700)" href="admin-ward-detail.html">वार्ड 11</a></td><td class="num">137</td><td><div class="cov"><div class="progress"><i style="width:45%;background:var(--st-pending)"></i></div><span class="xs semi">45%</span></div></td><td class="num">33</td><td class="num">4</td><td class="num">61</td><td class="num">9</td></tr>
+        </tbody>
+        <tfoot><tr><td>कुल</td><td class="num">1,620</td><td>1,184 · 73%</td><td class="num">415</td><td class="num">68</td><td class="num">642</td><td class="num">211</td></tr></tfoot>
+      </table>
+    </div>
+    <p class="subtle xs" style="margin-top:10px">वार्ड 11 का सर्वे सबसे कम (45%)। सर्वे पूरा होने तक प्रतिशत बदलते रहेंगे।</p>
+  </section>
+</main>
+<script src="vendor/lucide.min.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>

@@ -66,13 +66,28 @@ The same responsive page produces both layouts:
 | 40 | **ग्राम सभा रिपोर्ट** | Gram Sabha report (no complainant names) | [mobile](screenshots/mobile/40-gram-sabha-report.png) | [desktop](screenshots/desktop/40-gram-sabha-report.png) | [HTML](prototype/admin-report.html) |
 | 41 | **गतिविधि लॉग** | Activity log — Pradhan only | [mobile](screenshots/mobile/41-activity-log.png) | [desktop](screenshots/desktop/41-activity-log.png) | [HTML](prototype/admin-activity.html) |
 | 42 | **प्रधान पद सौंपें** | Hand over the Pradhan role | [mobile](screenshots/mobile/42-pradhan-transfer.png) | [desktop](screenshots/desktop/42-pradhan-transfer.png) | [HTML](prototype/admin-transfer.html) |
+| 43 | **वार्ड** | Wards: survey progress, complaints, works, scheme gaps | [mobile](screenshots/mobile/43-wards.png) | [desktop](screenshots/desktop/43-wards.png) | [HTML](prototype/admin-wards.html) |
+| 44 | **वार्ड विवरण** | Ward detail: numbers, ration cards, facilities, families | [mobile](screenshots/mobile/44-ward-detail.png) | [desktop](screenshots/desktop/44-ward-detail.png) | [HTML](prototype/admin-ward-detail.html) |
+| 45 | **परिवार रजिस्टर** | Family register: search and filters (panchayat only) | [mobile](screenshots/mobile/45-family-register.png) | [desktop](screenshots/desktop/45-family-register.png) | [HTML](prototype/admin-families.html) |
+| 46 | **परिवार विवरण** | Family detail: members, cards, scheme status, consent | [mobile](screenshots/mobile/46-family-detail.png) | [desktop](screenshots/desktop/46-family-detail.png) | [HTML](prototype/admin-family.html) |
+| 47 | **परिवार जोड़ें / बदलें** | Add or edit a family (survey form, Aadhaar last 4 only) | [mobile](screenshots/mobile/47-family-edit.png) | [desktop](screenshots/desktop/47-family-edit.png) | [HTML](prototype/admin-family-edit.html) |
+| 48 | **डैशबोर्ड: गांव व परिवार** | Dashboard: households, BPL/APL, cards, facilities by ward | [mobile](screenshots/mobile/48-dash-village.png) | [desktop](screenshots/desktop/48-dash-village.png) | [HTML](prototype/admin-dash-village.html) |
+| 49 | **डैशबोर्ड: योजना से छूटे** | Dashboard: scheme gaps and follow-up | [mobile](screenshots/mobile/49-dash-gaps.png) | [desktop](screenshots/desktop/49-dash-gaps.png) | [HTML](prototype/admin-dash-gaps.html) |
+| 50 | **डैशबोर्ड: शिकायतें** | Dashboard: complaint trends, wards, members, overdue | [mobile](screenshots/mobile/50-dash-complaints.png) | [desktop](screenshots/desktop/50-dash-complaints.png) | [HTML](prototype/admin-dash-complaints.html) |
+| 51 | **डैशबोर्ड: कार्य व बजट** | Dashboard: money by source, works status, delays | [mobile](screenshots/mobile/51-dash-works.png) | [desktop](screenshots/desktop/51-dash-works.png) | [HTML](prototype/admin-dash-works.html) |
+| 52 | **विकास कार्य प्रबंधन** | Works: list with money and progress | [mobile](screenshots/mobile/52-works-manage.png) | [desktop](screenshots/desktop/52-works-manage.png) | [HTML](prototype/admin-works.html) |
+| 53 | **कार्य विवरण (स्टाफ)** | Work detail: stages, payments, photos, updates | [mobile](screenshots/mobile/53-work-detail.png) | [desktop](screenshots/desktop/53-work-detail.png) | [HTML](prototype/admin-work.html) |
+| 54 | **नया कार्य / अपडेट** | Add or edit a work: sanction, fund, stage, payments, photos | [mobile](screenshots/mobile/54-work-update.png) | [desktop](screenshots/desktop/54-work-update.png) | [HTML](prototype/admin-work-update.html) |
+| 55 | **बजट प्रबंधन** | Budget: money by source, instalments received, other spending | [mobile](screenshots/mobile/55-budget-manage.png) | [desktop](screenshots/desktop/55-budget-manage.png) | [HTML](prototype/admin-budget.html) |
+| 56 | **कार्य का विवरण** | Villager: one work with progress timeline | [mobile](screenshots/mobile/56-work-public.png) | [desktop](screenshots/desktop/56-work-public.png) | [HTML](prototype/work-detail.html) |
+| 57 | **पंचायत का बजट** | Villager: where the money came from and went | [mobile](screenshots/mobile/57-budget-public.png) | [desktop](screenshots/desktop/57-budget-public.png) | [HTML](prototype/budget.html) |
 
 ## Roles and permissions
 
 | Role | Who | Can do |
 |---|---|---|
 | **Pradhan** | Sarpanch (one person) | Everything. The **only** role that can delete anything, add or remove members, and grant or remove permissions. |
-| **Permitted staff** | Anyone the Pradhan picks (one or more people, e.g. the VDO) | Only the permissions the Pradhan switches on (screens 31–32): post notices, open/close the complaint box, assign complaints, edit content, manage polls, view reports |
+| **Permitted staff** | Anyone the Pradhan picks (one or more people, e.g. the VDO) | Only the permissions the Pradhan switches on (screens 31–32): post notices, open/close the complaint box, assign complaints, edit content, manage polls, view reports, family register, works, budget |
 | **Ward member** | Ward panch | See **all** complaints and who each is assigned to; update only the complaints assigned to them |
 | **Villager** | Everyone, no login | Read information; **file a complaint only while the box is open**. They get a complaint number, with no tracking in the app. |
 
@@ -100,6 +115,16 @@ Staff log in with **mobile number + WhatsApp code** (screen 26). Only numbers th
 - **Polls (screen 39):** live results, closing a poll, and the panchayat's decision, which villagers see with the result. A poll's question and options cannot change once it starts.
 - **Gram Sabha report (screen 40):** a printable PDF or CSV for a date range. It never contains a complainant's name or number.
 - **Pradhan only:** the activity log (screen 41), which nobody can edit, and handing over the Pradhan role after elections (screen 42), confirmed with a fresh WhatsApp code.
+
+### Village register, dashboards, works and budget (screens 43–57)
+
+- **Panchayat only.** Wards, families and the village/gaps dashboards are never shown to villagers. The Pradhan sees them, and so do staff with the new "परिवार रजिस्टर" permission. Staff enter the survey.
+- **Family register:** ward, house number, head, ration card category (AAY, BPL, State BPL, NFSA, APL, none), MGNREGA job card and days, facilities (house, toilet, tap, LPG, electricity), and members with age and pension.
+- **What is not stored:** full Aadhaar, Jan Aadhaar or ration card numbers (last 4 digits only), card photos, caste or religion. A family is saved only with the family's consent. Opening a family and every change go into the activity log. Only the Pradhan can delete a family.
+- **Scheme gaps (screen 49)** are counted from the survey, for example people aged 60+ with no pension, or families with no tap. Each person or family gets a follow-up status (nothing yet, applied, sanctioned), and a printable list can be taken to a camp.
+- **Dashboards** share one tab bar: summary, complaints, works & budget, village & families, scheme gaps.
+- **Works (52–54):** each work moves through six stages (proposal → sanction → work order → in progress → complete → final payment). Payment instalments add to the budget's spending automatically. A switch decides whether villagers see the work.
+- **Budget (55):** money received is entered by source and instalment; other spending (wages, bills, repairs) is entered separately. Villagers see the totals, sources and spending by work (screens 56–57), but not instalment dates or the names of people paid.
 
 ## Design decisions
 

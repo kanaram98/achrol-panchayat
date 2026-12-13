@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>योजना गैप · डैशबोर्ड · स्टाफ पैनल · ई-पंचायत अचरोल</title>
+<meta name="theme-color" content="#0b3d2c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .gd { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); margin-top: 20px; }
+  @media (min-width: 1180px) { .gd { grid-template-columns: minmax(0, 1fr) 340px; align-items: start; } }
+</style>
+</head>
+<body data-layout="admin" data-role="pradhan" data-page="dash" data-title="डैशबोर्ड">
+<main>
+  <nav class="dtabs">
+    <a href="admin-dashboard.html"><i data-lucide="layout-grid"></i>सारांश</a>
+    <a href="admin-dash-complaints.html"><i data-lucide="inbox"></i>शिकायतें</a>
+    <a href="admin-dash-works.html"><i data-lucide="hammer"></i>कार्य व बजट</a>
+    <a href="admin-dash-village.html"><i data-lucide="house"></i>गांव व परिवार</a>
+    <a class="on" href="admin-dash-gaps.html"><i data-lucide="search-check"></i>योजना गैप</a>
+  </nav>
+
+  <div style="margin-bottom:16px">
+    <div class="bold" style="font-size:19px">किसे कौन-सा लाभ नहीं मिल रहा</div>
+    <div class="subtle">सर्वे के आधार पर अपने-आप गिना गया · कार्ड चुनें, सूची नीचे दिखेगी · ग्राम सभा या कैंप में काम आएगी</div>
+  </div>
+
+  <div class="gtiles">
+    <a class="gtile on" href="#"><div class="n">73</div><div class="t">60+ उम्र, कोई पेंशन नहीं</div><div class="s">लोग · वृद्धावस्था पेंशन</div></a>
+    <a class="gtile" href="#"><div class="n">19</div><div class="t">विधवा, कोई पेंशन नहीं</div><div class="s">लोग · विधवा पेंशन</div></a>
+    <a class="gtile" href="#"><div class="n">11</div><div class="t">दिव्यांग, कोई पेंशन नहीं</div><div class="s">लोग · दिव्यांग पेंशन</div></a>
+    <a class="gtile" href="#"><div class="n">68</div><div class="t">राशन कार्ड नहीं</div><div class="s">परिवार · खाद्य सुरक्षा</div></a>
+    <a class="gtile" href="#"><div class="n">211</div><div class="t">नल कनेक्शन नहीं</div><div class="s">परिवार · जल जीवन मिशन</div></a>
+    <a class="gtile" href="#"><div class="n">88</div><div class="t">कच्चा मकान, आवास स्वीकृत नहीं</div><div class="s">परिवार · PM आवास</div></a>
+    <a class="gtile" href="#"><div class="n">87</div><div class="t">गैस कनेक्शन नहीं</div><div class="s">परिवार · उज्ज्वला</div></a>
+    <a class="gtile" href="#"><div class="n">54</div><div class="t">शौचालय नहीं</div><div class="s">परिवार · स्वच्छ भारत</div></a>
+    <a class="gtile" href="#"><div class="n">96</div><div class="t">BPL/AAY पर जॉब कार्ड नहीं</div><div class="s">परिवार · मनरेगा</div></a>
+  </div>
+
+  <div class="gd">
+    <section>
+      <div class="section-title"><h2 style="font-size:18px">60+ उम्र, कोई पेंशन नहीं · 73</h2><span class="row" style="gap:8px"><a class="btn btn-outline btn-sm" href="#"><i data-lucide="printer"></i>कैंप सूची</a><a class="btn btn-outline btn-sm hide-m" href="#"><i data-lucide="download"></i>CSV</a></span></div>
+      <div class="chips" style="flex-wrap:wrap;margin-bottom:12px"><span class="chip on">सभी 73</span><span class="chip">अभी कुछ नहीं 52</span><span class="chip">आवेदन करवाया 17</span><span class="chip">स्वीकृत 4</span><span class="chip"><i data-lucide="map-pin"></i>वार्ड चुनें</span></div>
+      <div class="table-wrap">
+        <table class="table">
+          <thead><tr><th>नाम</th><th>उम्र</th><th>परिवार</th><th>फॉलो-अप</th></tr></thead>
+          <tbody>
+            <tr><td class="semi">भगवानी देवी<div class="xs muted">विधवा भी</div></td><td>78</td><td><a style="color:var(--green-700)" class="semi" href="admin-family.html">5/112 रामकिशन</a></td><td><span class="yn na">अभी कुछ नहीं</span></td></tr>
+            <tr><td class="semi">मोहनलाल</td><td>81</td><td><a style="color:var(--green-700)" class="semi" href="admin-family.html">4/046 गोपाल</a></td><td><span class="yn w"><i data-lucide="hourglass"></i>आवेदन करवाया</span></td></tr>
+            <tr><td class="semi">सुगनी देवी</td><td>67</td><td><a style="color:var(--green-700)" class="semi" href="admin-family.html">9/131 सुगनी देवी</a></td><td><span class="yn na">अभी कुछ नहीं</span></td></tr>
+            <tr><td class="semi">रामस्वरूप</td><td>72</td><td><a style="color:var(--green-700)" class="semi" href="admin-family.html">2/018 मुकेश</a></td><td><span class="yn y"><i data-lucide="check"></i>स्वीकृत</span></td></tr>
+            <tr><td class="semi">फ़ातिमा बी</td><td>69</td><td><a style="color:var(--green-700)" class="semi" href="admin-family.html">4/102 अब्दुल सलीम</a></td><td><span class="yn w"><i data-lucide="hourglass"></i>आवेदन करवाया</span></td></tr>
+            <tr><td class="semi">छोटूराम</td><td>64</td><td><a style="color:var(--green-700)" class="semi" href="admin-family.html">7/055 छोटूराम</a></td><td><span class="yn na">अभी कुछ नहीं</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="row-between" style="margin-top:10px"><span class="subtle xs">6 / 73 दिख रहे हैं</span><span class="btn btn-outline btn-sm">और दिखाएं</span></div>
+    </section>
+
+    <aside class="stack-l">
+      <div class="card">
+        <div class="bold" style="margin-bottom:10px">वार्ड अनुसार</div>
+        <div class="bars">
+          <div class="bar-row" title="वार्ड 4: 11"><span class="lbl">वार्ड 4</span><span class="track"><span class="fill hi" style="width:100%"></span></span><span class="v">11</span></div>
+          <div class="bar-row" title="वार्ड 9: 9"><span class="lbl">वार्ड 9</span><span class="track"><span class="fill" style="width:81.8%"></span></span><span class="v">9</span></div>
+          <div class="bar-row" title="वार्ड 2: 8"><span class="lbl">वार्ड 2</span><span class="track"><span class="fill" style="width:72.7%"></span></span><span class="v">8</span></div>
+          <div class="bar-row" title="वार्ड 5: 7"><span class="lbl">वार्ड 5</span><span class="track"><span class="fill" style="width:63.6%"></span></span><span class="v">7</span></div>
+          <div class="bar-row" title="वार्ड 6: 7"><span class="lbl">वार्ड 6</span><span class="track"><span class="fill" style="width:63.6%"></span></span><span class="v">7</span></div>
+          <div class="bar-row" title="वार्ड 1: 6"><span class="lbl">वार्ड 1</span><span class="track"><span class="fill" style="width:54.5%"></span></span><span class="v">6</span></div>
+          <div class="bar-row" title="वार्ड 8: 6"><span class="lbl">वार्ड 8</span><span class="track"><span class="fill" style="width:54.5%"></span></span><span class="v">6</span></div>
+          <div class="bar-row" title="वार्ड 3: 5"><span class="lbl">वार्ड 3</span><span class="track"><span class="fill" style="width:45.5%"></span></span><span class="v">5</span></div>
+          <div class="bar-row" title="वार्ड 7: 5"><span class="lbl">वार्ड 7</span><span class="track"><span class="fill" style="width:45.5%"></span></span><span class="v">5</span></div>
+          <div class="bar-row" title="वार्ड 11: 5"><span class="lbl">वार्ड 11</span><span class="track"><span class="fill" style="width:45.5%"></span></span><span class="v">5</span></div>
+          <div class="bar-row" title="वार्ड 10: 4"><span class="lbl">वार्ड 10</span><span class="track"><span class="fill" style="width:36.4%"></span></span><span class="v">4</span></div>
+        </div>
+      </div>
+      <div class="card flat">
+        <div class="bold small" style="margin-bottom:6px">यह गिनती कैसे बनती है</div>
+        <ul class="checklist small">
+          <li><i data-lucide="user-round"></i><span>उम्र 60 या ज़्यादा, और पेंशन "कोई नहीं" दर्ज</span></li>
+          <li><i data-lucide="refresh-cw"></i><span>फॉलो-अप बदलने पर गिनती अपने-आप ठीक होती है</span></li>
+          <li><i data-lucide="info"></i><span>केवल सर्वे हुए 73% परिवार गिने गए हैं</span></li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+</main>
+<script src="vendor/lucide.min.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>

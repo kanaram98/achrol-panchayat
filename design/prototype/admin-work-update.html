@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>नया विकास कार्य · स्टाफ पैनल · ई-पंचायत अचरोल</title>
+<meta name="theme-color" content="#0b3d2c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .fm { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 1180px) { .fm { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; } .fm aside { position: sticky; top: 96px; } }
+  .slider { position: relative; height: 8px; border-radius: 99px; background: var(--line-2); margin: 18px 4px 8px; }
+  .slider i { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; border-radius: 99px; background: var(--green-600); }
+  .slider b { position: absolute; left: 0%; top: 50%; width: 24px; height: 24px; margin: -12px 0 0 -2px; border-radius: 50%; background: #fff; border: 3px solid var(--green-600); box-shadow: var(--shadow); }
+  .stage-pick { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @media (min-width: 768px) { .stage-pick { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .stage-pick span { border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; font-weight: 700; font-size: 14px; display: flex; gap: 8px; align-items: center; }
+  .stage-pick span.on { border-color: var(--green-600); background: var(--green-50, #eef6f1); color: var(--green-800); }
+  .stage-pick span svg.lucide { width: 16px; height: 16px; }
+  .pay { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr) 140px 130px 40px; align-items: center; }
+  @media (max-width: 767px) { .pay { grid-template-columns: minmax(0, 1fr) 110px; } .pay .hide-sm { display: none; } }
+</style>
+</head>
+<body data-layout="admin" data-role="pradhan" data-page="works" data-title="नया कार्य" data-back="admin-works.html">
+<main>
+  <a class="row small semi hide-m" href="admin-works.html" style="gap:6px;color:var(--green-700);margin-bottom:14px"><i data-lucide="arrow-left" style="width:18px"></i>विकास कार्य</a>
+  <div class="fm">
+    <form class="card card-l" onsubmit="return false">
+      <div class="form-sec"><i data-lucide="hammer" style="color:var(--green-700)"></i>कार्य की जानकारी</div>
+      <label class="field"><span class="lbl">कार्य का नाम <span class="req">*</span></span><div class="input">आंगनवाड़ी केंद्र — चारदीवारी</div></label>
+      <label class="field"><span class="lbl">विवरण <span class="xs muted" style="font-weight:500">(ग्रामवासियों को दिखेगा)</span></span><div class="input" style="min-height:76px;align-items:flex-start;padding-top:12px">वार्ड 5 के आंगनवाड़ी केंद्र के चारों ओर 1.2 मीटर ऊंची दीवार और लोहे का गेट, ताकि बच्चे सड़क पर न जाएं।</div></label>
+      <div class="field"><span class="lbl">वार्ड <span class="req">*</span></span>
+        <div class="chips" style="flex-wrap:wrap"><span class="chip">सभी</span><span class="chip">1</span><span class="chip">2</span><span class="chip">3</span><span class="chip">4</span><span class="chip on">5</span><span class="chip">6</span><span class="chip">7</span><span class="chip">8</span><span class="chip">9</span><span class="chip">10</span><span class="chip">11</span></div></div>
+      <div class="field"><span class="lbl">प्रकार</span>
+        <div class="chips" style="flex-wrap:wrap"><span class="chip">सड़क</span><span class="chip">पेयजल</span><span class="chip">नाली व स्वच्छता</span><span class="chip on">भवन</span><span class="chip">बिजली / लाइट</span><span class="chip">तालाब / जल संरक्षण</span><span class="chip">अन्य</span></div></div>
+
+      <div class="form-sec"><i data-lucide="indian-rupee" style="color:var(--green-700)"></i>स्वीकृति और पैसा</div>
+      <div class="grid d-g-3" style="gap:16px">
+        <label class="field" style="margin:0"><span class="lbl">वित्त वर्ष</span><div class="input row-between"><span>2026-27</span><i data-lucide="chevron-down"></i></div></label>
+        <label class="field" style="margin:0"><span class="lbl">फंड <span class="req">*</span></span><div class="input row-between"><span>राज्य वित्त आयोग</span><i data-lucide="chevron-down"></i></div><div class="hint">इस फंड में ₹6.6 लाख बाकी</div></label>
+        <label class="field" style="margin:0"><span class="lbl">स्वीकृत राशि (₹) <span class="req">*</span></span><div class="input">1,95,000</div></label>
+        <label class="field" style="margin:0"><span class="lbl">स्वीकृति नंबर</span><div class="input">138/2026</div></label>
+        <label class="field" style="margin:0"><span class="lbl">स्वीकृति की तारीख़</span><div class="input row-between"><span>10 दिसंबर 2026</span><i data-lucide="calendar"></i></div></label>
+        <label class="field" style="margin:0"><span class="lbl">ठेकेदार / एजेंसी</span><div class="input" style="color:var(--ink-3)">बाद में भी जोड़ सकते हैं</div></label>
+      </div>
+
+      <div class="form-sec"><i data-lucide="list-checks" style="color:var(--green-700)"></i>अभी किस चरण में है</div>
+      <div class="stage-pick">
+        <span><i data-lucide="lightbulb"></i>प्रस्ताव</span>
+        <span class="on"><i data-lucide="file-check"></i>स्वीकृत</span>
+        <span><i data-lucide="file-signature"></i>कार्यादेश</span>
+        <span><i data-lucide="loader"></i>काम चालू</span>
+        <span><i data-lucide="circle-check"></i>पूर्ण</span>
+        <span><i data-lucide="badge-indian-rupee"></i>अंतिम भुगतान</span>
+      </div>
+      <div class="row-between small" style="margin-top:16px"><span class="semi">काम कितना हुआ</span><span class="bold" style="font-size:18px">0%</span></div>
+      <div class="slider"><i></i><b></b></div>
+      <div class="grid d-g-2" style="gap:16px;margin-top:12px">
+        <label class="field" style="margin:0"><span class="lbl">शुरू होगा</span><div class="input row-between"><span>5 जनवरी 2027</span><i data-lucide="calendar"></i></div></label>
+        <label class="field" style="margin:0"><span class="lbl">पूरा होने की तारीख़</span><div class="input row-between"><span>28 फरवरी 2027</span><i data-lucide="calendar"></i></div></label>
+      </div>
+
+      <div class="form-sec" style="justify-content:space-between"><span class="row" style="gap:8px"><i data-lucide="receipt-indian-rupee" style="color:var(--green-700)"></i>भुगतान (किस्तें)</span><span class="btn btn-outline btn-sm"><i data-lucide="plus"></i>किस्त जोड़ें</span></div>
+      <div class="card flat" style="text-align:center;padding:18px"><div class="small muted">अभी कोई भुगतान नहीं। काम शुरू होने पर हर किस्त यहां जोड़ें — बजट में खर्च अपने-आप जुड़ जाएगा।</div></div>
+
+      <div class="form-sec"><i data-lucide="images" style="color:var(--green-700)"></i>फोटो</div>
+      <div class="grid g-2" style="gap:10px">
+        <div><div class="xs muted" style="margin-bottom:4px">पहले (अभी की जगह)</div><div class="upload" style="height:110px;justify-content:center;flex-direction:column;gap:6px;padding:10px"><i data-lucide="camera"></i><span class="xs semi">फोटो जोड़ें</span></div></div>
+        <div><div class="xs muted" style="margin-bottom:4px">बाद में</div><div class="upload" style="height:110px;justify-content:center;flex-direction:column;gap:6px;padding:10px;opacity:.55"><i data-lucide="camera"></i><span class="xs semi">काम पूरा होने पर</span></div></div>
+      </div>
+
+      <div class="form-sec"><i data-lucide="globe" style="color:var(--green-700)"></i>ग्रामवासी</div>
+      <div class="row-between" style="padding:12px 14px;border:1px solid var(--line);border-radius:14px"><div><div class="small semi">"विकास कार्य" पेज पर दिखाएं</div><div class="xs muted">नाम, विवरण, वार्ड, राशि, चरण, फोटो</div></div><span class="toggle on"></span></div>
+      <div class="row-between" style="padding:12px 14px;border:1px solid var(--line);border-radius:14px;margin-top:10px"><div><div class="small semi">ग्रामवासियों को सूचना भेजें</div><div class="xs muted">वार्ड 5 के लोगों को नोटिफिकेशन</div></div><span class="toggle"></span></div>
+
+      <div class="row wrap" style="gap:10px;margin-top:22px">
+        <a class="btn btn-primary" style="flex:1;min-width:200px" href="admin-work.html"><i data-lucide="save"></i>कार्य सेव करें</a>
+        <a class="btn btn-outline" href="admin-works.html">रद्द करें</a>
+      </div>
+    </form>
+
+    <aside class="stack-l">
+      <div class="card">
+        <div class="bold" style="margin-bottom:8px">ग्रामवासियों को ऐसा दिखेगा</div>
+        <div class="card work" style="box-shadow:none">
+          <div class="row-between"><span class="tag">वार्ड 5</span><span class="badge st-pending"><i data-lucide="clock"></i>स्वीकृत</span></div>
+          <div class="bold" style="margin-top:8px">आंगनवाड़ी केंद्र — चारदीवारी</div>
+          <div class="meta2"><span>₹1.95 लाख</span><span>राज्य वित्त आयोग</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <ul class="checklist small">
+          <li><i data-lucide="history"></i><span>हर बदलाव गतिविधि लॉग में दर्ज</span></li>
+          <li><i data-lucide="wallet"></i><span>किस्तें बजट के "खर्च" में अपने-आप जुड़ती हैं</span></li>
+          <li><i data-lucide="image-down"></i><span>फोटो अपने-आप छोटी होकर अपलोड</span></li>
+        </ul>
+      </div>
+      <div class="xs muted row" style="gap:4px;padding:0 4px"><i data-lucide="key-round" style="width:14px"></i>"विकास कार्य" अनुमति वाले स्टाफ भी जोड़ सकते हैं · हटाना केवल प्रधान</div>
+    </aside>
+  </div>
+</main>
+<script src="vendor/lucide.min.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>परिवार बदलें · स्टाफ पैनल · ई-पंचायत अचरोल</title>
+<meta name="theme-color" content="#0b3d2c">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .fm { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 1180px) { .fm { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; } .fm aside { position: sticky; top: 96px; } }
+  .l4 { display: grid; justify-content: start; grid-template-columns: auto repeat(4, 40px); gap: 6px; align-items: center; }
+  .l4 .x { color: var(--ink-3); font-weight: 700; letter-spacing: 1px; padding-right: 4px; font-size: 14px; }
+  .l4 span:not(.x) { height: 44px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; display: grid; place-items: center; font-weight: 800; font-size: 17px; }
+  .fac { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+  @media (min-width: 768px) { .fac { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .fac > div { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+  .fac .seg span { min-height: 32px; font-size: 13px; padding: 0 6px; }
+  .consent { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border-radius: 14px; background: var(--green-50, #eef6f1); border: 1.5px solid var(--green-600); }
+  .cb { width: 22px; height: 22px; border-radius: 6px; background: var(--green-700); color: #fff; display: grid; place-items: center; flex: none; }
+  .cb svg.lucide { width: 16px; height: 16px; }
+</style>
+</head>
+<body data-layout="admin" data-role="pradhan" data-page="families" data-title="परिवार बदलें" data-back="admin-family.html">
+<main>
+  <a class="row small semi hide-m" href="admin-family.html" style="gap:6px;color:var(--green-700);margin-bottom:14px"><i data-lucide="arrow-left" style="width:18px"></i>रामकिशन का परिवार</a>
+  <div class="fm">
+    <form class="card card-l" onsubmit="return false">
+      <div class="form-sec"><i data-lucide="house" style="color:var(--green-700)"></i>मकान और मुखिया</div>
+      <div class="field"><span class="lbl">वार्ड <span class="req">*</span></span>
+        <div class="chips" style="flex-wrap:wrap"><span class="chip">1</span><span class="chip">2</span><span class="chip">3</span><span class="chip">4</span><span class="chip on">5</span><span class="chip">6</span><span class="chip">7</span><span class="chip">8</span><span class="chip">9</span><span class="chip">10</span><span class="chip">11</span></div></div>
+      <div class="grid d-g-2" style="gap:16px;margin-top:16px">
+        <label class="field" style="margin:0"><span class="lbl">मकान नंबर <span class="req">*</span></span><div class="input">5/112</div></label>
+        <label class="field" style="margin:0"><span class="lbl">मोहल्ला / गली</span><div class="input">कुम्हार मोहल्ला, गली नं. 3</div></label>
+        <label class="field" style="margin:0"><span class="lbl">मुखिया का नाम <span class="req">*</span></span><div class="input">रामकिशन</div></label>
+        <label class="field" style="margin:0"><span class="lbl">मोबाइल</span><div class="input">98290 •••12</div></label>
+      </div>
+      <div class="field" style="margin-top:16px"><span class="lbl">जन आधार कार्ड — केवल आख़िरी 4 अंक</span>
+        <div class="l4"><span class="x">XXXXXX</span><span>3</span><span>8</span><span>2</span><span>6</span></div>
+        <div class="hint">पूरा नंबर न लिखें। मिलान के लिए 4 अंक काफ़ी हैं।</div></div>
+
+      <div class="form-sec"><i data-lucide="wheat" style="color:var(--green-700)"></i>राशन कार्ड</div>
+      <div class="chips" style="flex-wrap:wrap"><span class="chip">अंत्योदय (AAY)</span><span class="chip on">BPL</span><span class="chip">राज्य BPL</span><span class="chip">NFSA</span><span class="chip">APL</span><span class="chip">कार्ड नहीं</span></div>
+      <div class="field" style="margin-top:14px"><span class="lbl">कार्ड नंबर — आख़िरी 4 अंक</span>
+        <div class="l4"><span class="x">XXXXXX</span><span>7</span><span>7</span><span>8</span><span>1</span></div></div>
+
+      <div class="form-sec"><i data-lucide="id-card" style="color:var(--green-700)"></i>मनरेगा</div>
+      <div class="grid d-g-2" style="gap:16px">
+        <div class="field" style="margin:0"><span class="lbl">जॉब कार्ड</span><div class="seg"><span class="on">है</span><span>नहीं</span><span>आवेदन किया</span></div></div>
+        <label class="field" style="margin:0"><span class="lbl">इस वर्ष काम के दिन</span><div class="input">38</div></label>
+      </div>
+
+      <div class="form-sec"><i data-lucide="house-plug" style="color:var(--green-700)"></i>सुविधाएं</div>
+      <div class="fac">
+        <div><div class="small semi" style="margin-bottom:8px">मकान</div><div class="seg"><span class="on">पक्का</span><span>कच्चा</span><span>PM आवास स्वीकृत</span></div></div>
+        <div><div class="small semi" style="margin-bottom:8px">शौचालय</div><div class="seg"><span class="on">है</span><span>नहीं</span><span>आवेदन किया</span></div></div>
+        <div><div class="small semi" style="margin-bottom:8px">नल कनेक्शन</div><div class="seg"><span>है</span><span>नहीं</span><span class="on">आवेदन किया</span></div></div>
+        <div><div class="small semi" style="margin-bottom:8px">गैस (LPG)</div><div class="seg"><span class="on">है</span><span>नहीं</span><span>आवेदन किया</span></div></div>
+        <div><div class="small semi" style="margin-bottom:8px">बिजली</div><div class="seg"><span class="on">है</span><span>नहीं</span><span>आवेदन किया</span></div></div>
+      </div>
+
+      <div class="form-sec" style="justify-content:space-between"><span class="row" style="gap:8px"><i data-lucide="users" style="color:var(--green-700)"></i>सदस्य (6)</span><span class="btn btn-outline btn-sm"><i data-lucide="user-plus"></i>सदस्य जोड़ें</span></div>
+      <div class="mrow">
+        <div class="mh"><span class="ico sm"><i data-lucide="user"></i></span><span class="bold" style="flex:1">रामकिशन · मुखिया</span><i data-lucide="chevron-up" style="color:var(--ink-3)"></i></div>
+        <div class="mgrid">
+          <label class="field" style="margin:0"><span class="lbl small">नाम</span><div class="input">रामकिशन</div></label>
+          <label class="field" style="margin:0"><span class="lbl small">आयु</span><div class="input">56</div></label>
+          <div class="field" style="margin:0"><span class="lbl small">लिंग</span><div class="seg"><span class="on">पु</span><span>म</span><span>अन्य</span></div></div>
+          <div class="field" style="margin:0"><span class="lbl small">आधार — आख़िरी 4</span><div class="input aad"><span class="mask">•••• ••••</span>4417</div></div>
+        </div>
+      </div>
+      <div class="mrow" style="border-color:#f0c4b6">
+        <div class="mh"><span class="ico sm red"><i data-lucide="user"></i></span><span class="bold" style="flex:1">भगवानी देवी · मां</span><span class="yn n"><i data-lucide="x"></i>पेंशन नहीं</span><i data-lucide="chevron-up" style="color:var(--ink-3)"></i></div>
+        <div class="mgrid">
+          <label class="field" style="margin:0"><span class="lbl small">नाम</span><div class="input">भगवानी देवी</div></label>
+          <label class="field" style="margin:0"><span class="lbl small">रिश्ता</span><div class="input row-between"><span>मां</span><i data-lucide="chevron-down"></i></div></label>
+          <label class="field" style="margin:0"><span class="lbl small">आयु</span><div class="input">78</div></label>
+          <div class="field" style="margin:0"><span class="lbl small">आधार — आख़िरी 4</span><div class="input aad"><span class="mask">•••• ••••</span>5561</div></div>
+        </div>
+        <div class="grid d-g-2" style="gap:12px;margin-top:12px">
+          <div class="field" style="margin:0"><span class="lbl small">स्थिति</span><div class="chips" style="flex-wrap:wrap"><span class="chip on">विधवा</span><span class="chip">दिव्यांग</span><span class="chip">60+</span></div></div>
+          <div class="field" style="margin:0"><span class="lbl small">पेंशन</span><div class="input row-between"><span>कोई नहीं</span><i data-lucide="chevron-down"></i></div><div class="hint">वृद्धावस्था · विधवा · दिव्यांग · कोई नहीं</div></div>
+        </div>
+      </div>
+      <div class="mrow" style="padding:10px 14px"><div class="mh" style="margin:0"><span class="ico sm"><i data-lucide="user"></i></span><span class="small semi" style="flex:1">कमला देवी · पत्नी · 52</span><i data-lucide="chevron-down" style="color:var(--ink-3)"></i></div></div>
+      <div class="mrow" style="padding:10px 14px"><div class="mh" style="margin:0"><span class="ico sm"><i data-lucide="user"></i></span><span class="small semi" style="flex:1">सुरेश · पुत्र · 29 · और 2</span><i data-lucide="chevron-down" style="color:var(--ink-3)"></i></div></div>
+
+      <div class="form-sec"><i data-lucide="shield-check" style="color:var(--green-700)"></i>सहमति</div>
+      <div class="consent"><span class="cb"><i data-lucide="check"></i></span>
+        <div class="small"><b>परिवार ने सहमति दी</b> कि यह जानकारी केवल पंचायत के काम (योजनाओं का लाभ दिलाने) के लिए रखी जाए।<div class="xs muted" style="margin-top:4px">सहमति के बिना सेव नहीं होगा · सर्वे करने वाले: रमेश कुमार</div></div></div>
+
+      <div class="row wrap" style="gap:10px;margin-top:22px">
+        <a class="btn btn-primary" style="flex:1;min-width:200px" href="admin-family.html"><i data-lucide="save"></i>सेव करें</a>
+        <a class="btn btn-outline" href="admin-family.html">रद्द करें</a>
+      </div>
+    </form>
+
+    <aside class="stack-l">
+      <div class="card">
+        <div class="bold" style="margin-bottom:8px">क्या रखते हैं, क्या नहीं</div>
+        <ul class="checklist small">
+          <li><i data-lucide="check"></i><span>आधार, जन आधार, राशन कार्ड — केवल आख़िरी 4 अंक</span></li>
+          <li><i data-lucide="eye-off"></i><span>कार्ड की फोटो या पूरा नंबर नहीं</span></li>
+          <li><i data-lucide="eye-off"></i><span>जाति या धर्म नहीं पूछा जाता</span></li>
+          <li><i data-lucide="lock"></i><span>ग्रामवासी यह जानकारी नहीं देख सकते</span></li>
+          <li><i data-lucide="history"></i><span>हर बदलाव गतिविधि लॉग में दर्ज</span></li>
+        </ul>
+      </div>
+      <div class="card flat">
+        <div class="row" style="gap:8px"><i data-lucide="lightbulb" style="color:var(--gold-600, #b7791f)"></i><span class="small semi">सेव होते ही गैप अपने-आप गिने जाते हैं</span></div>
+        <div class="xs muted" style="margin-top:6px">जैसे 60+ या विधवा सदस्य जिसे पेंशन नहीं, या BPL परिवार जिसके पास नल नहीं।</div>
+      </div>
+    </aside>
+  </div>
+</main>
+<script src="vendor/lucide.min.js"></script>
+<script src="js/layout.js"></script>
+</body>
+</html>
