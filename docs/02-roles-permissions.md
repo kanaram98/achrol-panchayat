@@ -20,7 +20,9 @@ Stored per member as `members/{uid}.perms`, a map of `permission → true`. The 
 | `notices.post` | Create and edit own notices (incl. audio), send them as push notifications |
 | `box.control` | Open and close the complaint box |
 | `complaints.assign` | Assign and reassign named complaints, reject complaints |
-| `content.edit` | Edit schemes, contacts, development works, gallery, village info, and team cards of people **without** a login |
+| `content.edit` | Edit schemes, contacts, gallery, village info, and team cards of people **without** a login |
+| `works.manage` | Development works: add and update works (stage, progress, photos, contractor, linked complaints), add payments, show or hide a work from villagers. Removing a payment or a work stays with the Pradhan. |
+| `budget.manage` | Panchayat budget: add money received and other spending (honorarium, power bill, repairs, office), MGNREGA person-days, show or hide the year's budget. Removing an entry stays with the Pradhan. |
 | `polls.manage` | Create, open and close polls |
 | `reports.view` | Dashboard statistics and Gram Sabha report export |
 | `families.manage` | Village register: ward details, add and edit families (survey). Panchayat only: villagers never see it. Deleting a family stays with the Pradhan. |
@@ -50,7 +52,10 @@ Stored per member as `members/{uid}.perms`, a map of `permission → true`. The 
 | Delete a complaint | ✅ | ❌ | ❌ | ❌ |
 | Open / close the complaint box | ✅ | 🔸 `box.control` | 🔸 `box.control` | ❌ |
 | Post / edit notices | ✅ any | 🔸 own only | 🔸 own only | ❌ |
-| Edit content (schemes, works…) | ✅ | 🔸 `content.edit` | 🔸 `content.edit` | ❌ |
+| Edit content (schemes, gallery…) | ✅ | 🔸 `content.edit` | 🔸 `content.edit` | ❌ |
+| Development works and payments | ✅ | 🔸 `works.manage` | 🔸 `works.manage` | See visible works: totals only, no payee names |
+| Budget entries | ✅ | 🔸 `budget.manage` | 🔸 `budget.manage` | See the visible year's totals only |
+| Remove a work payment, a budget entry or a work | ✅ | ❌ | ❌ | ❌ |
 | Edit **own** team card: photo, address, show/hide number and address, meeting hours, message | ✅ | ✅ | ✅ | ❌ |
 | Edit anyone's team card (incl. name, designation, ward, mobile) | ✅ | ❌ | ❌ | ❌ |
 | Manage polls | ✅ | 🔸 `polls.manage` | 🔸 `polls.manage` | Vote |

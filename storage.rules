@@ -51,8 +51,8 @@ service firebase.storage {
     }
     match /public/{section}/{path=**} {
       allow read: if true;
-      allow create, update: if section in ['works', 'gallery', 'schemes', 'village']
-        && can('content.edit') && isImage(2);
+      allow create, update: if isImage(2) && ((section in ['gallery', 'schemes', 'village'] && can('content.edit'))
+        || (section == 'works' && can('works.manage')));
       allow delete: if isPradhan();
     }
 

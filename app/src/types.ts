@@ -125,26 +125,48 @@ export interface TeamMember extends Doc {
   memberUid: string | null;
 }
 
+export type Fund = 'fc15' | 'mgnrega' | 'sfc' | 'mla' | 'mp' | 'own' | 'other';
+export type WorkKind = 'road' | 'water' | 'drain' | 'building' | 'light' | 'pond' | 'other';
+export type WorkStage = 'proposal' | 'sanctioned' | 'order' | 'ongoing' | 'done' | 'paid';
+export type BudgetHead = 'honorarium' | 'electricity' | 'repairs' | 'office';
+
+/** works/{id}: written by the works callables; villagers see it when visible. */
 export interface Work extends Doc {
   fy: string;
   title: I18n;
-  description: I18n;
+  description: I18n | null;
   wards: number[]; // [] = whole village
+  kind: WorkKind;
+  fund: Fund;
   fundSource: I18n;
   sanctionedAmount: number;
-  spentAmount: number;
+  spentAmount: number; // sum of the payments
   progress: number;
+  stage: WorkStage;
   status: 'planned' | 'ongoing' | 'completed';
+  stageDates: Partial<Record<WorkStage, Timestamp>>;
+  sanctionNo: string | null;
+  agency: string | null;
+  place: string | null;
   startDate: Timestamp | null;
-  endDate: Timestamp | null;
+  endDate: Timestamp | null; // target, or the day it was finished
   photos: { before: string[]; after: string[] };
+  timeline: { at: Timestamp; text: I18n }[];
+  visible: boolean;
+  updatedAt: Timestamp | null;
 }
 
+/** budgets/{fy}: counters kept by the works and budget callables. */
 export interface Budget extends Doc {
   fy: string;
-  received: { label: I18n; amount: number }[];
-  spent: { label: I18n; amount: number }[];
+  visible: boolean;
+  src: Partial<Record<Fund, { received?: number; spent?: number }>>;
+  other: Partial<Record<BudgetHead, number>>;
+  worksSpent: number;
+  otherSpent: number;
+  receiptCount: number;
   mgnregaPersonDays: number | null;
+  updatedAt: Timestamp | null;
 }
 
 export interface GalleryItem extends Doc {

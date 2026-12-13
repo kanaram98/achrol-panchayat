@@ -13,8 +13,10 @@ Firestore (Native mode, `asia-south1`, database `(default)`). Timestamps are Fir
 | `schemes/{id}` | Government schemes | ✅ | Staff with `content.edit` |
 | `contacts/{id}` | Emergency & helpline numbers | ✅ | `content.edit` |
 | `team/{id}` | Public panchayat directory | ✅ | Pradhan; each member their own card; `content.edit` for cards without a login |
-| `works/{id}` | Development works | ✅ | `content.edit` |
-| `budgets/{fy}` | Money received and spent per financial year | ✅ | `content.edit` |
+| `works/{id}` | Development works (villagers read only `visible` ones) | ✅ | callables only (`works.manage`) |
+| `works/{id}/private/detail` | Contractor, supervisor, linked complaints, payments, staff log | ❌ | callables only |
+| `budgets/{fy}` | Money received and spent per financial year: counters (villagers read only if `visible`) | ✅ | callables only (`budget.manage`, work payments) |
+| `budgets/{fy}/private/ledger` | Each receipt and other-spending entry, with payee | ❌ | callables only |
 | `gallery/{id}` | Photos | ✅ | `content.edit` |
 | `services/{id}` | Office services (documents, time, fee) | ✅ | `content.edit` |
 | `links/{id}` | Government portal links | ✅ | `content.edit` |
@@ -172,30 +174,52 @@ Photos are cropped square and shrunk on the phone (≈ 512 px WebP, ~50 KB) befo
 
 ## works/{id}
 
+Written only by the works callables (`saveWork`, `addWorkPayment`, …), so the budget counters always match the payments.
+
 ```ts
 { fy: string,                    // Indian financial year, e.g. "2026-27"
-  title: i18n, description: i18n,
+  title: i18n, description: i18n | null,
   wards: number[],               // [] = whole village
-  fundSource: i18n,              // e.g. "15वां वित्त आयोग", "मनरेगा"
-  sanctionedAmount: number, spentAmount: number,   // rupees
-  progress: number,              // 0–100
-  status: 'planned' | 'ongoing' | 'completed',
-  startDate: ts | null, endDate: ts | null,
-  photos: { before: string[], after: string[] },
+  kind: 'road' | 'water' | 'drain' | 'building' | 'light' | 'pond' | 'other',
+  fund: 'fc15' | 'mgnrega' | 'sfc' | 'mla' | 'mp' | 'own' | 'other',
+  fundSource: i18n,              // label of `fund`, kept for older readers
+  sanctionedAmount: number,      // rupees
+  spentAmount: number,           // sum of the payments
+  stage: 'proposal' | 'sanctioned' | 'order' | 'ongoing' | 'done' | 'paid',
+  status: 'planned' | 'ongoing' | 'completed',   // derived from stage
+  stageDates: { [stage]: ts },   // when each stage was reached
+  progress: number,              // 0–100 (100 once done)
+  sanctionNo: string | null, agency: string | null, place: string | null,
+  startDate: ts | null, endDate: ts | null,      // endDate: target, or the day it was finished
+  photos: { before: string[], after: string[] }, // public/works/{id}/…, ≤ 12 each
+  timeline: { at: ts, text: i18n }[],            // villager-facing history, ≤ 30
+  visible: boolean,              // false: staff only
   updatedAt: ts, updatedBy: uid }
+```
+
+`works/{id}/private/detail` (staff with `works.manage` or `budget.manage`):
+
+```ts
+{ contractor: string | null, supervisor: string | null,
+  complaints: string[],          // linked complaint numbers, ≤ 5
+  payments: { id, at: ms, label, to: string | null, amount, by }[],
+  log: { at: ms, by: name, text }[] }            // ≤ 40, newest first
 ```
 
 ## budgets/{fy}
 
-One document per financial year (id = `fy`), for the money-in / money-out bars on the works screen.
+One document per financial year (id = `fy`): counters kept by the works and budget callables, read by the villager works and budget pages. Created with `visible: true` on the first entry of a year.
 
 ```ts
-{ fy: string,
-  received: { label: i18n, amount: number }[],   // rupees, by source
-  spent: { label: i18n, amount: number }[],      // rupees, by head
+{ fy: string, visible: boolean,
+  src: { [fund]: { received: number, spent: number } },   // rupees; spent = work payments + other spending from that fund
+  other: { honorarium?, electricity?, repairs?, office?: number },
+  worksSpent: number, otherSpent: number, receiptCount: number,
   mgnregaPersonDays: number | null,
-  updatedAt: ts, updatedBy: uid }
+  updatedAt: ts }
 ```
+
+`budgets/{fy}/private/ledger` (`budget.manage` only): `{ receipts: { id, at, fund, amount, note, by }[], expenses: { id, at, fund, head, payee, amount, note, by }[], log: { at, by, text }[] }`.
 
 ## gallery/{id}
 
@@ -378,7 +402,8 @@ Scheme gaps: a member aged 60+, widowed or disabled with no pension; no ration c
 |---|---|---|---|
 | `public/notices/{noticeId}/…` | Notice images, audio (≤ 5 MB), PDFs | Anyone | `notices.post` |
 | `public/team/{teamId}/{file}` | Profile photos (≤ 2 MB image, new file name each time, never overwritten) | Anyone | Same people who may edit that card; delete: Pradhan (and the cleanup trigger) |
-| `public/works/…`, `public/gallery/…`, `public/schemes/…`, `public/village/…` | Content images (≤ 2 MB) | Anyone | `content.edit` |
+| `public/works/{id}/…` | Work photos (≤ 2 MB) | Anyone | `works.manage` |
+| `public/gallery/…`, `public/schemes/…`, `public/village/…` | Content images (≤ 2 MB) | Anyone | `content.edit` |
 | `complaints/{number}/photos/{n}.jpg` | Villager's photos | Who can see the complaint | Functions only (re-encoded, metadata stripped) |
 | `complaints/{number}/resolution/{file}` | "Work done" photos | Who can see the complaint | Assignee or Pradhan (≤ 2 MB image) |
 
@@ -398,7 +423,8 @@ Public media is loaded with plain `…/o/{path}?alt=media` URLs (the rules make 
 | `complaints` | `assigneeUid` ↑, `status` ↑, `updatedAt` ↓ | "Assigned to me" |
 | `complaints` | `status` ↑, `createdAt` ↓ | Pradhan list with status filter |
 | `complaints` | `boxSessionId` ↑, `createdAt` ↓ | Per-session report |
-| `works` | `fy` ↑, `startDate` ↓ | Works page (one financial year) |
+| `works` | `fy` ↑, `startDate` ↓ | Staff works list (one financial year) |
+| `works` | `fy` ↑, `visible` ↑, `startDate` ↓ | Villager works page (visible works of one year) |
 | `schemes` | `active` ↑, `order` ↑ | Schemes page |
 | `polls` | `status` ↑, `createdAt` ↓ | Polls page |
 

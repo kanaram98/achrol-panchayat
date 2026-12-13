@@ -69,3 +69,14 @@ export const saveFamily = fn<{ id?: string; family: import('../staff/family').Fa
 export const getFamily = fn<{ id: string }, import('../staff/family').FamilyFull>('getFamily');
 export const deleteFamily = fn<{ id: string; reason: string }, Ok>('deleteFamily');
 export const setFollowUp = fn<{ id: string; kind: import('../staff/family').GapKey; pid?: string | null; follow: import('../staff/family').Follow }, Ok>('setFollowUp');
+
+// ---------- works & budget (perm works.manage / budget.manage; deletes Pradhan only) ----------
+type WorkIn = import('../staff/works').WorkInput;
+export const saveWork = fn<{ id: string; create: boolean; work: WorkIn }, { id: string }>('saveWork');
+export const setWorkVisible = fn<{ id: string; visible: boolean }, Ok>('setWorkVisible');
+export const addWorkPayment = fn<{ id: string; payment: { at: number; label: string; to: string | null; amount: number } }, Ok>('addWorkPayment');
+export const removeWorkPayment = fn<{ id: string; pid: string; reason: string }, Ok>('removeWorkPayment');
+export const deleteWork = fn<{ id: string; reason: string }, Ok>('deleteWork');
+export const addBudgetEntry = fn<{ fy: string; kind: 'receipt' | 'expense'; entry: Record<string, unknown> }, Ok>('addBudgetEntry');
+export const removeBudgetEntry = fn<{ fy: string; kind: 'receipt' | 'expense'; eid: string; reason: string }, Ok>('removeBudgetEntry');
+export const saveBudgetSettings = fn<{ fy: string; visible: boolean; mgnregaPersonDays: number | null }, Ok>('saveBudgetSettings');

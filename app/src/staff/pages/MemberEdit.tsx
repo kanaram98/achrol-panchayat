@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import {
-  Archive, ArrowLeft, Briefcase, House, ChartColumn, Crown, FilePen, Info, KeyRound, MapPin, Megaphone, Phone, Power,
+  Archive, ArrowLeft, Briefcase, Hammer, House, IndianRupee, ChartColumn, Crown, FilePen, Info, KeyRound, MapPin, Megaphone, Phone, Power,
   Save, Smartphone, Trash2, UserPlus, UserRound, Vote,
 } from 'lucide-react';
 import { useLang } from '../../lib/i18n';
@@ -28,6 +28,8 @@ function permInfo(L: LFn): Record<Perm, { icon: ReactNode; tone: string; name: s
     'polls.manage': { icon: <Vote />, tone: '', name: L('मतदान चलाना', 'Run polls'), sub: L('मतदान बनाना, शुरू और बंद करना', 'create, start and close polls') },
     'reports.view': { icon: <ChartColumn />, tone: 'blue', name: L('डैशबोर्ड व ग्राम सभा रिपोर्ट', 'Dashboard & Gram Sabha report') },
     'families.manage': { icon: <House />, tone: 'gold', name: L('परिवार रजिस्टर', 'Family register'), sub: L('वार्ड जानकारी, परिवार जोड़ना/बदलना, सर्वे · आधार के केवल आख़िरी 4 अंक · परिवार हटाना केवल प्रधान', 'ward details, add/edit families, survey · last 4 Aadhaar digits only · only the Pradhan deletes') },
+    'works.manage': { icon: <Hammer />, tone: 'blue', name: L('विकास कार्य', 'Development works'), sub: L('कार्य जोड़ना/बदलना, चरण, प्रगति, फोटो, ठेकेदार को किस्तें · कार्य या किस्त हटाना केवल प्रधान', 'add/edit works, stage, progress, photos, contractor payments · only the Pradhan deletes a work or a payment') },
+    'budget.manage': { icon: <IndianRupee />, tone: 'gold', name: L('बजट', 'Budget'), sub: L('प्राप्त राशि और अन्य खर्च दर्ज करना · ग्रामवासियों को दिखाना · हटाना केवल प्रधान', 'record money received and other spending · show it to villagers · only the Pradhan deletes') },
   };
 }
 

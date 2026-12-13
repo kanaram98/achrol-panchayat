@@ -78,7 +78,8 @@ export const useScheme = (id: string | undefined) => useDocData<Scheme>(id ? doc
 export const useContacts = () => useQueryData<Contact>(col('contacts', orderBy('order')), []);
 export const useTeam = () => useQueryData<TeamMember>(col('team', orderBy('order')), []);
 export const useWorks = (fy: string) =>
-  useQueryData<Work>(col('works', where('fy', '==', fy), orderBy('startDate', 'desc')), [fy]);
+  useQueryData<Work>(col('works', where('fy', '==', fy), where('visible', '==', true), orderBy('startDate', 'desc')), [fy]);
+export const useWork = (id: string | undefined) => useDocData<Work>(id ? doc(db, 'works', id) : null, [id]);
 export const useBudget = (fy: string) => useDocData<Budget>(doc(db, 'budgets', fy), [fy]);
 export const useGallery = () => useQueryData<GalleryItem>(col('gallery', orderBy('order')), []);
 export const useServices = () => useQueryData<OfficeService>(col('services', orderBy('order')), []);

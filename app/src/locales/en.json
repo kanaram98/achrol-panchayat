@@ -263,7 +263,63 @@
     "startedOn": "Started {{date}}",
     "before": "Before",
     "after": "After",
-    "dummy": "All works, amounts and progress are dummy data — the panchayat's real figures will be added later."
+    "dummy": "All works, amounts and progress are dummy data — the panchayat's real figures will be added later.",
+    "otherSpend": "Other spending",
+    "seeBudget": "See the full panchayat budget",
+    "seeBudgetSub": "Where the money came from and where it went",
+    "late": "Behind schedule",
+    "spentShort": "{{spent}} spent",
+    "fund": {
+      "fc15": "15th Finance Commission",
+      "mgnrega": "MGNREGA",
+      "sfc": "State Finance Commission",
+      "mla": "MLA fund",
+      "mp": "MP fund",
+      "own": "Panchayat’s own income",
+      "other": "Other"
+    },
+    "fundShort": {
+      "fc15": "15th FC",
+      "mgnrega": "MGNREGA",
+      "sfc": "State FC",
+      "mla": "MLA fund",
+      "mp": "MP fund",
+      "own": "Own income",
+      "other": "Other"
+    },
+    "fundNote": {
+      "fc15": "Central government",
+      "sfc": "Government of Rajasthan"
+    },
+    "kind": {
+      "road": "Road",
+      "water": "Drinking water",
+      "drain": "Drains & sanitation",
+      "building": "Building",
+      "light": "Electricity / lights",
+      "pond": "Pond / water saving",
+      "other": "Other"
+    },
+    "stage": {
+      "proposal": "Proposal",
+      "sanctioned": "Sanctioned",
+      "order": "Work order",
+      "ongoing": "In progress",
+      "done": "Completed",
+      "paid": "Paid"
+    },
+    "head": {
+      "honorarium": "Honorarium for cleaning staff etc.",
+      "electricity": "Street-light electricity bill",
+      "repairs": "Repairs",
+      "office": "Office and other"
+    },
+    "headShort": {
+      "honorarium": "Honorarium",
+      "electricity": "Power bill",
+      "repairs": "Repairs",
+      "office": "Office"
+    }
   },
   "gallery": {
     "title": "Photo gallery",
@@ -567,5 +623,50 @@
     "already-voted": "You have already voted",
     "poll-closed": "Voting has closed",
     "permission-denied": "You don't have permission for this"
+  },
+  "workDetail": {
+    "notFound": "This work was not found. The panchayat may have removed it.",
+    "since": "since {{date}}",
+    "by": "by {{date}}",
+    "on": "{{date}}",
+    "sanctioned": "Sanctioned",
+    "spent": "Spent so far",
+    "fund": "Fund",
+    "finish": "Finish by",
+    "finished": "Finished",
+    "photos": "Photos",
+    "noPhotos": "No photos yet.",
+    "history": "What has happened",
+    "noHistory": "Nothing added yet.",
+    "problem": "Something wrong with the work?",
+    "problemSub": "Poor material, work stopped or anything else — tell the panchayat. You can stay anonymous.",
+    "complain": "Complaint / suggestion",
+    "info": "Details",
+    "agency": "Executing agency: {{v}}",
+    "sanctionNo": "Sanction no. {{v}}",
+    "dummy": "All amounts and figures are dummy data."
+  },
+  "budget": {
+    "title": "Panchayat budget",
+    "sub": "Where the money came from and where it was spent — open to every villager",
+    "got": "Received",
+    "spent": "Spent",
+    "left": "Left",
+    "works": "Development works",
+    "other": "Cleaning, power bill, repairs",
+    "splitTitle": "Development works {{works}} · other {{other}} · left {{left}}",
+    "sources": "Where the money came from",
+    "spentPct": "{{pct}}% spent",
+    "perWork": "How much on each work",
+    "allWorks": "All works",
+    "perWorkNote": "₹ in lakh · spent / sanctioned",
+    "workPct": "{{pct}}% done",
+    "otherTitle": "Other spending",
+    "source": "Where this comes from",
+    "sourceText": "From panchayat records, up to {{date}}. The full accounts can also be seen in the Gram Sabha and on the eGramSwaraj portal.",
+    "ask": "A question about the accounts?",
+    "askSub": "Ask the panchayat",
+    "none": "This year’s budget has not been added yet.",
+    "noWorks": "No works added for this year yet."
   }
 }

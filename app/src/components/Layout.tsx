@@ -14,6 +14,7 @@ import { useStaffHint } from '../lib/staffHint';
 function sectionOf(path: string): string {
   if (path === '/') return 'home';
   const first = path.split('/')[1];
+  if (first === 'budget') return 'works';
   if (['notices', 'schemes', 'complaint', 'works', 'contacts'].includes(first)) return first;
   return 'more';
 }
