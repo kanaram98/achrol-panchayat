@@ -18,7 +18,9 @@
     "contacts": "Contacts",
     "more": "More",
     "language": "Language",
-    "staffLogin": "Staff login"
+    "staffLogin": "Staff login",
+    "staffPanel": "Staff panel",
+    "signedInAs": "Signed in as {{name}}"
   },
   "common": {
     "all": "All",
@@ -369,6 +371,7 @@
   },
   "staff": {
     "login": "Panchayat staff login",
+    "panel": "Open the staff panel",
     "loginSub": "To post notices and view complaints",
     "soon": "Staff login (mobile number + OTP) comes in the next phase.",
     "f1": "Notices in one tap",

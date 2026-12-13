@@ -4,6 +4,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import { onAuthStateChanged, signOut, type User } from 'firebase/auth';
 import { doc, onSnapshot } from 'firebase/firestore';
 import { db } from '../lib/firebase';
+import { setStaffHint } from '../lib/staffHint';
 import { auth } from './fb';
 import type { Member, Perm } from './types';
 
@@ -45,6 +46,11 @@ export function StaffProvider({ children }: { children: ReactNode }) {
       stopAuth();
     };
   }, []);
+  // Tell the villager pages (same device) whether someone is signed in to the panel.
+  useEffect(() => {
+    if (state.status === 'in') setStaffHint({ uid: state.me.uid, name: state.me.name });
+    else if (state.status !== 'loading') setStaffHint(null);
+  }, [state]);
   return <Ctx.Provider value={state}>{children}</Ctx.Provider>;
 }
 
@@ -62,7 +68,7 @@ export const can = (m: Member, p: Perm) => m.role === 'pradhan' || m.perms?.[p] 
 /** Assign/reject a complaint: anonymous ones are the Pradhan's alone. */
 export const canAssign = (m: Member, anonymous: boolean) => (anonymous ? isPradhan(m) : can(m, 'complaints.assign'));
 
-export const logout = () => signOut(auth);
+export const logout = () => { setStaffHint(null); return signOut(auth); };
 
 /** Where a member lands after signing in. */
 export function homeOf(m: Member): string {

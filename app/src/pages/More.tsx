@@ -6,6 +6,7 @@ import {
 } from 'lucide-react';
 import { setLang, useLang } from '../lib/i18n';
 import { useInstall, usePageTitle, useToast } from '../lib/hooks';
+import { useStaffHint } from '../lib/staffHint';
 import { PageHead, SectionTitle } from '../components/ui';
 
 interface Item { to?: string; onClick?: () => void; icon: ReactNode; tone?: string; title: string; sub: string }
@@ -27,6 +28,7 @@ export default function More() {
   usePageTitle(t('more.title'));
   const install = useInstall();
   const toast = useToast();
+  const staff = useStaffHint();
 
   async function doInstall() {
     if (install.installed) return toast(t('install.already'));
@@ -84,9 +86,12 @@ export default function More() {
           </section>
         ))}
 
-        <Link className="card card-link" to="/staff/login" style={{ background: 'var(--green-900)', color: '#fff', borderColor: 'var(--green-900)' }}>
+        <Link className="card card-link" to={staff ? '/staff' : '/staff/login'} data-staff-card style={{ background: 'var(--green-900)', color: '#fff', borderColor: 'var(--green-900)' }}>
           <span className="ico" style={{ background: 'rgba(255,255,255,.12)', color: '#fff' }}><ShieldCheck /></span>
-          <div><div className="bold">{t('staff.login')}</div><div className="xs" style={{ color: '#b9d3c4' }}>{t('staff.loginSub')}</div></div>
+          <div>
+            <div className="bold">{staff ? t('staff.panel') : t('staff.login')}</div>
+            <div className="xs" style={{ color: '#b9d3c4' }}>{staff ? t('nav.signedInAs', { name: staff.name }) : t('staff.loginSub')}</div>
+          </div>
           <ChevronRight style={{ marginLeft: 'auto' }} />
         </Link>
       </div>

@@ -4,7 +4,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import { Link, Navigate, NavLink, Outlet, useLocation, useNavigate, useOutletContext } from 'react-router';
 import {
   Archive, ArrowLeft, ClipboardList, CircleUserRound, FileChartColumn, Files, History, Inbox, LayoutDashboard,
-  LogOut, Megaphone, Menu, Repeat, ShieldAlert, UserCog, Vote,
+  House, LogOut, Megaphone, Menu, Repeat, ShieldAlert, UserCog, Vote,
 } from 'lucide-react';
 import { setLang, useLang } from '../lib/i18n';
 import { useBox } from '../lib/data';
@@ -178,6 +178,9 @@ function SignedIn({ me }: { me: Member }) {
                 <button className={lang === 'hi' ? 'on' : ''} onClick={() => setLang('hi')} aria-pressed={lang === 'hi'}>हिं</button>
                 <button className={lang === 'en' ? 'on' : ''} onClick={() => setLang('en')} aria-pressed={lang === 'en'}>EN</button>
               </div>
+              {/* back to the public app (the session stays; "Staff panel" there brings you back) */}
+              <Link to="/" className="btn btn-outline btn-sm hide-m" data-public-app><House />{L('ग्रामवासी ऐप', 'Villager app')}</Link>
+              <Link to="/" className="icon-btn only-m" aria-label={L('ग्रामवासी ऐप', 'Villager app')} data-public-app><House /></Link>
               <Link to="/staff/profile" className="hide-m" aria-label={L('मेरी प्रोफ़ाइल', 'My profile')}><Avatar name={me.name} seed={me.uid} size={40} /></Link>
             </div>
           </header>
