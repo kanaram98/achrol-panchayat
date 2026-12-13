@@ -109,7 +109,7 @@ export default function Complaints() {
         </div>
       ) : (
         <>
-          <div className="table-wrap hide-m">
+          <div className="table-wrap wide-only">
             <table className="table">
               <thead><tr>
                 <th>{L('नंबर', 'Number')}</th><th>{L('समस्या', 'Problem')}</th><th>{L('वार्ड', 'Ward')}</th><th>{L('शिकायतकर्ता', 'Filed by')}</th>
@@ -138,7 +138,7 @@ export default function Complaints() {
             </table>
           </div>
 
-          <div className="grid only-m" style={{ gap: 10 }}>
+          <div className="grid narrow-only" style={{ gap: 10 }}>
             {list.slice(0, shown).map((c) => (
               <Link key={c.id} className="card" to={`/staff/complaints/${c.number}`} style={{ display: 'block', color: 'inherit' }}>
                 <div className="row-between"><span className="semi small">{c.number}</span><StatusBadge status={c.status} /></div>
