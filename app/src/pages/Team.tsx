@@ -21,7 +21,7 @@ const showsPhone = (m: TeamMember) => !!m.phone && m.showPhone;
 const showsAddress = (m: TeamMember) => !!m.address?.trim() && m.showAddress;
 
 /** Profile photo, or the first letter of the name on a coloured circle if there is none (or it fails to load). */
-function Avatar({ m, xl }: { m: TeamMember; xl?: boolean }) {
+export function TeamAvatar({ m, xl }: { m: TeamMember; xl?: boolean }) {
   const { tr } = useLang();
   const [failed, setFailed] = useState<string | null>(null);
   const photo = m.photoPath && m.photoPath !== failed ? m.photoPath : null;
@@ -57,43 +57,49 @@ function OpenButton({ m, onOpen, className = '' }: { m: TeamMember; onOpen: (m: 
   );
 }
 
-function PersonSheet({ m, onClose }: { m: TeamMember | undefined; onClose: () => void }) {
+/** A person's details as villagers see them (the Team popup; also the staff profile preview). */
+export function PersonView({ m }: { m: TeamMember }) {
   const { t, tr } = useLang();
-  const phone = m && showsPhone(m) ? m.phone : null;
-  const address = m && showsAddress(m) ? m.address : null;
+  const phone = showsPhone(m) ? m.phone : null;
+  const address = showsAddress(m) ? m.address : null;
+  return (
+    <div className="person">
+      <div className="person-head">
+        <TeamAvatar m={m} xl />
+        <span className={`tag${m.group === 'head' ? ' gold' : ''}`}>
+          {m.group === 'head' && <Award />}
+          {tr(m.designation)}{m.group === 'ward' && m.ward ? ` · ${t('common.ward', { n: m.ward })}` : ''}
+        </span>
+        <h2>{tr(m.name)}</h2>
+      </div>
+
+      {phone || address || m.hours ? (
+        <ul className="person-info">
+          {phone && (
+            <li><Phone /><div><div className="l">{t('team.mobile')}</div><a className="v" href={telHref(phone)}>{phoneDisplay(phone)}</a></div></li>
+          )}
+          {address && (
+            <li><MapPin /><div><div className="l">{t('team.address')}</div><div className="v">{address}</div></div></li>
+          )}
+          {m.hours && (
+            <li><Clock /><div><div className="l">{t('team.hours')}</div><div className="v">{tr(m.hours)}</div></div></li>
+          )}
+        </ul>
+      ) : (
+        <p className="subtle person-none">{t('team.noContact')}</p>
+      )}
+
+      {m.message && <blockquote className="quote">“{tr(m.message)}”</blockquote>}
+      <CallButtons m={m} big />
+    </div>
+  );
+}
+
+function PersonSheet({ m, onClose }: { m: TeamMember | undefined; onClose: () => void }) {
+  const { tr } = useLang();
   return (
     <Sheet open={!!m} onClose={onClose} label={m ? tr(m.name) : ''}>
-      {m && (
-        <div className="person">
-          <div className="person-head">
-            <Avatar m={m} xl />
-            <span className={`tag${m.group === 'head' ? ' gold' : ''}`}>
-              {m.group === 'head' && <Award />}
-              {tr(m.designation)}{m.group === 'ward' && m.ward ? ` · ${t('common.ward', { n: m.ward })}` : ''}
-            </span>
-            <h2>{tr(m.name)}</h2>
-          </div>
-
-          {phone || address || m.hours ? (
-            <ul className="person-info">
-              {phone && (
-                <li><Phone /><div><div className="l">{t('team.mobile')}</div><a className="v" href={telHref(phone)}>{phoneDisplay(phone)}</a></div></li>
-              )}
-              {address && (
-                <li><MapPin /><div><div className="l">{t('team.address')}</div><div className="v">{address}</div></div></li>
-              )}
-              {m.hours && (
-                <li><Clock /><div><div className="l">{t('team.hours')}</div><div className="v">{tr(m.hours)}</div></div></li>
-              )}
-            </ul>
-          ) : (
-            <p className="subtle person-none">{t('team.noContact')}</p>
-          )}
-
-          {m.message && <blockquote className="quote">“{tr(m.message)}”</blockquote>}
-          <CallButtons m={m} big />
-        </div>
-      )}
+      {m && <PersonView m={m} />}
     </Sheet>
   );
 }
@@ -128,7 +134,7 @@ export default function Team() {
           {head && (
             <section className="card card-l tap" style={{ background: 'linear-gradient(135deg,var(--green-50),#fff)', marginBottom: 28 }}>
               <div className="grid" style={{ gridTemplateColumns: 'auto 1fr', gap: 20, alignItems: 'center' }}>
-                <Avatar m={head} xl />
+                <TeamAvatar m={head} xl />
                 <div>
                   <span className="tag gold"><Award />{tr(head.designation)}</span>
                   <h2 style={{ fontSize: 24, marginTop: 6 }}><OpenButton m={head} onOpen={open} /></h2>
@@ -146,7 +152,7 @@ export default function Team() {
               <div className="grid d-g-3">
                 {office.map((m) => (
                   <div key={m.id} className="card member tap">
-                    <Avatar m={m} />
+                    <TeamAvatar m={m} />
                     <div className="who"><OpenButton m={m} onOpen={open} className="n" /><div className="subtle">{tr(m.designation)}</div></div>
                     <CallButtons m={m} />
                   </div>
