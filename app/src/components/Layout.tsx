@@ -2,12 +2,13 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-router';
 import {
-  ArrowLeft, Bell, House, LayoutGrid, LogIn, Megaphone, MessageSquareExclamationPoint, ScrollText, WifiOff,
+  ArrowLeft, Bell, House, LayoutDashboard, LayoutGrid, LogIn, Megaphone, MessageSquareExclamationPoint, ScrollText, WifiOff,
 } from 'lucide-react';
 import { setLang, useLang } from '../lib/i18n';
 import { TitleContext, ToastContext, useOnline } from '../lib/hooks';
 import { useVillage } from '../lib/data';
 import { phoneDisplay } from '../lib/format';
+import { useStaffHint } from '../lib/staffHint';
 
 /** Which top-level section a path belongs to (for the active nav item). */
 function sectionOf(path: string): string {
@@ -25,6 +26,7 @@ export default function Layout() {
   const navigate = useNavigate();
   const online = useOnline();
   const village = useVillage().data;
+  const staff = useStaffHint();
   const [title, setTitle] = useState('');
   const [toast, setToast] = useState<string | null>(null);
   const section = sectionOf(pathname);
@@ -76,7 +78,12 @@ export default function Layout() {
                 <button className={lang === 'en' ? 'on' : ''} onClick={() => setLang('en')} aria-pressed={lang === 'en'}>EN</button>
               </div>
               <Link className="icon-btn" to="/notices" aria-label={t('nav.notices')}><Bell /></Link>
-              <Link className="btn btn-outline btn-sm hide-m" to="/staff/login"><LogIn />{t('nav.staffLogin')}</Link>
+              {staff ? (
+                <>
+                  <Link className="btn btn-primary btn-sm hide-m" to="/staff" title={t('nav.signedInAs', { name: staff.name })} data-staff-panel><LayoutDashboard />{t('nav.staffPanel')}</Link>
+                  <Link className="icon-btn only-m" to="/staff" aria-label={t('nav.staffPanel')} data-staff-panel><LayoutDashboard /></Link>
+                </>
+              ) : <Link className="btn btn-outline btn-sm hide-m" to="/staff/login" data-staff-login><LogIn />{t('nav.staffLogin')}</Link>}
             </div>
           </header>
 
