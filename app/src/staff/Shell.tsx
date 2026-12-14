@@ -157,7 +157,7 @@ function SignedIn({ me }: { me: Member }) {
         <aside className="sidebar">
           <Link className="brand" to="/" title={L('ऐप पर जाएं', 'Go to the app')}>
             <div className="logo">अ</div>
-            <div><div className="brand-name">{L('ई-पंचायत अचरोल', 'e-Panchayat Achrol')}</div><div className="brand-sub">{L('स्टाफ पैनल', 'Staff panel')}</div></div>
+            <div><div className="brand-name">{L('ई-पंचायत अचरोल', 'e-Panchayat Achrol')}</div><div className="brand-sub">{L('मेरा खाता', 'My account')}</div></div>
           </Link>
           <nav>
             {nav}
@@ -191,7 +191,7 @@ function SignedIn({ me }: { me: Member }) {
                 <button className={lang === 'hi' ? 'on' : ''} onClick={() => setLang('hi')} aria-pressed={lang === 'hi'}>हिं</button>
                 <button className={lang === 'en' ? 'on' : ''} onClick={() => setLang('en')} aria-pressed={lang === 'en'}>EN</button>
               </div>
-              {/* back to the public app (the session stays; "Staff panel" there brings you back) */}
+              {/* back to the public app (the session stays; "My account" there brings you back) */}
               <Link to="/" className="btn btn-outline btn-sm hide-m" data-public-app><House />{L('ग्रामवासी ऐप', 'Villager app')}</Link>
               <Link to="/" className="icon-btn only-m" aria-label={L('ग्रामवासी ऐप', 'Villager app')} data-public-app><House /></Link>
               <Link to="/staff/profile" className="hide-m" aria-label={L('मेरी प्रोफ़ाइल', 'My profile')}><Avatar name={me.name} seed={me.uid} size={40} /></Link>
