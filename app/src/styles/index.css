@@ -153,6 +153,8 @@ main { padding: 16px 0 104px; }
   .has-back .back-title { display: none; }
   .logo { width: 46px; height: 46px; font-size: 25px; }
   .brand-name { font-size: 19px; }
+  /* the name is never squeezed under the menu (the menu adapts instead, below) */
+  .brand { flex: none; }
   .topnav { display: flex; align-items: center; gap: 2px; margin-left: 16px; }
   .topnav a { display: inline-flex; align-items: center; padding: 8px 12px; border-radius: 10px; font-weight: 600; font-size: 15px; line-height: 1.4; color: var(--ink-2); white-space: nowrap; }
   .topnav a:hover { background: var(--green-50); color: var(--green-700); }
@@ -773,4 +775,22 @@ html:has(.sheet[open]) { overflow: hidden; }
   .pg { display: flex; align-items: center; gap: 8px; min-width: 120px; }
   .pg .progress { flex: 1; }
   a.work { display: block; color: inherit; }
+}
+
+@layer components {
+  /* Tablets: the top menu doesn't fit beside the name and buttons (least of all in English),
+     so they keep the phone's bottom menu. */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .topnav { display: none; }
+    .bottomnav { display: grid; }
+    main { padding-bottom: 104px; }
+    .site-footer { padding-bottom: 120px; }
+    .toast { bottom: 96px; }
+  }
+  /* Small laptops: a little less space around the menu, so the English labels fit too. */
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    .appbar .wrapper { gap: 12px; }
+    .topnav { margin-left: 4px; }
+    .topnav a { padding: 8px 9px; }
+  }
 }

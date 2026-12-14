@@ -66,10 +66,10 @@ export default function Layout() {
               </button>
               <nav className="topnav" aria-label={t('nav.main')}>
                 <Link className={on('home')} to="/">{t('nav.home')}</Link>
-                <Link className={on('notices')} to="/notices">{t('nav.notices')}</Link>
-                <Link className={on('schemes')} to="/schemes">{t('nav.schemes')}</Link>
+                <Link className={on('notices')} to="/notices">{t('nav.noticesShort')}</Link>
+                <Link className={on('schemes')} to="/schemes">{t('nav.schemesShort')}</Link>
                 <Link className={on('complaint')} to="/complaint">{t('nav.complaint')}</Link>
-                <Link className={`nav-opt${on('works')}`} to="/works">{t('nav.works')}</Link>
+                <Link className={`nav-opt${on('works')}`} to="/works">{t('nav.worksShort')}</Link>
                 <Link className={`nav-opt${on('contacts')}`} to="/contacts">{t('nav.contacts')}</Link>
                 <Link className={on('more')} to="/more">{t('nav.more')}</Link>
               </nav>
