@@ -1,13 +1,22 @@
 /* Staff panel styles (from the page-level <style> blocks of design/prototype/admin-*.html).
    Loaded only with the staff chunk. Shared admin shell styles live in styles/index.css. */
 @layer components {
-  /* main column + side column; the side width varies per screen */
+  /* Tablets and small laptops: the 260px sidebar leaves ~500–900px for the page, so wide tables
+     only appear from 1200px; below that the card list is shown. */
+  @media (max-width: 1199px) { .wide-only { display: none !important; } }
+  @media (min-width: 1200px) { .narrow-only { display: none !important; } }
+  .admin-main .table-wrap { overflow-x: auto; }
+  @media (min-width: 768px) and (max-width: 1023px) { .admin-main .d-g-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 768px) { .admin-main .chips { flex-wrap: wrap; overflow: visible; } }
+
+  /* main column + side column; the side width varies per screen. Side by side only from 1180px:
+     below that the 260px menu leaves too little room (tablets, small laptops get one column). */
   .two { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
-  @media (min-width: 768px) { .two { grid-template-columns: minmax(0, 1fr) var(--aside, 380px); align-items: start; } }
+  @media (min-width: 1180px) { .two { grid-template-columns: minmax(0, 1fr) var(--aside, 380px); align-items: start; } }
   .two.wide-break { grid-template-columns: minmax(0, 1fr); }
-  @media (min-width: 1024px) { .two.wide-break { grid-template-columns: minmax(0, 1fr) var(--aside, 380px); } }
+  @media (min-width: 1180px) { .two.wide-break { grid-template-columns: minmax(0, 1fr) var(--aside, 380px); } }
   .two.left { grid-template-columns: minmax(0, 1fr); }
-  @media (min-width: 1024px) { .two.left { grid-template-columns: var(--aside, 300px) minmax(0, 1fr); } }
+  @media (min-width: 1180px) { .two.left { grid-template-columns: var(--aside, 300px) minmax(0, 1fr); } }
 
   /* login */
   .login { min-height: calc(100vh - 25px); display: grid; padding: 0; }
@@ -106,9 +115,9 @@
 
   /* activity log */
   .al { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
-  @media (min-width: 1024px) { .al { grid-template-columns: minmax(0, 1fr) 300px; align-items: start; } .al-side { position: sticky; top: 96px; } }
+  @media (min-width: 1180px) { .al { grid-template-columns: minmax(0, 1fr) 300px; align-items: start; } .al-side { position: sticky; top: 96px; } }
   /* phones: filters above the list, the "nobody can change this" card below it */
-  @media (max-width: 1023px) { .al-side { display: contents; } .al-filter { order: -1; } .al-info { order: 1; } }
+  @media (max-width: 1179px) { .al-side { display: contents; } .al-filter { order: -1; } .al-info { order: 1; } }
   .chg { font-size: 13px; color: var(--ink-2); background: var(--line-2); border-radius: 8px; padding: 4px 8px; display: inline-block; margin-top: 4px; }
   .act .what b { font-weight: 700; }
   .act .kind { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; color: var(--ink-3); }
@@ -118,7 +127,7 @@
   .chip:disabled { opacity: .45; cursor: not-allowed; }
   .rp-dates { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
   .rp { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
-  @media (min-width: 1024px) { .rp { grid-template-columns: 300px minmax(0, 1fr); align-items: start; } .rp-side { position: sticky; top: 96px; } .rp-dates { grid-template-columns: minmax(0, 1fr); } }
+  @media (min-width: 1180px) { .rp { grid-template-columns: 300px minmax(0, 1fr); align-items: start; } .rp-side { position: sticky; top: 96px; } .rp-dates { grid-template-columns: minmax(0, 1fr); } }
   @media print { .rp { display: block; } .paper .table-wrap { overflow: visible; } .paper tr, .paper .bar-row { break-inside: avoid; } .paper h3 { break-after: avoid; } }
   .check { display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 14.5px; font-weight: 600; background: none; border: 0; width: 100%; text-align: left; font-family: inherit; cursor: pointer; color: inherit; }
   .check .bx { width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--line); display: grid; place-items: center; flex: none; }
@@ -147,7 +156,7 @@
 
   /* dashboard */
   .dash2 { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
-  @media (min-width: 768px) { .dash2 { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; } }
+  @media (min-width: 1024px) { .dash2 { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 20px; } }
 
   /* content forms */
   .cf-grid { display: grid; grid-template-columns: 1fr; gap: 14px 16px; }
