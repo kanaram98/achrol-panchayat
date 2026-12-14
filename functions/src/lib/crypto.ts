@@ -22,6 +22,12 @@ export function normalisePhone(input: unknown): string | null {
 /** Stable key for a phone number; the number itself is never stored with a complaint session. */
 export const phoneKeyOf = (phone: string) => hmac(PHONE_HMAC_KEY.value(), phone);
 
+/**
+ * Lets a villager check a complaint's status with its number and the last 4 digits of the mobile
+ * it was filed from. Stored on the complaint; reveals nothing about the number (keyed hash).
+ */
+export const statusKeyOf = (number: string, last4: string) => hmac(PHONE_HMAC_KEY.value(), `status|${number}|${last4}`);
+
 // ---------- filing ticket: base64url(payload).HMAC ----------
 export interface Ticket { pk: string; s: string; exp: number }
 

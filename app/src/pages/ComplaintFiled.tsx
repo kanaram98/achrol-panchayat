@@ -7,7 +7,7 @@ import { useBox } from '../lib/data';
 import { usePageTitle } from '../lib/hooks';
 import { relDay } from '../lib/format';
 import { getLastFiled, setFlow } from '../lib/complaintFlow';
-import { CATEGORIES, EmergencyCard, categoryIcon } from '../components/complaint';
+import { CATEGORIES, EmergencyCard, StatusLink, categoryIcon } from '../components/complaint';
 import { PageHead } from '../components/ui';
 import { useBoxLine } from './Home';
 
@@ -61,6 +61,7 @@ export default function ComplaintFiled() {
         </section>
 
         <aside className="stack-l sticky" style={{ marginTop: 24 }}>
+          <StatusLink number={mine?.number} />
           <div className="card">
             <div className="bold" style={{ marginBottom: 10 }}>{t('cf.otherProblem')}</div>
             <ul className="checklist small">

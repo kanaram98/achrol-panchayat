@@ -22,7 +22,7 @@ These docs describe how the e-Panchayat Achrol PWA is built and run: architectur
 | Control | The **Pradhan** has full control. Only the Pradhan can delete, manage members and grant permissions. |
 | Staff | The Pradhan grants individual permissions (post notices, open the box, edit content…) to one or more staff. |
 | Ward members | See all named complaints and who they're assigned to; update only the ones assigned to them. |
-| Villagers | No account. Read everything public; file a complaint only while the complaint box is open; get a complaint number; no tracking. |
+| Villagers | No account. Read everything public; file a complaint only while the complaint box is open; get a complaint number; check its status (not notes) with that number + the last 4 digits of the mobile. |
 | Complaint box | Opened and closed manually by the Pradhan or a permitted person (e.g. weekly). |
 | Limit | One complaint per mobile number per box opening. |
 | OTP | Sent on **WhatsApp** (Meta WhatsApp Cloud API), for villagers and staff. Firebase SMS OTP was rejected as too expensive (~₹6 each). |

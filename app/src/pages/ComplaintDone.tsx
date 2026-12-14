@@ -1,7 +1,7 @@
 // Receipt after filing. The details come from this phone's own record (lib/complaintFlow);
 // opened elsewhere, only the number is shown — complaints themselves are never readable here.
 import { Link, useParams } from 'react-router';
-import { Check, Copy, House, Info, Share2 } from 'lucide-react';
+import { Check, Copy, House, Info, Search, Share2 } from 'lucide-react';
 import { useLang } from '../lib/i18n';
 import { usePageTitle, useToast } from '../lib/hooks';
 import { longDate, timeOfDay } from '../lib/format';
@@ -74,7 +74,8 @@ export default function ComplaintDone() {
           <div className="small">{t('cf.keepNumber')}</div>
         </div>
 
-        <Link className="btn btn-primary btn-block" style={{ marginTop: 18 }} to="/"><House />{t('cf.goHome')}</Link>
+        <Link className="btn btn-outline btn-block" style={{ marginTop: 18 }} to={`/complaint/status?n=${encodeURIComponent(number)}`} data-status-link><Search />{t('cs.link')}</Link>
+        <Link className="btn btn-primary btn-block" style={{ marginTop: 10 }} to="/"><House />{t('cf.goHome')}</Link>
       </section>
       <p className="subtle small" style={{ marginTop: 14 }}>{t('cf.onePerBox')}</p>
     </div>

@@ -44,6 +44,7 @@ Stored per member as `members/{uid}.perms`, a map of `permission → true`. The 
 |---|---|---|---|---|
 | Read notices, schemes, contacts, team, works, gallery | ✅ | ✅ | ✅ | ✅ |
 | File a complaint (box open) | ✅ | ✅ | ✅ | ✅ |
+| Check a complaint's status (number + last 4 digits of the mobile; no notes) | ✅ | ✅ | ✅ | ✅ |
 | See named complaints + assignee | ✅ | ✅ | ✅ | ❌ |
 | See anonymous complaints | ✅ all | only if assigned to them | only if assigned to them | ❌ |
 | See complainant name & mobile (named complaints) | ✅ | ✅ | ✅ | ❌ |

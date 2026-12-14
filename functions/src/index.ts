@@ -13,6 +13,7 @@ export {
 } from './triggers.js';
 export { dailyCleanup } from './cleanup.js';
 export { complaintReport } from './reports.js';
+export { complaintStatus } from './status.js';
 export { saveFamily, getFamily, deleteFamily, setFollowUp } from './families.js';
 export {
   saveWork, setWorkVisible, addWorkPayment, removeWorkPayment, deleteWork, addBudgetEntry, removeBudgetEntry, saveBudgetSettings,

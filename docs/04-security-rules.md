@@ -149,7 +149,7 @@ service cloud.firestore {
       allow write: if false;
     }
 
-    // otp, counters and anything else: no rule → denied
+    // otp, counters, statusChecks and anything else: no rule → denied
   }
 }
 ```

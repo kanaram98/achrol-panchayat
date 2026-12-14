@@ -22,6 +22,7 @@ export const routes: RouteObject[] = [
       { path: '/complaint/form', lazy: page(() => import('./pages/ComplaintForm')) },
       { path: '/complaint/done/:number', lazy: page(() => import('./pages/ComplaintDone')) },
       { path: '/complaint/filed', lazy: page(() => import('./pages/ComplaintFiled')) },
+      { path: '/complaint/status', lazy: page(() => import('./pages/ComplaintStatus')) },
       { path: '/contacts', lazy: page(() => import('./pages/Contacts')) },
       { path: '/team', lazy: page(() => import('./pages/Team')) },
       { path: '/works', lazy: page(() => import('./pages/Works')) },

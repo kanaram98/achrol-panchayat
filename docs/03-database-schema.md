@@ -26,6 +26,7 @@ Firestore (Native mode, `asia-south1`, database `(default)`). Timestamps are Fir
 | `boxSessions/{id}` (+ `filers`, `devices`) | Each box opening and who filed | ❌ team reads counts | Functions only |
 | `otp/{phoneKey}` | Pending OTP codes | ❌ | Functions only |
 | `counters/{name}` | Complaint number sequence | ❌ | Functions only |
+| `statusChecks/{id}` | Today's status-check counters: `n-{number}` wrong tries, `d-{deviceKey}` checks | ❌ | Functions only |
 | `activity/{id}` | Audit log | ❌ Pradhan only | Functions only |
 
 `team` and `members` are separate on purpose: `team` is the public directory (anyone may be listed, e.g. the ANM or patwari), `members` is the private list of people who can log in. Adding a member also creates their `team` card (linked by `memberUid`), so every member has a public profile they can keep up themselves.
@@ -289,6 +290,8 @@ Document id = the complaint number, e.g. `ACH-2026-0061`.
   verified: boolean,             // OTP done (always true when anonymous)
   complainant: { name: string, phone: string } | null,   // null when anonymous
   // Note: phoneKey is NOT stored here; it lives in boxSessions/{id}/filers.
+  statusKey: string | null,      // HMAC(PHONE_HMAC_KEY, 'status|' + number + '|' + last 4 digits): lets the villager
+                                 // check the status (complaintStatus); reveals nothing about the number
 
   status: 'new' | 'assigned' | 'in_progress' | 'resolved' | 'rejected',
   priority: 'normal' | 'urgent',
@@ -365,6 +368,10 @@ boxSessions/{id}/devices/{deviceKey}  { unverifiedCount: number, at: ts }   // f
   waMessageId: string | null, deliveryStatus: 'sent' | 'delivered' | 'failed' | null }
 ```
 
+## statusChecks/{id} (server-only)
+
+`n-{number}`: `{ day: '2026-12-14', fails: number }`, wrong tries for one complaint today. `d-{deviceKey}`: `{ day, count }`, checks from one phone today. Old days are ignored and removed by `dailyCleanup` after 7 days.
+
 ## counters/{name}
 
 `counters/complaints-2026 { seq: number }`, incremented inside the `fileComplaint` transaction. A new year starts a new counter, so numbers restart at `ACH-2027-0001`.
@@ -436,6 +443,7 @@ TTL policy: `otp.expiresAt`.
 |---|---|---|
 | `otp` docs | Until expiry + up to 24 h | Firestore TTL |
 | `boxSessions/*/filers` and `devices` | 30 days after the session closes | `dailyCleanup` job |
+| `statusChecks` | 7 days | `dailyCleanup` job |
 | Complaints, notes, photos | 3 years (**To confirm**), then exported for the panchayat and deleted | Yearly manual task |
 | Activity log | 2 years (**To confirm**) | `dailyCleanup` job |
 | FCM tokens | Until the token is reported invalid | Removed on send failure |
