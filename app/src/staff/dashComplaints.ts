@@ -38,7 +38,7 @@ export interface ComplaintDash {
   received: number; prevReceived: number;
   resolved: number; resolvedPct: number; prevResolvedPct: number | null;
   avgDays: number | null; prevAvgDays: number | null;
-  old: ReportRow[];                 // still open, filed more than 7 days ago, oldest first
+  old: ReportRow[];                 // still open, filed 7 or more calendar days ago, oldest first
   monthly: number[];                // complaints received per month of range.months
   byType: { c: ReportRow['category']; n: number }[];
   byWard: number[];                 // index = ward - 1
@@ -85,7 +85,9 @@ export function useComplaintDash(p: Period): ComplaintDash {
     const byStatus = { new: 0, assigned: 0, in_progress: 0, resolved: 0, rejected: 0 } as ComplaintDash['byStatus'];
     for (const r of cur) byStatus[r.status] += 1;
 
-    const old = state.open.filter((r) => OPEN.includes(r.status) && now - r.createdAt > 7 * DAY);
+    // Counted by calendar day: filed on 7 Dec is "7 days old" all of 14 Dec, whatever the hour.
+    const cutoff = new Date(now); cutoff.setHours(0, 0, 0, 0); cutoff.setDate(cutoff.getDate() - 6);
+    const old = state.open.filter((r) => OPEN.includes(r.status) && r.createdAt < cutoff.getTime());
     const people = new Map<string, MemberRow & { rows: ReportRow[] }>();
     for (const r of cur) {
       if (!r.assigneeUid) continue;
