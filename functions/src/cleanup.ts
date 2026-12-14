@@ -31,5 +31,9 @@ export const dailyCleanup = onSchedule({ schedule: '0 3 * * *', timeZone: 'Asia/
   const counters = await db.collection('counters').where('__name__', '<', db.doc(`counters/otp-${weekAgo}`)).get();
   await Promise.all(counters.docs.filter((d) => d.id.startsWith('otp-')).map((d) => d.ref.delete()));
 
-  logger.info(`cleanup: ${sessions} session lists, ${twoYears.size} activity, ${devices.size} otp devices`);
+  // Status-check counters (wrong tries per complaint, checks per phone): only today's are used.
+  const checks = await db.collection('statusChecks').where('day', '<', weekAgo).limit(500).get();
+  await Promise.all(checks.docs.map((d) => d.ref.delete()));
+
+  logger.info(`cleanup: ${sessions} session lists, ${twoYears.size} activity, ${devices.size} otp devices, ${checks.size} status checks`);
 });

@@ -77,6 +77,7 @@ If the code doesn't arrive, after 60 seconds the screen offers **"WhatsApp рдирд
 | Verification | OTP **required** |
 | What is stored | No name, no phone. Only the `phoneKey` (keyed hash) in `boxSessions/{id}/filers/`, deleted 30 days after the box closes |
 | One per number | Works as for named complaints, using `phoneKey` |
+| Status check | With the complaint number and the last 4 digits of the mobile. The app sends the verified number once while filing; the server checks it against the ticket, keeps only `statusKey` (a keyed hash of number + last 4 digits) and discards the number |
 | Who sees it | **Pradhan only** until assigned; after assignment, the Pradhan and the assignee. Other staff and ward members never see it (rules-enforced). |
 | Who can assign it | Pradhan only |
 | Photos | Re-encoded on the server; EXIF and GPS location removed |

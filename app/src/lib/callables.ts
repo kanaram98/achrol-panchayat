@@ -28,6 +28,17 @@ export interface FileComplaintInput {
   deviceKey: string;
 }
 export const fileComplaint = fn<FileComplaintInput, { number: string }>('fileComplaint', 90_000);
+export interface ComplaintStatusResult {
+  number: string;
+  category: ComplaintCategory;
+  ward: number;
+  status: 'new' | 'assigned' | 'in_progress' | 'resolved' | 'rejected';
+  filedAt: number;
+  statusAt: number;
+  /** Small data-URL copies of the resolution photos; empty unless resolved with photos. */
+  photos: string[];
+}
+export const complaintStatus = fn<{ number: string; last4: string; deviceKey: string }, ComplaintStatusResult>('complaintStatus');
 export const votePoll = fn<{ pollId: string; optionId: string; deviceKey: string }, { counts: Record<string, number>; total: number }>('votePoll');
 export const registerDevice = fn<{ token: string; ward: number | null; previousWard?: number | null; platform?: string }, { topics: string[] }>('registerDevice');
 

@@ -9,6 +9,7 @@ import { initializeApp } from 'firebase-admin/app';
 import { getFirestore, Timestamp, type WriteBatch } from 'firebase-admin/firestore';
 import { getStorage } from 'firebase-admin/storage';
 import { getAuth } from 'firebase-admin/auth';
+import sharp from 'sharp';
 import { villageSeed } from './seed-families.js';
 import { worksSeed, workPhotoSvg } from './seed-works.js';
 
@@ -351,6 +352,10 @@ async function uploadPhotos(): Promise<number> {
     for (const p of money.photoFiles) {
       await bucket.file(p.path).save(Buffer.from(workPhotoSvg(p.label, p.tone)), { contentType: 'image/svg+xml', resumable: false });
     }
+    // An "after" photo on one resolved complaint (0040), for the villager status page.
+    await bucket.deleteFiles({ prefix: 'complaints/' });
+    const jpg = await sharp(Buffer.from(workPhotoSvg('नाली साफ़ हुई', 2))).jpeg({ quality: 80 }).toBuffer();
+    await bucket.file(resPhotoPath()).save(jpg, { contentType: 'image/jpeg', resumable: false });
     for (const [id, svg] of Object.entries(photos)) {
       // A new name each run: clearing the old cards fires the photo-cleanup trigger, which must not hit the new file.
       const path = `public/team/${id}/seed-${now.getTime()}.svg`;
@@ -358,7 +363,7 @@ async function uploadPhotos(): Promise<number> {
       const p = team.find((t) => t.id === id);
       if (p) p.photoPath = path;
     }
-    return Object.keys(photos).length + money.photoFiles.length;
+    return Object.keys(photos).length + money.photoFiles.length + 1;
   } catch (e) {
     console.warn(`Storage emulator not reachable, team photos skipped: ${(e as Error).message}`);
     return 0;
@@ -505,7 +510,9 @@ interface SeedComplaint {
   resolve?: string;
   reject?: string;
   days?: number;                            // days to resolve / reject (default 30 h)
+  resPhoto?: boolean;                       // has an "after" photo (resPhotoPath)
 }
+const resPhotoPath = () => `complaints/ACH-${thisYear}-0040/resolution/1.jpg`;
 const P = 'u-pradhan';
 const c: SeedComplaint[] = [
   { seq: 31, session: prevSession, cat: 'water', ward: 5, text: 'बस स्टैंड के पास वाले हैंडपंप से गंदा पानी आ रहा है।', who: ['रामलाल जाट', '+919000000201'], status: 'resolved', to: 'u-ward-5', created: at(-8, 10, 40), resolve: 'हैंडपंप की सफ़ाई करवाई, अब साफ़ पानी आ रहा है।' },
@@ -518,7 +525,7 @@ const c: SeedComplaint[] = [
   { seq: 37, session: prevSession, cat: 'water', ward: 7, text: 'नई आबादी में दो दिन से पानी नहीं आया।', who: null, status: 'assigned', to: 'u-ward-7', created: at(-7, 9, 50) },
   { seq: 38, session: prevSession, cat: 'other', ward: 3, text: 'आंगनवाड़ी केंद्र का दरवाज़ा टूटा है।', who: ['सीमा कंवर', '+919000000207'], status: 'resolved', to: 'u-ward-3', created: at(-7, 10, 15), resolve: 'नया दरवाज़ा लगवाया।' },
   { seq: 39, session: prevSession, cat: 'electricity', ward: 8, text: 'गौशाला रोड पर ट्रांसफॉर्मर से चिंगारी निकलती है।', who: ['अर्जुन लाल', '+919000000208'], status: 'rejected', created: at(-7, 11, 0), reject: 'बिजली विभाग का मामला — 1912 पर शिकायत करें' },
-  { seq: 40, session: prevSession, cat: 'drain', ward: 9, text: 'मुख्य नाली जाम है।', who: ['रेखा देवी', '+919000000209'], status: 'resolved', to: 'u-ward-9', created: at(-7, 12, 40), resolve: 'नाली साफ़ करवाई।' },
+  { seq: 40, resPhoto: true, session: prevSession, cat: 'drain', ward: 9, text: 'मुख्य नाली जाम है।', who: ['रेखा देवी', '+919000000209'], status: 'resolved', to: 'u-ward-9', created: at(-7, 12, 40), resolve: 'नाली साफ़ करवाई।' },
   { seq: 41, session: prevSession, cat: 'road', ward: 10, text: 'खेल मैदान वाले रास्ते पर पानी भरा रहता है।', who: ['विनोद कुमार', '+919000000210'], status: 'assigned', to: 'u-ward-10', created: at(-7, 14, 5) },
   { seq: 42, session: prevSession, cat: 'water', ward: 5, text: 'पुराने कुएं के पास वाला हैंडपंप खराब है, हत्था ढीला है।', landmark: 'पुराना कुआं', who: ['बजरंग लाल', '+919000000211'], status: 'in_progress', to: 'u-ward-5', created: at(-7, 11, 42),
     notes: [[P, 'assign', 'मिस्त्री से बात करके जल्दी ठीक करवाएं।', at(-7, 14, 15)], ['u-ward-5', 'note', 'मिस्त्री ने देखा, हत्था और वॉशर बदलना है। पुर्ज़े मंगवाए हैं।', at(-6, 10, 5)], ['u-ward-5', 'status', 'पुर्ज़े आने का इंतज़ार', at(-5, 11, 5)]] },
@@ -597,7 +604,7 @@ const complaints = c.map((x) => {
       status: x.status, priority: x.priority ?? 'normal',
       assigneeUid: x.to ?? null, assigneeName: x.to ? memberName(x.to) : null,
       assignedAt: assigned, assignedBy: x.to ? P : null,
-      resolution: x.resolve ? { note: x.resolve, photos: [], at: done, by: x.to } : null,
+      resolution: x.resolve ? { note: x.resolve, photos: x.resPhoto ? [resPhotoPath()] : [], at: done, by: x.to } : null,
       rejection: x.reject ? { reason: x.reject, at: done, by: P } : null,
       createdAt: x.created, updatedAt: done ?? notes.at(-1)?.at ?? assigned ?? x.created,
     },
@@ -668,7 +675,7 @@ async function seedAuthUsers(): Promise<number> {
 
 async function main() {
   for (const c of ['settings', 'notices', 'schemes', 'contacts', 'team', 'works', 'budgets', 'gallery', 'services', 'links', 'polls',
-    'members', 'complaints', 'boxSessions', 'activity', 'counters', 'otp', 'otpDevices', 'wards', 'families', 'stats']) {
+    'members', 'complaints', 'boxSessions', 'activity', 'counters', 'otp', 'otpDevices', 'statusChecks', 'wards', 'families', 'stats']) {
     await clear(c);
   }
   const userCount = await seedAuthUsers();

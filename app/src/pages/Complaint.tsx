@@ -15,7 +15,7 @@ import { deviceKey } from '../lib/share';
 import { requestOtp, reasonOf } from '../lib/callables';
 import { cleanPhone, getFlow, getLastFiled, setFlow } from '../lib/complaintFlow';
 import { EmergencyTiles, PageHead, Skeleton } from '../components/ui';
-import { EmergencyCard, Stepper, useErrText } from '../components/complaint';
+import { EmergencyCard, StatusLink, Stepper, useErrText } from '../components/complaint';
 import { useBoxLine } from './Home';
 import type { BoxSettings } from '../types';
 
@@ -150,6 +150,7 @@ function StepNumber({ box }: { box: BoxSettings }) {
               <div className="xs">{t('cf.noTracking')}</div>
             </div>
           </div>
+          <StatusLink />
           <EmergencyCard />
         </aside>
       </div>
@@ -196,6 +197,7 @@ function Closed({ box }: { box: BoxSettings | null }) {
         </div>
 
         <aside className="stack-l sticky" style={{ marginTop: 24 }}>
+          <StatusLink />
           <div className="card" style={{ borderColor: '#f3cbbd' }}>
             <div className="row" style={{ marginBottom: 8 }}><span className="ico sm red"><Siren /></span><div className="bold">{t('box.emergencyTitle')}</div></div>
             <p className="subtle" style={{ marginBottom: 12 }}>{t('box.emergencyText')}</p>

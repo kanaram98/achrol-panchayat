@@ -7,7 +7,7 @@ import {
   bucket, callableOptions, COMPLAINT_NO, db, fail, isDeviceKey, isId, isStr, istYear,
 } from './lib/app.js';
 import { logActivity, VILLAGER } from './lib/activity.js';
-import { normalisePhone, phoneKeyOf, readTicket } from './lib/crypto.js';
+import { normalisePhone, phoneKeyOf, readTicket, statusKeyOf } from './lib/crypto.js';
 import { actorOf, hasPerm, requireMember, requirePradhan, type Caller, type Member } from './lib/guard.js';
 import { getLimits } from './lib/limits.js';
 import { fileSecrets } from './lib/params.js';
@@ -78,6 +78,8 @@ export const fileComplaint = onCall<FileInput>(
     let verified: boolean;
     let phone: string | null = null;
     let sessionFromTicket: string | null = null;
+    // Last 4 digits, only to make the status-check key; an anonymous filer's number is never stored.
+    let last4: string | null = null;
     if (d.ticket) {
       const t = readTicket(d.ticket);
       if (!t) fail('unauthenticated', 'ticket-invalid');
@@ -88,6 +90,10 @@ export const fileComplaint = onCall<FileInput>(
         // The number is needed so the team can call back; it must be the number that was verified.
         phone = normalisePhone(d.phone);
         if (!phone || phoneKeyOf(phone) !== t.pk) fail('unauthenticated', 'ticket-invalid');
+      } else if (d.phone != null) {
+        const p = normalisePhone(d.phone);
+        if (!p || phoneKeyOf(p) !== t.pk) fail('unauthenticated', 'ticket-invalid');
+        last4 = p.slice(-4);
       }
     } else {
       // No-WhatsApp fallback: named only, saved as "not verified".
@@ -97,6 +103,7 @@ export const fileComplaint = onCall<FileInput>(
       phoneKey = phoneKeyOf(phone);
       verified = false;
     }
+    last4 = last4 ?? phone?.slice(-4) ?? null;
 
     // Re-encode photos before the transaction, so a bad file fails early and nothing is half-saved.
     const photos = await Promise.all((d.photos ?? []).map((p) => cleanPhoto(p, limits.maxPhotoBytes * 1.4)));
@@ -135,6 +142,7 @@ export const fileComplaint = onCall<FileInput>(
         anonymous,
         verified,
         complainant: anonymous ? null : { name: (d.name as string).trim(), phone },
+        statusKey: last4 ? statusKeyOf(no, last4) : null,
         status: 'new',
         priority: 'normal',
         assigneeUid: null, assigneeName: null, assignedAt: null, assignedBy: null,

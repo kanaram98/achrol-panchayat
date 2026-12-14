@@ -86,7 +86,8 @@ Steps:
   ticket: string | null,          // null only for the no-WhatsApp fallback
   anonymous: boolean,             // true requires a ticket
   name: string | null,            // required when !anonymous, ≤ 60 chars
-  phone: string | null,           // required when ticket is null (fallback); ignored otherwise
+  phone: string | null,           // required when ticket is null (fallback) or named; anonymous: optional, checked against
+                                  // the ticket and used only to make statusKey, never stored
   ward: number,                   // 1..settings/village.wardCount
   category: 'water' | 'electricity' | 'road' | 'drain' | 'sanitation' | 'streetlight' | 'other',
   description: string,            // 10..2000 chars
@@ -101,9 +102,27 @@ Steps (one Firestore transaction for 2–4):
 1. Validate input. With a ticket: verify signature, expiry, and `sessionId == settings/box.sessionId`. Without a ticket: `anonymous` must be false and `phone` is required.
 2. Create `boxSessions/{s}/filers/{phoneKey}`; if it already exists → `already-filed`. (The same key is used for named, anonymous and unverified complaints, so one number gets one complaint per session, whichever way it was filed.)
 3. Unverified only: `boxSessions/{s}/devices/{deviceKey}.unverifiedCount < unverifiedPerDevice`, else `device-limit`.
-4. Increment `counters/complaints-{year}`, write `complaints/{number}` with `status: 'new'`, `verified`, `anonymous`, `complainant` (`null` if anonymous), update session counts.
+4. Increment `counters/complaints-{year}`, write `complaints/{number}` with `status: 'new'`, `verified`, `anonymous`, `complainant` (`null` if anonymous), `statusKey` = `HMAC(PHONE_HMAC_KEY, 'status|' + number + '|' + last 4 digits)`, update session counts.
 5. After commit: re-encode photos with `sharp` (strips EXIF/GPS) into `complaints/{number}/photos/`, update `photos`.
 6. Activity `complaint.file`; push "नई शिकायत" to the Pradhan and holders of `complaints.assign` (anonymous → Pradhan only; the text never includes a name).
+
+### `complaintStatus`
+
+A villager checks one complaint with its number and the last 4 digits of the mobile it was filed from. No login.
+
+| | |
+|---|---|
+| Auth | public |
+| Input | `{ number: 'ACH-2026-0034', last4: '1234', deviceKey }` |
+| Output | `{ number, category, ward, status, filedAt: ms, statusAt: ms, photos: string[] }` |
+| Errors | `status-mismatch` (wrong digits **or** no such complaint: the same answer, so numbers can't be probed), `status-locked`, `status-too-many`, `invalid-input` |
+
+- Matches `statusKey`; complaints filed before it existed fall back to the last 4 digits of `complainant.phone` (named only).
+- **Never returns** the description, notes, names, the assignee, the reject reason or the filer's photos.
+- `photos`: only for a resolved complaint, the resolution ("after") photos, re-encoded at 900 px as data URLs. Empty when the team added none: the villager then sees the status only.
+- `statusAt`: when it was assigned, resolved or rejected; last update while in progress.
+- **Limits** (`statusChecks/{id}`, today only, IST): 5 wrong tries per complaint number, then `status-locked` until the next day, even with the right digits; 20 checks per device a day → `status-too-many`.
+- No activity entry.
 
 ### `registerDevice`
 Saves a push token and subscribes it to topics.

@@ -126,7 +126,8 @@ function FormStep({ flow, box }: { flow: Flow; box: BoxSettings }) {
         ticket: flow.ticket ?? null,
         anonymous: anon,
         name: anon ? null : name.trim(),
-        phone: anon ? null : `+91${flow.phone}`,
+        // Anonymous: sent only so the server can make the status-check key; it is not stored.
+        phone: anon && !flow.ticket ? null : `+91${flow.phone}`,
         ward: ward as number,
         category: category!,
         description: details.trim(),

@@ -1,7 +1,7 @@
 // Pieces shared by the complaint-filing steps (/complaint, /complaint/code, /complaint/form, …).
 import type { ReactNode } from 'react';
 import { Link, Navigate } from 'react-router';
-import { Check, Construction, Droplets, Ellipsis, Lamp, Siren, Trash2, Waves, Zap } from 'lucide-react';
+import { Check, ChevronRight, Construction, Droplets, Ellipsis, Lamp, Search, Siren, Trash2, Waves, Zap } from 'lucide-react';
 import { useLang } from '../lib/i18n';
 import { useBox, useContacts } from '../lib/data';
 import { reasonOf, waitOf, type ComplaintCategory } from '../lib/callables';
@@ -34,6 +34,18 @@ export function Stepper({ step }: { step: 1 | 2 | 3 }) {
         );
       })}
     </ol>
+  );
+}
+
+/** Link to the status check (pages/ComplaintStatus), optionally with a number filled in. */
+export function StatusLink({ number }: { number?: string }) {
+  const { t } = useLang();
+  return (
+    <Link className="card card-link" to={number ? `/complaint/status?n=${encodeURIComponent(number)}` : '/complaint/status'} data-status-link>
+      <span className="ico blue"><Search /></span>
+      <div><div className="bold">{t('cs.link')}</div><div className="subtle">{t('cs.linkSub')}</div></div>
+      <ChevronRight style={{ marginLeft: 'auto' }} />
+    </Link>
   );
 }
 

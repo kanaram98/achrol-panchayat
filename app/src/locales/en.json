@@ -108,7 +108,7 @@
       "verify": "Name, mobile number and ward are required — the number is verified by WhatsApp OTP.",
       "anonymous": "You may hide your name — then only the Pradhan can see your complaint.",
       "internet": "You need internet to send a complaint.",
-      "number": "You get a complaint number when you send it. Updates are shared at the panchayat office, the Gram Sabha and on the notice board."
+      "number": "You get a complaint number when you file. With it and your mobile's last 4 digits you can check the status in the app."
     },
     "sampark": "Rajasthan Sampark 181",
     "samparkText": "For state government matters, call 181 any time to register a complaint.",
@@ -467,7 +467,7 @@
     "how2Sub": "This shows the number is yours",
     "how3": "Describe the problem and send",
     "how3Sub": "You get a complaint number, e.g. ACH-2026-0061",
-    "noTracking": "Complaint status is not shown in the app. For updates, contact the panchayat office with your complaint number.",
+    "noTracking": "With the complaint number and your mobile's last 4 digits you can check its status in the app. Internal notes are not shown.",
     "filedThisTime": "Complaint {{number}} was already filed from this phone this time.",
     "codeTitle": "Enter the code from WhatsApp",
     "codeSent": "A 6-digit code was sent to {{phone}}.",
@@ -554,7 +554,7 @@
     "after2": "The Pradhan assigns the work",
     "after2Sub": "to the ward member or staff concerned",
     "after3": "The panchayat takes action",
-    "after3Sub": "Results are shared in the Gram Sabha / on the notice board",
+    "after3Sub": "Check the status in the app with your number; results are also shared at the Gram Sabha / notice board",
     "anonAfterTitle": "What happens with an anonymous complaint?",
     "anonAfter1": "Name and number are not saved — they appear in no list or notification",
     "anonAfter2": "Only the Pradhan sees it first, then the person it is assigned to",
@@ -570,7 +570,7 @@
     "copied": "Number copied",
     "shareReceipt": "Share receipt",
     "receipt": "Gram Panchayat Achrol — complaint number {{number}} ({{date}}). Keep this number safe.",
-    "keepNumber": "Keep this number safe. Complaint status is not shown in the app — for updates, contact the panchayat office with this number. Results are shared in the Gram Sabha and on the notice board.",
+    "keepNumber": "Keep this number safe. With it and the last 4 digits of your mobile you can check the complaint's status in the app.",
     "goHome": "Go to home",
     "onePerBox": "A complaint has been filed from your number this time. You can file a new one when the box opens next.",
     "filedTitle": "A complaint from this number is already filed this time",
@@ -592,6 +592,49 @@
     "step": "Step {{n}} of 3",
     "shrinking": "Shrinking photo…",
     "photosLabel": "Photos"
+  },
+  "cs": {
+    "title": "Complaint status",
+    "sub": "Enter the complaint number and the last 4 digits of the mobile you filed it from",
+    "number": "Complaint number",
+    "numberHint": "The number on your receipt, e.g. ACH-2026-0034 (just 34 works too)",
+    "last4": "Last 4 digits of the mobile number",
+    "last4Hint": "The number the WhatsApp code was sent to when you filed it",
+    "check": "Check status",
+    "checking": "Checking…",
+    "numberBad": "Enter a valid complaint number, e.g. ACH-2026-0034",
+    "last4Bad": "Enter the last 4 digits of the mobile number",
+    "whatTitle": "What will I see?",
+    "what1": "Which stage the complaint is at, and since when",
+    "what2": "Once resolved, the panchayat's after-work photos, if they added any",
+    "what3": "Internal notes, staff names and your details are never shown here",
+    "toBox": "Complaint box",
+    "toBoxSub": "File a new complaint or see when the box opens",
+    "afterPhotos": "After the work",
+    "afterPhotoN": "After-work photo {{n}}",
+    "office": "For more, contact the panchayat office or your ward member with this complaint number.",
+    "st": {
+      "new": "Received",
+      "assigned": "Assigned",
+      "in_progress": "In progress",
+      "resolved": "Resolved",
+      "rejected": "Rejected"
+    },
+    "step": {
+      "new": "Complaint received",
+      "assigned": "Assigned to someone",
+      "in_progress": "Work in progress",
+      "resolved": "Problem resolved",
+      "rejected": "Complaint rejected"
+    },
+    "now": {
+      "new": "The panchayat is reviewing it and will assign it soon.",
+      "assigned": "It has been given to the ward member or staff concerned.",
+      "in_progress": "Work on the complaint has started.",
+      "rejected": "No action could be taken on this complaint. Contact the panchayat office to know why."
+    },
+    "link": "Check complaint status",
+    "linkSub": "With the complaint number and last 4 digits of your mobile"
   },
   "err": {
     "box-closed": "The complaint box is closed right now",
@@ -622,7 +665,10 @@
     "wrong-status": "The complaint status has changed, reopen the page",
     "already-voted": "You have already voted",
     "poll-closed": "Voting has closed",
-    "permission-denied": "You don't have permission for this"
+    "permission-denied": "You don't have permission for this",
+    "status-mismatch": "The complaint number or the last 4 digits don't match. Please check.",
+    "status-locked": "Too many wrong tries for this complaint number today. Try again tomorrow.",
+    "status-too-many": "Too many checks from this phone today. Try again tomorrow."
   },
   "workDetail": {
     "notFound": "This work was not found. The panchayat may have removed it.",

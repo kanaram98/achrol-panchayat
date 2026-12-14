@@ -407,6 +407,7 @@ textarea.input { min-height: 110px; resize: vertical; }
 .tl .dot { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none; background: var(--line-2); color: var(--ink-3); border: 2px solid var(--line); }
 .tl.done .dot { background: var(--green-600); color: #fff; border-color: var(--green-600); }
 .tl.now .dot { background: var(--st-progress); color: #fff; border-color: var(--st-progress); box-shadow: 0 0 0 5px var(--st-progress-bg); }
+.tl.stop .dot { background: var(--st-rejected-bg); color: var(--st-rejected); border-color: var(--st-rejected); }
 .tl .dot svg.lucide { width: 16px; height: 16px; }
 .tl .t { font-weight: 700; }
 .tl .d { font-size: 13px; color: var(--ink-3); }
