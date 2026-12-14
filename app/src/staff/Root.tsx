@@ -20,7 +20,7 @@ export default function StaffRoot() {
   }, []);
 
   useEffect(() => {
-    const panel = L('स्टाफ पैनल', 'Staff panel');
+    const panel = L('मेरा खाता', 'My account');
     document.title = title ? `${title} · ${panel}` : panel;
   }, [title, L]);
   useEffect(() => {
